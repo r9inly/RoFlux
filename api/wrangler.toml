@@ -17,7 +17,12 @@ GITHUB_REPO = "r9inly/RoFlux"
 [[d1_databases]]
 binding = "DB"
 database_name = "roflux"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "6226eae4-7523-49b3-949e-147ce1bc6147"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.sql"]
+fallthrough = true
 
 [triggers]
 crons = ["*/10 * * * *", "0 4 * * *"]

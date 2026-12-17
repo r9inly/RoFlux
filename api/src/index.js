@@ -6,6 +6,27 @@ import * as servers from './servers.js';
 import * as mod from './moderation.js';
 import * as data from './data.js';
 import { handleAdmin } from './admin.js';
+import schemaSql from '../schema.sql';
+
+// Creates the tables on first use, once per Worker instance.
+let schemaReady = null;
+function ensureSchema(env) {
+    schemaReady ??= (async () => {
+        const statements = schemaSql
+            .split('\n')
+            .map((line) => line.replace(/--.*$/, ''))
+            .join('\n')
+            .split(';')
+            .map((sql) => sql.trim())
+            .filter(Boolean)
+            .map((sql) => env.DB.prepare(sql));
+        await env.DB.batch(statements);
+    })().catch((err) => {
+        schemaReady = null;
+        throw err;
+    });
+    return schemaReady;
+}
 
 async function route(request, env, ctx) {
     const url = new URL(request.url);
@@ -115,6 +136,7 @@ export default {
         if (request.method === 'OPTIONS') return preflight();
         let response;
         try {
+            await ensureSchema(env);
             response = await route(request, env, ctx);
         } catch (err) {
             if (err instanceof HttpError) {
@@ -130,6 +152,7 @@ export default {
 
     // Cron: locate new datacenters every 10 minutes; daily clean-up at 04:00 UTC.
     async scheduled(event, env, ctx) {
+        await ensureSchema(env);
         if (event.cron === '0 4 * * *') ctx.waitUntil(servers.pruneServers(env));
         else ctx.waitUntil(servers.locateDatacenters(env));
     },
