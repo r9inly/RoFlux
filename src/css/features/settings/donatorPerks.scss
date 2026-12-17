@@ -32,11 +32,12 @@
         text-decoration: underline;
     }
 
-    .roflux-github-sponsors-blush {
-        width: 20px;
-        height: 20px;
-        object-fit: contain;
+    .roflux-github-sponsors-heart {
+        width: 18px;
+        height: 18px;
         flex-shrink: 0;
+        fill: #ff6fb5;
+        filter: drop-shadow(0 0 6px rgba(255, 111, 181, 0.55));
     }
 
     .roflux-github-sponsors-grid {

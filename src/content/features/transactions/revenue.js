@@ -27,6 +27,11 @@ const REVENUE_KEYS = {
     'spentPerCreator.singlePurchase': 'revenue.singleSale',
     'spentPerCreator.multiplePurchases': 'revenue.multipleSales',
     'spentPerCreator.unknownCreator': 'revenue.unknownBuyer',
+    'spending.stats.purchases': 'revenue.stats.sales',
+    'spending.stats.perPurchase': 'revenue.stats.perSale',
+    'spending.stats.biggest': 'revenue.stats.biggest',
+    'spending.stats.busiestMonth': 'revenue.stats.busiestMonth',
+    'spending.stats.busiestYear': 'revenue.stats.busiestYear',
 };
 const revenueTs = (key, options) => ts(REVENUE_KEYS[key] || key, options);
 

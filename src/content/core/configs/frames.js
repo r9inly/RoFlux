@@ -21,6 +21,9 @@ function normalizeFrame(frame) {
         artistId: frame.artistId ?? null,
         assetId: frame.assetId ?? null,
         price: frame.price ?? null,
+        description:
+            typeof frame.description === 'string' ? frame.description : '',
+        tags: Array.isArray(frame.tags) ? frame.tags.map(String) : [],
         isFree: frame.isFree === true || frame.isFree === 'true',
         new:
             frame.isNew === true ||
@@ -85,8 +88,7 @@ export function findFrameByLink(frames, link) {
     return (
         frames.find(
             (frame) =>
-                frame.link === normalizedLink ||
-                frame.value === normalizedLink,
+                frame.link === normalizedLink || frame.value === normalizedLink,
         ) || null
     );
 }

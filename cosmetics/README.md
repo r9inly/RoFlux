@@ -14,9 +14,9 @@ they aren't part of the extension download.
 
 Every design has a still `.webp` and a looping `-animated.webp`.
 
-- Borders are 512×512 and are drawn at 124% of the avatar, so the avatar sits
+- Borders are 480×480 and are drawn at 124% of the avatar, so the avatar sits
   inside a circle of radius ~206px in the middle.
-- Frames are 1536×512 (3:1) with a thin transparent margin, stretched over the
+- Frames are 1836×576 (3:1) with a thin transparent margin, stretched over the
   profile banner.
 
 ## Adding them to the store

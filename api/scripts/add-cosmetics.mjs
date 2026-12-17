@@ -18,22 +18,23 @@ if (!KEY) {
 const CDN = 'https://cdn.jsdelivr.net/gh/r9inly/RoFlux@main/cosmetics';
 const img = (name) => `${CDN}/${name}.webp`;
 
+// [slug, name, theme, description, tags]
 const BORDERS = [
-    ['frostbite', 'Frostbite', 'winter'],
-    ['snowfall', 'Snowfall', 'winter'],
-    ['holiday-lights', 'Holiday Lights', 'winter'],
-    ['neon-pulse', 'Neon Pulse', 'neon'],
-    ['neon-orbit', 'Neon Orbit', 'neon'],
-    ['aurora', 'Aurora', 'neon'],
+    ['frostbite', 'Frostbite', 'winter', 'Faceted ice ring with crystal shards and twinkling frost.', ['Winter', 'Ice']],
+    ['snowfall', 'Snowfall', 'winter', 'Snow-capped ring with falling flakes and a snowflake charm.', ['Winter', 'Topper']],
+    ['holiday-lights', 'Holiday Lights', 'winter', 'Pine garland wrapped in chasing lights, with a bow and holly.', ['Winter', 'Topper']],
+    ['neon-pulse', 'Neon Pulse', 'neon', 'Twin glass neon tubes with a heartbeat pulse and HUD ticks.', ['Neon', 'Glow']],
+    ['neon-orbit', 'Neon Orbit', 'neon', 'Glowing ring with two orbiting comets and a tiny planet.', ['Neon', 'Space']],
+    ['aurora', 'Aurora', 'neon', 'Northern-lights ribbons on a starry ring, with a crescent moon.', ['Neon', 'Night']],
 ];
 
 const FRAMES = [
-    ['frosted-edges', 'Frosted Edges', 'Winter'],
-    ['snowy-night', 'Snowy Night', 'Winter'],
-    ['string-lights', 'String Lights', 'Winter'],
-    ['neon-outline', 'Neon Outline', 'Neon'],
-    ['neon-circuit', 'Neon Circuit', 'Neon'],
-    ['aurora-glow', 'Aurora Glow', 'Neon'],
+    ['frosted-edges', 'Frosted Edges', 'Winter', 'Icy band with hanging icicles and frost growing from the corners.', ['Winter', 'Ice']],
+    ['snowy-night', 'Snowy Night', 'Winter', 'Starry night band with snow drifts, falling snow and pine trees.', ['Winter', 'Night']],
+    ['string-lights', 'String Lights', 'Winter', 'Pine garland with swags of chasing lights and holly corners.', ['Winter', 'Lights']],
+    ['neon-outline', 'Neon Outline', 'Neon', 'Double neon tubes with corner brackets and a racing light pulse.', ['Neon', 'Glow']],
+    ['neon-circuit', 'Neon Circuit', 'Neon', 'Circuit-board edges with chips, blinking LEDs and data packets.', ['Neon', 'Tech']],
+    ['aurora-glow', 'Aurora Glow', 'Neon', 'Waving aurora ribbons, soft light curtains and a shooting star.', ['Neon', 'Night']],
 ];
 
 const borderCategories = [
@@ -41,9 +42,11 @@ const borderCategories = [
     { value: 'neon-2026', label: 'Neon', new: true, theme: 'neon' },
 ].map(({ theme, ...category }) => ({
     ...category,
-    variants: BORDERS.filter(([, , t]) => t === theme).map(([slug, label]) => ({
+    variants: BORDERS.filter(([, , t]) => t === theme).map(([slug, label, , description, tags]) => ({
         value: `border-${slug}`,
         label,
+        description,
+        tags,
         link: img(`border-${slug}`),
         animated: [
             {
@@ -55,12 +58,14 @@ const borderCategories = [
     })),
 }));
 
-const frameEntries = FRAMES.flatMap(([slug, label, category]) => [
-    { value: `frame-${slug}`, label, category, link: img(`frame-${slug}`), animated: false, isFree: true, isNew: true },
+const frameEntries = FRAMES.flatMap(([slug, label, category, description, tags]) => [
+    { value: `frame-${slug}`, label, category, description, tags, link: img(`frame-${slug}`), animated: false, isFree: true, isNew: true },
     {
         value: `frame-${slug}-animated`,
         label: `${label} (Animated)`,
         category,
+        description,
+        tags: [...tags, 'Animated'],
         link: img(`frame-${slug}-animated`),
         animated: true,
         isFree: true,

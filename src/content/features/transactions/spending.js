@@ -68,6 +68,40 @@ const formatPurchases = (count, t = ts) =>
         ? t('spentPerCreator.singlePurchase')
         : t('spentPerCreator.multiplePurchases', { count });
 
+function formatPercent(ratio) {
+    const percent = ratio * 100;
+    if (percent > 0 && percent < 1) return '<1%';
+    return `${percent >= 10 ? Math.round(percent) : percent.toFixed(1).replace(/\.0$/, '')}%`;
+}
+
+function formatChange(current, previous) {
+    if (!previous) return '';
+    const change = (current - previous) / previous;
+    const sign = change > 0 ? '+' : change < 0 ? '−' : '±';
+    return `${sign}${formatPercent(Math.abs(change))}`;
+}
+
+function createStatTile(label, value, hint, trend) {
+    const tile = document.createElement('div');
+    tile.className = 'roflux-spending-stat';
+    const labelEl = document.createElement('span');
+    labelEl.className = 'roflux-spending-stat-label';
+    labelEl.textContent = label;
+    const valueEl = document.createElement('div');
+    valueEl.className = 'roflux-spending-stat-value';
+    if (value instanceof Node) valueEl.appendChild(value);
+    else valueEl.textContent = value;
+    tile.append(labelEl, valueEl);
+    if (hint) {
+        const hintEl = document.createElement('span');
+        hintEl.className = 'roflux-spending-stat-hint';
+        hintEl.textContent = hint;
+        if (trend) hintEl.dataset.trend = trend;
+        tile.appendChild(hintEl);
+    }
+    return tile;
+}
+
 function buildTimeline(transactions, allTransactions, grouping, t) {
     const first = allTransactions.reduce(
         (min, tx) =>
@@ -99,9 +133,44 @@ function buildTimeline(transactions, allTransactions, grouping, t) {
             start,
             label: formatBucket(start, grouping),
             value: bucket.spent,
-            tooltip: `${formatBucket(start, grouping, true)}<br>${ts('spending.robuxAmount', { amount: bucket.spent.toLocaleString() })} · ${formatPurchases(bucket.count, t)}`,
+            count: bucket.count,
         });
     }
+    const grandTotal = timeline.reduce((sum, item) => sum + item.value, 0);
+    timeline.forEach((item, index) => {
+        const lines = [
+            `<b>${formatBucket(item.start, grouping, true)}</b>`,
+            `${ts('spending.robuxAmount', { amount: item.value.toLocaleString() })} · ${formatPurchases(item.count, t)}`,
+        ];
+        if (item.count > 0) {
+            lines.push(
+                ts('spending.stats.averageLine', {
+                    amount: Math.round(
+                        item.value / item.count,
+                    ).toLocaleString(),
+                }),
+            );
+        }
+        if (grandTotal > 0 && item.value > 0) {
+            lines.push(
+                ts('spending.stats.shareOfTotal', {
+                    percent: formatPercent(item.value / grandTotal),
+                }),
+            );
+        }
+        const previous = timeline[index - 1];
+        if (previous && previous.value > 0) {
+            lines.push(
+                ts(
+                    grouping === 'year'
+                        ? 'spending.stats.vsLastYear'
+                        : 'spending.stats.vsLastMonth',
+                    { change: formatChange(item.value, previous.value) },
+                ),
+            );
+        }
+        item.tooltip = lines.join('<br>');
+    });
     return timeline;
 }
 
@@ -234,6 +303,7 @@ function createShimmerList(count) {
 
 function createRowList(rows) {
     const list = document.createElement('div');
+    list.className = 'roflux-spending-list';
     list.style.display = 'grid';
     list.style.gap = '8px';
     for (const row of rows) {
@@ -250,6 +320,18 @@ function createRowList(rows) {
         subtitle.style.opacity = '0.7';
         subtitle.textContent = row.subtitle;
         details.append(title, subtitle);
+        if (Number.isFinite(row.share)) {
+            const share = document.createElement('span');
+            share.className = 'roflux-spending-share-text';
+            share.textContent = ` · ${ts('spending.stats.shareOfTotal', { percent: formatPercent(row.share) })}`;
+            subtitle.appendChild(share);
+            const bar = document.createElement('div');
+            bar.className = 'roflux-spending-share';
+            const fill = document.createElement('span');
+            fill.style.width = `${Math.max(2, Math.min(100, row.share * 100))}%`;
+            bar.appendChild(fill);
+            details.appendChild(bar);
+        }
 
         const target = document.createElement(row.href ? 'a' : 'div');
         if (row.href) {
@@ -267,6 +349,7 @@ function createRowList(rows) {
         target.append(row.thumbnail, details);
 
         const item = document.createElement('div');
+        item.className = 'roflux-spending-row';
         item.style.display = 'flex';
         item.style.alignItems = 'center';
         item.style.gap = '10px';
@@ -447,6 +530,7 @@ export function addBreakdownSection(table, config = {}) {
     const section = document.createElement('section');
     section.setAttribute(marker, 'true');
     section.className = 'roflux-spending-summary';
+    section.dataset.kind = isRevenue ? 'revenue' : 'spending';
     section.style.marginTop = '16px';
     section.style.padding = '16px 0';
     section.style.borderTop =
@@ -477,12 +561,17 @@ export function addBreakdownSection(table, config = {}) {
     limitNote.style.display = 'none';
     titleGroup.append(title, disclaimer, limitNote);
     const totalAmount = document.createElement('div');
+    totalAmount.className = 'roflux-spending-total';
     totalAmount.style.display = 'inline-flex';
     totalAmount.style.alignItems = 'center';
     const groupingContainer = document.createElement('div');
     header.append(titleGroup, totalAmount, groupingContainer);
 
+    const statsStrip = document.createElement('div');
+    statsStrip.className = 'roflux-spending-stats';
+
     const chartContainer = document.createElement('div');
+    chartContainer.className = 'roflux-spending-chart';
     chartContainer.style.marginBottom = '12px';
     chartContainer.appendChild(
         createShimmerBlock({ width: '100%', height: '180px' }),
@@ -515,6 +604,7 @@ export function addBreakdownSection(table, config = {}) {
     const listContainer = document.createElement('div');
     section.append(
         header,
+        statsStrip,
         chartContainer,
         periodRow,
         listControls,
@@ -768,6 +858,99 @@ export function addBreakdownSection(table, config = {}) {
         );
     };
 
+    const renderStats = (inPeriod) => {
+        if (!inPeriod.length) {
+            statsStrip.replaceChildren();
+            statsStrip.style.display = 'none';
+            return;
+        }
+        statsStrip.style.display = '';
+        const total = inPeriod.reduce((sum, tx) => sum + tx.amount, 0);
+        const tiles = [
+            createStatTile(
+                t('spending.stats.purchases'),
+                inPeriod.length.toLocaleString(),
+                period === null
+                    ? t('spending.stats.allTime')
+                    : formatBucket(period, grouping, true),
+            ),
+            createStatTile(
+                t('spending.stats.average'),
+                createAmountElement(Math.round(total / inPeriod.length)),
+                t('spending.stats.perPurchase'),
+            ),
+        ];
+
+        const busiest = timeline.reduce(
+            (best, item) => (!best || item.value > best.value ? item : best),
+            null,
+        );
+        if (busiest && busiest.value > 0) {
+            tiles.push(
+                createStatTile(
+                    grouping === 'year'
+                        ? t('spending.stats.busiestYear')
+                        : t('spending.stats.busiestMonth'),
+                    formatBucket(busiest.start, grouping, true),
+                    t('spending.robuxAmount', {
+                        amount: busiest.value.toLocaleString(),
+                    }),
+                ),
+            );
+        }
+
+        const biggest = inPeriod.reduce(
+            (best, tx) => (!best || tx.amount > best.amount ? tx : best),
+            null,
+        );
+        if (biggest) {
+            tiles.push(
+                createStatTile(
+                    t('spending.stats.biggest'),
+                    createAmountElement(biggest.amount),
+                    biggest.itemName || biggest.gameName || '',
+                ),
+            );
+        }
+
+        if (period === null && timeline.length >= 2) {
+            const current = timeline[timeline.length - 1];
+            const previous = timeline[timeline.length - 2];
+            const change = previous.value
+                ? (current.value - previous.value) / previous.value
+                : null;
+            tiles.push(
+                createStatTile(
+                    grouping === 'year'
+                        ? t('spending.stats.thisYear')
+                        : t('spending.stats.thisMonth'),
+                    createAmountElement(current.value),
+                    change === null
+                        ? t('spending.stats.nothingBefore')
+                        : ts(
+                              grouping === 'year'
+                                  ? 'spending.stats.vsLastYear'
+                                  : 'spending.stats.vsLastMonth',
+                              {
+                                  change: formatChange(
+                                      current.value,
+                                      previous.value,
+                                  ),
+                              },
+                          ),
+                    change === null
+                        ? undefined
+                        : change > 0
+                          ? 'up'
+                          : change < 0
+                            ? 'down'
+                            : 'flat',
+                ),
+            );
+        }
+        statsStrip.replaceChildren(...tiles);
+    };
+
     const renderList = async () => {
         const token = ++renderToken;
         const inPeriod = getInPeriod();
@@ -776,6 +959,7 @@ export function addBreakdownSection(table, config = {}) {
                 inPeriod.reduce((sum, tx) => sum + tx.amount, 0),
             ),
         );
+        renderStats(inPeriod);
 
         const entries = getEntries();
         if (selected)
@@ -830,24 +1014,37 @@ export function addBreakdownSection(table, config = {}) {
             return;
         }
 
+        const entriesTotal = entries.reduce(
+            (sum, entry) => sum + entry.totalSpent,
+            0,
+        );
+        const shareOf = (rows) =>
+            entriesTotal
+                ? rows.map((row, index) => ({
+                      ...row,
+                      share: visible[index].totalSpent / entriesTotal,
+                  }))
+                : rows;
         showRows(
-            visible.map((entry) =>
-                view === 'games'
-                    ? createGameRow(
-                          entry,
-                          getCachedThumbnail('GameIcon', entry.universeId),
-                          selectGame,
-                          t,
-                      )
-                    : createCreatorRow(
-                          entry,
-                          getCachedThumbnail(
-                              getCreatorThumbnailType(entry),
-                              entry.id,
+            shareOf(
+                visible.map((entry) =>
+                    view === 'games'
+                        ? createGameRow(
+                              entry,
+                              getCachedThumbnail('GameIcon', entry.universeId),
+                              selectGame,
+                              t,
+                          )
+                        : createCreatorRow(
+                              entry,
+                              getCachedThumbnail(
+                                  getCreatorThumbnailType(entry),
+                                  entry.id,
+                              ),
+                              selectCreator,
+                              t,
                           ),
-                          selectCreator,
-                          t,
-                      ),
+                ),
             ),
         );
         const rows =
@@ -855,7 +1052,7 @@ export function addBreakdownSection(table, config = {}) {
                 ? await buildGameRows(visible, selectGame, t)
                 : await buildCreatorRows(visible, selectCreator, t);
         if (token !== renderToken) return;
-        showRows(rows);
+        showRows(shareOf(rows));
     };
 
     const load = async () => {

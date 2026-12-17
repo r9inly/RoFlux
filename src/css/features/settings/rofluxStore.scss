@@ -111,7 +111,21 @@
 }
 
 .rf-store-grid {
+    // Wrapping rows instead of a fixed grid: a card left alone on the last row
+    // stretches to fill it, so there are never empty gaps
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: stretch !important;
     gap: 14px !important;
+
+    > .rf-store-card {
+        flex: 1 1 300px;
+        min-width: 0;
+    }
+
+    > .rf-store-frame-card {
+        flex-basis: 340px;
+    }
 }
 
 .rf-store-card {
@@ -174,4 +188,68 @@
     min-height: 32px;
     border-radius: 999px !important;
     @include fx.glow(false);
+}
+
+// Card description + tag chips
+.rf-store-card-details {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    width: 100%;
+    margin: 0 0 8px;
+}
+
+.rf-store-card-desc {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--roflux-secondary-text-color);
+    text-wrap: pretty;
+}
+
+.rf-store-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+.rf-store-tag {
+    --tag: var(--roflux-accent, #f7f7f8);
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tag);
+    background: color-mix(in srgb, var(--tag) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tag) 28%, transparent);
+
+    &[data-tag='winter'],
+    &[data-tag='ice'] {
+        --tag: #8fd3ff;
+    }
+    &[data-tag='neon'],
+    &[data-tag='glow'] {
+        --tag: #ff6be6;
+    }
+    &[data-tag='tech'] {
+        --tag: #4dffa6;
+    }
+    &[data-tag='night'],
+    &[data-tag='space'] {
+        --tag: #b39bff;
+    }
+    &[data-tag='lights'],
+    &[data-tag='topper'] {
+        --tag: #ffd25c;
+    }
+    &[data-tag='animated'] {
+        --tag: #7cf0d4;
+    }
 }

@@ -233,3 +233,230 @@ $glow: 0 0 18px
     cursor: default;
     box-shadow: $glow;
 }
+
+// Transactions: Spending / Revenue breakdown as a RoFlux card
+.roflux-spending-summary {
+    margin-top: 20px !important;
+    padding: 20px !important;
+    border: 1px solid $line !important;
+    border-radius: 18px;
+    background: color-mix(
+        in srgb,
+        var(--roflux-main-text-color, #fff) 2.5%,
+        transparent
+    );
+
+    h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 20px;
+        font-weight: 800;
+
+        img {
+            margin-right: 0 !important;
+            border-radius: 6px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        padding: 14px !important;
+        border-radius: 14px;
+    }
+}
+
+.roflux-spending-total {
+    gap: 4px;
+    padding: 6px 12px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: $soft;
+    font-weight: 700;
+}
+
+.roflux-spending-chart {
+    padding: 14px 14px 10px;
+    border: 1px solid $line;
+    border-radius: 14px;
+}
+
+// Chart bars: soft fade, glow on hover
+.roflux-bar-chart .roflux-bar {
+    transition:
+        opacity 0.15s,
+        filter 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.roflux-bar-chart div:hover > .roflux-bar {
+    box-shadow: 0 0 16px
+        color-mix(in srgb, var(--roflux-main-text-color, #fff) 30%, transparent);
+    filter: brightness(1.08);
+}
+
+// Creator / experience rows: numbered hover cards
+.roflux-spending-list {
+    counter-reset: rf-rank;
+}
+
+.roflux-spending-row {
+    counter-increment: rf-rank;
+    padding: 6px 10px 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+
+    &::before {
+        content: counter(rf-rank);
+        flex: 0 0 22px;
+        color: var(--roflux-secondary-text-color);
+        font-size: 12px;
+        font-weight: 800;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &:hover {
+        border-color: $line;
+        background: $soft;
+    }
+
+    img,
+    .thumbnail-2d-container {
+        border-radius: 10px !important;
+    }
+}
+
+/* Spending / Revenue — detail strip + share bars */
+.roflux-spending-summary {
+    .roflux-spending-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 4px 0 14px;
+    }
+
+    .roflux-spending-stat {
+        position: relative;
+        display: grid;
+        gap: 3px;
+        min-width: 0;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--roflux-border-color, rgba(255, 255, 255, 0.1));
+        background:
+            radial-gradient(
+                120% 90% at 0% 0%,
+                color-mix(in srgb, var(--roflux-accent, #f7f7f8) 7%, transparent),
+                transparent 60%
+            ),
+            color-mix(in srgb, var(--roflux-text-color, #fff) 3%, transparent);
+        transition:
+            border-color 0.2s,
+            transform 0.2s;
+
+        &:hover {
+            transform: translateY(-1px);
+            border-color: color-mix(
+                in srgb,
+                var(--roflux-accent, #f7f7f8) 30%,
+                transparent
+            );
+        }
+    }
+
+    .roflux-spending-stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--roflux-secondary-text-color);
+    }
+
+    .roflux-spending-stat-value {
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        .text-robux {
+            font-size: 18px;
+            font-weight: 800;
+        }
+    }
+
+    .roflux-spending-stat-hint {
+        font-size: 12px;
+        color: var(--roflux-secondary-text-color);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &[data-trend] {
+            justify-self: start;
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+        &[data-trend='up'] {
+            color: #5fd68a;
+            background: rgba(95, 214, 138, 0.12);
+        }
+        &[data-trend='down'] {
+            color: #ff7b7b;
+            background: rgba(255, 123, 123, 0.12);
+        }
+        &[data-trend='flat'] {
+            background: color-mix(in srgb, var(--roflux-text-color, #fff) 8%, transparent);
+        }
+    }
+
+    &[data-kind='spending'] .roflux-spending-stat-hint[data-trend] {
+        color: var(--roflux-text-color, #f2f2f3);
+        background: color-mix(in srgb, var(--roflux-text-color, #fff) 9%, transparent);
+    }
+
+    .roflux-spending-share-text {
+        opacity: 0.85;
+    }
+
+    .roflux-spending-share {
+        height: 4px;
+        margin-top: 6px;
+        width: 100%;
+        max-width: 260px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--roflux-text-color, #fff) 8%, transparent);
+
+        > span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(
+                90deg,
+                color-mix(in srgb, var(--roflux-accent, #f7f7f8) 45%, transparent),
+                var(--roflux-accent, #f7f7f8)
+            );
+            box-shadow: 0 0 8px color-mix(in srgb, var(--roflux-accent, #f7f7f8) 35%, transparent);
+            transform-origin: left;
+            animation: roflux-share-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+    }
+}
+
+@keyframes roflux-share-grow {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .roflux-spending-summary .roflux-spending-share > span {
+        animation: none;
+    }
+}

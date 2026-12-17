@@ -2,19 +2,20 @@ import { getAssets, isUsingOldRofluxLogo } from '../assets.js';
 import {
     CREATOR_USER_ID,
     CONTRIBUTOR_USER_IDS,
-    RAT_BADGE_USER_ID,
-    BLAHAJ_BADGE_USER_ID,
-    CAM_BADGE_USER_ID,
-    alice_badge_user_id,
     TESTER_USER_IDS,
     ARTIST_USER_IDS,
     TRANSLATOR_USER_IDS,
-    GILBERT_USER_ID,
     Robux,
 } from './userIds.js';
 
 const assets = getAssets();
 const ROFLUX_LOGO_ASSET_NAME = 'rofluxIcon';
+
+// RoFlux creator badge: a gold crown on a dark coin.
+const CREATOR_BADGE_ICON = `data:image/svg+xml,${encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d5"/><stop offset=".55" stop-color="#ffd166"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#111214"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="url(#r)"/><circle cx="32" cy="32" r="28" fill="none" stroke="url(#g)" stroke-width="3"/><path d="M17 41.5 14.5 23l10 7.5L32 17l7.5 13.5 10-7.5L47 41.5Z" fill="url(#g)" stroke="#fff3c4" stroke-width="1.2" stroke-linejoin="round"/><rect x="17" y="44" width="30" height="5" rx="2.5" fill="url(#g)"/><circle cx="32" cy="17" r="2.6" fill="#fff"/><circle cx="14.5" cy="23" r="2.2" fill="#fff"/><circle cx="49.5" cy="23" r="2.2" fill="#fff"/></svg>',
+)}`;
+
 const DONATOR_BADGE_STYLES = {
     contributor: {
         filter: 'sepia(80%) saturate(300%) brightness(90%) hue-rotate(-20deg)',
@@ -74,7 +75,7 @@ export const BADGE_CONFIG = {
     creator: {
         type: 'header',
         userIds: [CREATOR_USER_ID],
-        iconAssetName: ROFLUX_LOGO_ASSET_NAME,
+        icon: CREATOR_BADGE_ICON,
         tooltip: 'Creator of RoFlux',
         confettiAssetName: ROFLUX_LOGO_ASSET_NAME,
         style: {},
@@ -200,69 +201,11 @@ export const BADGE_CONFIG = {
     gilbert: {
         type: 'badge',
         userIds: [CREATOR_USER_ID],
-        iconAssetName: ROFLUX_LOGO_ASSET_NAME,
-        name: 'Gilbert',
+        icon: CREATOR_BADGE_ICON,
+        name: 'RoFlux Creator',
         tooltip: 'Creator of RoFlux',
         confettiAssetName: ROFLUX_LOGO_ASSET_NAME,
         alwaysShow: true,
-    },
-    gilbertmaker: {
-        type: 'badge',
-        userIds: [GILBERT_USER_ID],
-        icon: assets.oldRofluxIcon,
-        name: 'Gilbert',
-        tooltip:
-            'Maker of Fisch, where Gilbert (an older icon of RoFlux) comes from',
-        confetti: assets.oldRofluxIcon,
-    },
-    rat: {
-        type: 'badge',
-        userIds: [RAT_BADGE_USER_ID],
-        icon: assets.ratBadgeIcon,
-        name: 'I make rats',
-        tooltip: 'I make rats',
-        confetti: assets.fishConfetti,
-    },
-    blahaj: {
-        type: 'badge',
-        userIds: [BLAHAJ_BADGE_USER_ID],
-        icon: assets.blahaj,
-        name: 'BLAHAJ :3',
-        tooltip: 'BLAHAJ :3',
-        confetti: assets.blahaj,
-    },
-    cam: {
-        type: 'header',
-        userIds: [CAM_BADGE_USER_ID],
-        icon: assets.cam,
-        name: 'kat >w<',
-        tooltip: 'kat >w<',
-        confetti: assets.cam,
-    },
-    camEasterEgg: {
-        type: 'badge',
-        userIds: [CAM_BADGE_USER_ID],
-        icon: assets.cam,
-        name: 'kat >w<',
-        tooltip: 'kat >w<',
-        confetti: assets.cam,
-    },
-    alice: {
-        type: 'header',
-        userIds: [alice_badge_user_id],
-        icon: assets.alice,
-        name: 'silly goober',
-        tooltip: 'silly goober',
-        confetti: assets.alice,
-        size: '28px',
-    },
-    aliceegg: {
-        type: 'badge',
-        userIds: [alice_badge_user_id],
-        icon: assets.alice,
-        name: 'silly goober',
-        tooltip: 'silly goober',
-        confetti: assets.alice,
     },
     robux: {
         type: 'header',

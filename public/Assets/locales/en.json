@@ -1200,7 +1200,23 @@
         "noPurchasesInPeriod": "No purchases in this period.",
         "scanInProgress": "Transaction scan in progress. This may take a while.",
         "robloxLimit": "Unable to load older transactions due to Roblox limitations.",
-        "loadError": "Unable to load spending."
+        "loadError": "Unable to load spending.",
+        "stats": {
+            "purchases": "Purchases",
+            "allTime": "All time",
+            "average": "Average",
+            "perPurchase": "Per purchase",
+            "busiestMonth": "Busiest month",
+            "busiestYear": "Busiest year",
+            "biggest": "Biggest purchase",
+            "thisMonth": "This month",
+            "thisYear": "This year",
+            "nothingBefore": "Nothing the month before",
+            "vsLastMonth": "{{change}} vs last month",
+            "vsLastYear": "{{change}} vs last year",
+            "shareOfTotal": "{{percent}} of total",
+            "averageLine": "Avg {{amount}} Robux each"
+        }
     },
     "revenue": {
         "title": "Revenue",
@@ -1213,7 +1229,14 @@
         "mostSales": "Most sales",
         "singleSale": "1 sale",
         "multipleSales": "{{count}} sales",
-        "unknownBuyer": "Unknown buyer"
+        "unknownBuyer": "Unknown buyer",
+        "stats": {
+            "sales": "Sales",
+            "perSale": "Per sale",
+            "biggest": "Biggest sale",
+            "busiestMonth": "Best month",
+            "busiestYear": "Best year"
+        }
     },
     "settings": {
         "tabs": {

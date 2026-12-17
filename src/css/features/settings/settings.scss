@@ -1397,3 +1397,309 @@ body.roflux-settings-page #info-credits-background-wrapper:has(> .roflux-perks) 
     border: 0 !important;
     background: transparent !important;
 }
+
+// ---------------------------------------------------------------------------
+// Setting controls: one consistent RoFlux look for every input type
+// ---------------------------------------------------------------------------
+body.roflux-settings-page {
+    --rf-field-bg: color-mix(in srgb, var(--roflux-main-text-color) 4%, transparent);
+    --rf-field-bg-hover: color-mix(in srgb, var(--roflux-main-text-color) 7%, transparent);
+    --rf-focus: 0 0 0 1px var(--roflux-accent),
+        0 0 14px color-mix(in srgb, var(--roflux-main-text-color) 18%, transparent);
+
+    // Dropdowns (select settings, theme pickers, region pickers…)
+    .roflux-dropdown-trigger {
+        min-height: 38px;
+        padding: 0 12px !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: 10px !important;
+        background-color: var(--rf-field-bg) !important;
+        font-weight: 600;
+        transition:
+            border-color 0.15s ease,
+            background-color 0.15s ease,
+            box-shadow 0.2s ease;
+
+        &:hover {
+            border-color: var(--rf-line-strong) !important;
+            background-color: var(--rf-field-bg-hover) !important;
+        }
+
+        &:focus-visible,
+        &[aria-expanded='true'] {
+            box-shadow: var(--rf-focus);
+        }
+    }
+
+    // Text, number and list inputs
+    .setting input[type='text'],
+    .setting input[type='number'],
+    .setting input[type='url'],
+    .setting input[type='search']:not(#settings-search-input),
+    .setting textarea,
+    .roflux-catalog-input-base {
+        min-height: 38px;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: 10px !important;
+        background-color: var(--rf-field-bg) !important;
+        color: var(--roflux-main-text-color) !important;
+        transition:
+            border-color 0.15s ease,
+            box-shadow 0.2s ease;
+
+        &:hover {
+            border-color: var(--rf-line-strong) !important;
+        }
+
+        &:focus,
+        &:focus-within {
+            outline: none;
+            box-shadow: var(--rf-focus);
+        }
+    }
+
+    .setting textarea {
+        padding: 10px 12px;
+        line-height: 1.5;
+    }
+
+    .roflux-number-input-wrapper {
+        border-radius: 10px;
+    }
+
+    .list-inputs-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .roflux-setting-input-counter {
+        color: var(--roflux-secondary-text-color);
+        font-size: 11.5px;
+        font-weight: 600;
+    }
+
+    // Color pickers: round swatches with a ring
+    .setting input[type='color'] {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid var(--rf-line-strong);
+        border-radius: 50%;
+        background: none;
+        cursor: pointer;
+        appearance: none;
+        overflow: hidden;
+
+        &::-webkit-color-swatch-wrapper {
+            padding: 3px;
+        }
+
+        &::-webkit-color-swatch {
+            border: none;
+            border-radius: 50%;
+        }
+
+        &::-moz-color-swatch {
+            border: none;
+            border-radius: 50%;
+        }
+
+        &:hover {
+            box-shadow: var(--rf-focus);
+        }
+    }
+
+    // Sliders: thin track with a white glowing thumb
+    .setting input[type='range'] {
+        height: 4px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--roflux-main-text-color) 18%, transparent);
+        outline: none;
+        cursor: pointer;
+        appearance: none;
+        accent-color: var(--roflux-accent);
+
+        &::-webkit-slider-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--roflux-accent);
+            box-shadow: 0 0 10px color-mix(in srgb, var(--roflux-main-text-color) 35%, transparent);
+            appearance: none;
+        }
+
+        &::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border: none;
+            border-radius: 50%;
+            background: var(--roflux-accent);
+        }
+    }
+
+    // File pickers: pill button instead of the browser's default
+    .setting input[type='file'] {
+        color: var(--roflux-secondary-text-color);
+        font-size: 13px;
+
+        &::file-selector-button {
+            margin-right: 10px;
+            padding: 8px 14px;
+            border: 1px solid var(--rf-line-strong);
+            border-radius: 999px;
+            background: var(--rf-field-bg);
+            color: var(--roflux-main-text-color);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        &:hover::file-selector-button {
+            background: var(--rf-field-bg-hover);
+        }
+    }
+
+    // Buttons inside settings
+    .setting .roflux-ui-btn {
+        min-height: 36px;
+        border-radius: 999px;
+        font-weight: 700;
+    }
+
+    .setting .roflux-ui-btn:not(.roflux-btn-primary) {
+        border: 1px solid var(--rf-line-strong) !important;
+        background-color: var(--rf-field-bg) !important;
+        color: var(--roflux-main-text-color) !important;
+
+        &:hover {
+            background-color: var(--rf-field-bg-hover) !important;
+        }
+    }
+
+    // Child settings sit in a tidy indented group
+    .setting-controls {
+        gap: 12px;
+    }
+
+    .child-setting-item + .child-setting-item {
+        margin-top: 10px;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Theme editor (Custom Theme Colors)
+// ---------------------------------------------------------------------------
+.roflux-theme-vars-panel {
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid
+        color-mix(in srgb, var(--roflux-main-text-color) 11%, transparent);
+    border-radius: 16px;
+    background: color-mix(
+        in srgb,
+        var(--roflux-main-text-color) 3%,
+        var(--roflux-container-background-color)
+    );
+}
+
+.roflux-theme-vars-saved {
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid
+        color-mix(in srgb, var(--roflux-main-text-color) 10%, transparent);
+    border-radius: 12px;
+}
+
+.roflux-theme-vars-saved-row {
+    gap: 10px;
+
+    > .roflux-ui-btn {
+        flex: 0 0 auto;
+    }
+}
+
+.roflux-custom-theme-selector-group-title {
+    margin: 10px 0 2px;
+    color: var(--roflux-secondary-text-color);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.roflux-theme-vars-row {
+    grid-template-columns: minmax(0, 1fr) 30px minmax(80px, 140px) 42px 64px;
+    gap: 12px;
+    min-height: 44px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+        background: color-mix(in srgb, var(--roflux-main-text-color) 5%, transparent);
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: minmax(0, 1fr) 30px 70px 40px;
+
+        .roflux-theme-vars-row-reset {
+            grid-column: 1 / -1;
+            justify-self: end;
+        }
+    }
+}
+
+.roflux-theme-vars-row-edited .roflux-theme-vars-row-label::after {
+    background: var(--roflux-accent);
+    box-shadow: 0 0 6px var(--roflux-accent);
+}
+
+.roflux-theme-vars-row input[type='color'] {
+    width: 28px;
+    height: 28px;
+    border: 1px solid
+        color-mix(in srgb, var(--roflux-main-text-color) 24%, transparent);
+    border-radius: 50%;
+
+    &::-webkit-color-swatch-wrapper {
+        padding: 2px;
+    }
+
+    &::-webkit-color-swatch,
+    &::-moz-color-swatch {
+        border-radius: 50%;
+    }
+}
+
+.roflux-theme-vars-row input[type='range'] {
+    height: 4px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--roflux-main-text-color) 18%, transparent);
+    appearance: none;
+    accent-color: var(--roflux-accent);
+
+    &::-webkit-slider-thumb {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--roflux-accent);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--roflux-main-text-color) 35%, transparent);
+        appearance: none;
+    }
+
+    &::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border: none;
+        border-radius: 50%;
+        background: var(--roflux-accent);
+    }
+}
+
+.roflux-theme-vars-row-reset {
+    border-radius: 999px !important;
+}
+
+.roflux-theme-vars-preset-dropdown {
+    width: 220px;
+}

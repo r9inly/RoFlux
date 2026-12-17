@@ -19,7 +19,7 @@ export function createBarChart({
     data = [],
     height = DEFAULT_HEIGHT,
     formatValue = (value) => value.toLocaleString(),
-    barColor = 'var(--roflux-playbutton-color, #3fc679)',
+    barColor = 'linear-gradient(180deg, var(--roflux-accent, #f7f7f8) 0%, color-mix(in srgb, var(--roflux-accent, #f7f7f8) 38%, transparent) 100%)',
     emptyText = '',
     maxLabels = 8,
     onSelect = null,
@@ -126,11 +126,12 @@ export function createBarChart({
             column.style.cursor = onSelect ? 'pointer' : 'default';
 
             const bar = document.createElement('div');
+            bar.className = 'roflux-bar';
             bar.style.width = '100%';
             bar.style.height = max > 0 ? `${(value / max) * 100}%` : '0';
             bar.style.minHeight = value > 0 ? '2px' : '0';
             bar.style.background = barColor;
-            bar.style.borderRadius = '3px 3px 0 0';
+            bar.style.borderRadius = '6px 6px 2px 2px';
             bar.style.transition = 'opacity 0.15s';
             column.appendChild(bar);
             bars.push(bar);

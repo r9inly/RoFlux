@@ -111,8 +111,7 @@ let REGIONS = {};
 const DONATOR_PERKS_UNIVERSE_ID = '6636123928';
 const DONATOR_PERKS_GAME_URL =
     'https://www.roblox.com/games/store-section/' + DONATOR_PERKS_UNIVERSE_ID;
-const DONATOR_PERKS_FALLBACK_ONSALE_URL =
-    'https://github.com/r9inly/RoFlux';
+const DONATOR_PERKS_FALLBACK_ONSALE_URL = 'https://github.com/r9inly/RoFlux';
 const CUSTOM_PROFILE_BADGE_ITEM_URL =
     'https://www.roblox.com/game-pass/2128964370/Custom-Profile';
 const GITHUB_SPONSORS_URL = 'https://github.com/r9inly/RoFlux';
@@ -157,6 +156,40 @@ let topDonatorsCache = null;
 let githubSponsorsCache = null;
 let ownedBordersCache = null;
 const priceCache = new Map();
+
+// Short description + tag chips under a store card's title (only when the
+// catalog entry has them, so older items look as before).
+function createStoreCardDetails(item) {
+    const description =
+        typeof item?.description === 'string' ? item.description.trim() : '';
+    const tags = Array.isArray(item?.tags)
+        ? item.tags.filter((tag) => typeof tag === 'string' && tag.trim())
+        : [];
+    if (!description && !tags.length) return null;
+
+    const details = document.createElement('div');
+    details.className = 'rf-store-card-details';
+    if (description) {
+        const text = document.createElement('p');
+        text.className = 'rf-store-card-desc';
+        text.textContent = description;
+        details.appendChild(text);
+    }
+    if (tags.length) {
+        const row = document.createElement('div');
+        row.className = 'rf-store-card-tags';
+        for (const tag of tags.slice(0, 4)) {
+            const chip = document.createElement('span');
+            chip.className = 'rf-store-tag';
+            chip.dataset.tag = tag.trim().toLowerCase();
+            chip.textContent = tag.trim();
+            row.appendChild(chip);
+        }
+        details.appendChild(row);
+    }
+    return details;
+}
+
 const artistCache = new Map();
 const frameAssetDetailsCache = new Map();
 
@@ -301,9 +334,7 @@ async function renderChangelogs(container) {
 async function openDonatorPerksDonationUrl() {
     let canPlayUniverse = false;
     let canPlayUniverseReason = 'Unknown';
-    const btn = document.querySelector(
-        '#roflux-donator-perks-donation-button',
-    );
+    const btn = document.querySelector('#roflux-donator-perks-donation-button');
 
     btn.dataset.rofluxDonatorPerksDonationButtonLoading = true;
 
@@ -1382,9 +1413,8 @@ async function openBorderOverlay(
                         </span>
                         <span class="roflux-free-label" style="color: var(--roflux-main-text-color); margin-left: 4px; cursor: help; font-size: 16px;">${tier >= 3 ? ui('store.free') : ui('store.owned')}</span>
                     `; //Verified
-                    const freeLabel = priceLabel.querySelector(
-                        '.roflux-free-label',
-                    );
+                    const freeLabel =
+                        priceLabel.querySelector('.roflux-free-label');
                     addTooltip(
                         freeLabel,
                         tier >= 3
@@ -1729,7 +1759,7 @@ function getDonatorPerksHtml() {
             <div class="roflux-github-sponsors-section">
                 <h3 class="roflux-donator-section-heading roflux-github-sponsors-heading">
                     <a class="roflux-github-sponsors-link" href="${GITHUB_SPONSORS_URL}" target="_blank" rel="noopener noreferrer">${ui('donation.githubSponsors')}</a>
-                    <img class="roflux-github-sponsors-blush" src="${assets.blush}" alt="" aria-hidden="true" />
+                    <svg class="roflux-github-sponsors-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.6 13.3a4.9 4.9 0 0 1 6.9-6.9l.5.5.5-.5a4.9 4.9 0 0 1 6.9 6.9Z"/></svg>
                 </h3>
                 <div id="roflux-github-sponsors" aria-label="${ui('donation.githubSponsors')}"></div>
             </div>
@@ -3941,9 +3971,10 @@ async function renderStoreBorders(container) {
                                         </span>
                                         <span class="roflux-free-label" style="color: var(--roflux-main-text-color); margin-left: 4px; cursor: help; font-size: 14px;">${tier >= 3 ? ui('store.free') : ui('store.owned')}</span>
                                     `; //Verified
-                                    const freeLabel = priceLabel.querySelector(
-                                        '.roflux-free-label',
-                                    );
+                                    const freeLabel =
+                                        priceLabel.querySelector(
+                                            '.roflux-free-label',
+                                        );
                                     if (freeLabel) {
                                         addTooltip(
                                             freeLabel,
@@ -3978,7 +4009,10 @@ async function renderStoreBorders(container) {
                 }
 
                 priceLabel.classList.add('rf-store-price');
-                variantCard.append(previewRow, variantLabel, priceLabel);
+                variantCard.append(previewRow, variantLabel);
+                const variantDetails = createStoreCardDetails(variant);
+                if (variantDetails) variantCard.appendChild(variantDetails);
+                variantCard.appendChild(priceLabel);
                 variantsGrid.appendChild(variantCard);
 
                 const intersection = observeIntersection(
@@ -4559,6 +4593,8 @@ async function renderStoreFrames(container) {
                     'color: var(--roflux-main-text-color); font-weight: 600; font-size: 13px; text-align: center; margin: 4px 0;';
                 frameLabel.textContent = frame.label;
                 frameCard.appendChild(frameLabel);
+                const frameDetails = createStoreCardDetails(frame);
+                if (frameDetails) frameCard.appendChild(frameDetails);
 
                 const priceLabel = document.createElement('div');
                 if (!frame.isFree) {
@@ -4625,9 +4661,8 @@ async function renderStoreFrames(container) {
                                 </span>
                                 <span class="roflux-free-label" style="color: var(--roflux-main-text-color); margin-left: 4px; cursor: help; font-size: 14px;">${ts('profileFrame.owned')}</span>
                             `; //Verified
-                            const freeLabel = priceLabel.querySelector(
-                                '.roflux-free-label',
-                            );
+                            const freeLabel =
+                                priceLabel.querySelector('.roflux-free-label');
                             if (freeLabel) {
                                 addTooltip(
                                     freeLabel,
@@ -4940,15 +4975,13 @@ export async function updateContent(buttonInfo, contentContainer) {
         if (settingsSection && Object.keys(rofluxSettings).length > 0) {
             const rofluxSettingsFragment = document.createDocumentFragment();
 
-            Object.entries(rofluxSettings).forEach(
-                ([settingName, setting]) => {
-                    if (!setting.hidden) {
-                        rofluxSettingsFragment.appendChild(
-                            generateSingleSettingHTML(settingName, setting),
-                        );
-                    }
-                },
-            );
+            Object.entries(rofluxSettings).forEach(([settingName, setting]) => {
+                if (!setting.hidden) {
+                    rofluxSettingsFragment.appendChild(
+                        generateSingleSettingHTML(settingName, setting),
+                    );
+                }
+            });
 
             if (rofluxSettingsFragment.childNodes.length > 0) {
                 settingsSection.appendChild(rofluxSettingsFragment);
