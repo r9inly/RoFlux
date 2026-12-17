@@ -786,7 +786,6 @@ export function generateSettingInput(settingName, setting, REGIONS = {}) {
         const wrapper = document.createElement('div');
         wrapper.id = settingName;
         wrapper.dataset.settingName = settingName;
-
         wrapper.style.marginLeft = 'auto';
 
         const toggleWrapper = document.createElement('label');
@@ -796,117 +795,103 @@ export function generateSettingInput(settingName, setting, REGIONS = {}) {
         );
         const toggleInput = toggleWrapper.querySelector('input');
         toggleInput.checked = setting.default.enabled ?? true;
-
         wrapper.append(toggleWrapper);
 
+        // Editor layout: a large live preview on top, controls in one row below.
         const contentBody = document.createElement('div');
-        contentBody.style.cssText = `
-            display: flex; flex-direction: column; gap: 12px;
-            background: var(--roflux-container-background-color);
-            padding: 15px; border-radius: 12px;
-            margin-top: 10px; margin-left: 24px;
-        `;
+        contentBody.className = 'roflux-gradient-editor';
         wrapper.rofluxVisualizer = contentBody;
 
-        const controls = document.createElement('div');
-        controls.style.cssText =
-            'display: flex; gap: 10px; align-items: center; justify-content: center;';
+        const isTextGradient = !setting.avatarPreview;
+        const preview = document.createElement('div');
+        preview.className = 'roflux-gradient-preview';
+        preview.classList.toggle('is-fill', !isTextGradient);
+        const previewText = document.createElement('span');
+        previewText.className = 'roflux-gradient-preview-text';
+        previewText.textContent =
+            setting.previewText || (isTextGradient ? 'RoFlux' : '');
+        preview.append(previewText);
 
-        const createSwatch = (id) => {
+        const controls = document.createElement('div');
+        controls.className = 'roflux-gradient-controls';
+
+        const makeGroup = (labelText, ...children) => {
+            const group = document.createElement('div');
+            group.className = 'roflux-gradient-group';
+            const label = document.createElement('span');
+            label.className = 'roflux-gradient-label';
+            label.textContent = labelText;
+            const body = document.createElement('div');
+            body.className = 'roflux-gradient-group-body';
+            body.append(...children);
+            group.append(label, body);
+            return group;
+        };
+
+        const createSwatch = () => {
             const inp = document.createElement('input');
             inp.type = 'color';
-            inp.style.cssText =
-                'width: 32px; height: 32px; border: 2px solid var(--roflux-main-text-color); border-radius: 8px; cursor: pointer; background: none; padding: 0;';
+            inp.className = 'roflux-gradient-swatch';
             return inp;
         };
 
         const supportsThirdColor =
             setting.colorCount >= 3 || Boolean(setting.default.color3);
-        const color1 = createSwatch('c1');
-        const color2 = createSwatch('c2');
-        const color3 = supportsThirdColor ? createSwatch('c3') : null;
+        const color1 = createSwatch();
+        const color2 = createSwatch();
+        const color3 = supportsThirdColor ? createSwatch() : null;
         color1.value = setting.default.color1;
         color2.value = setting.default.color2;
         if (color3)
             color3.value = setting.default.color3 || setting.default.color2;
-
-        const fadeContainer = document.createElement('div');
-        fadeContainer.style.cssText =
-            'display: flex; flex-direction: column; gap: 10px; width: 100%;';
-
-        const fadeLabel = document.createElement('div');
-        fadeLabel.className = 'text-label-small';
-        fadeLabel.textContent = ts('settings.ui.controls.fadeStrength');
-        fadeLabel.style.fontSize = '12px';
 
         const fadeSlider = document.createElement('input');
         fadeSlider.type = 'range';
         fadeSlider.min = '0';
         fadeSlider.max = '100';
         fadeSlider.value = setting.default.fade;
-        fadeSlider.style.cssText = `
-            width: 100%; height: 6px; border-radius: 5px; background: var(--roflux-border-color);
-            outline: none; cursor: pointer; appearance: none;
-        `;
+        fadeSlider.className = 'roflux-gradient-range';
+        const fadeValue = document.createElement('span');
+        fadeValue.className = 'roflux-gradient-value';
 
-        const rangeStyle = document.createElement('style');
-        rangeStyle.textContent = `
-            #${settingName} input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--roflux-main-text-color); cursor: pointer; }
-            #${settingName} input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--roflux-main-text-color); cursor: pointer; border: none; }
-        `;
-        wrapper.append(rangeStyle);
-        fadeContainer.append(fadeLabel, fadeSlider);
+        const angleDial = document.createElement('div');
+        angleDial.className = 'roflux-gradient-dial';
+        angleDial.tabIndex = 0;
+        angleDial.setAttribute('role', 'slider');
+        angleDial.setAttribute('aria-valuemin', '0');
+        angleDial.setAttribute('aria-valuemax', '359');
+        const angleNeedle = document.createElement('div');
+        angleNeedle.className = 'roflux-gradient-needle';
+        angleDial.append(angleNeedle);
+        const angleValue = document.createElement('span');
+        angleValue.className = 'roflux-gradient-value';
 
-        const preview = document.createElement('div');
-        preview.style.cssText = `
-            width: 100%; height: 60px; border-radius: 8px; position: relative;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); overflow: hidden;
-            cursor: crosshair; display: flex; align-items: center; justify-content: center;
-        `;
-
-        const angleCircle = document.createElement('div');
-        angleCircle.style.cssText = `
-            width: 40px; height: 40px; border: 2px dashed var(--roflux-main-text-color);
-            opacity: 0.5;
-            border-radius: 50%; position: relative; pointer-events: none;
-            background: var(--roflux-container-background-color);
-        `;
-
-        const angleLine = document.createElement('div');
-        angleLine.style.cssText = `
-            position: absolute; width: 2px; height: 20px; background: var(--roflux-main-text-color);
-            bottom: 50%; left: calc(50% - 1px); transform-origin: bottom center;
-        `;
-
-        const handle = document.createElement('div');
-        handle.style.cssText = `
-            position: absolute; width: 14px; height: 14px; background: var(--roflux-main-text-color);
-            border: 2px solid var(--roflux-main-background-color); border-radius: 50%; top: -7px; left: -6px;
-        `;
-
-        angleLine.appendChild(handle);
-        angleCircle.appendChild(angleLine);
-        preview.appendChild(angleCircle);
-        controls.append(color1, color2);
-        if (color3) controls.append(color3);
-        contentBody.append(controls, fadeContainer, preview);
+        controls.append(
+            makeGroup(
+                ts('settings.ui.controls.colors'),
+                ...[color1, color2, color3].filter(Boolean),
+            ),
+            makeGroup(
+                ts('settings.ui.controls.fadeStrength'),
+                fadeSlider,
+                fadeValue,
+            ),
+            makeGroup(ts('settings.ui.controls.angle'), angleDial, angleValue),
+        );
+        controls.lastChild.classList.add('is-compact');
+        controls.firstChild.classList.add('is-compact');
+        contentBody.append(preview, controls);
 
         let currentAngle = setting.default.angle;
         let isDragging = false;
 
         const update = (save = true) => {
             const isEnabled = toggleInput.checked;
-
-            contentBody.style.opacity = isEnabled ? '1' : '0.5';
-            contentBody.style.pointerEvents = isEnabled ? 'auto' : 'none';
-            if (isEnabled) {
-                contentBody.classList.remove('disabled-setting');
-            } else {
-                contentBody.classList.add('disabled-setting');
-            }
+            contentBody.classList.toggle('disabled-setting', !isEnabled);
             contentBody
                 .querySelectorAll('input')
                 .forEach((input) => (input.disabled = !isEnabled));
+            angleDial.tabIndex = isEnabled ? 0 : -1;
 
             const val = {
                 enabled: isEnabled,
@@ -918,36 +903,36 @@ export function generateSettingInput(settingName, setting, REGIONS = {}) {
             if (color3) val.color3 = color3.value;
             const s1 = (100 - val.fade) / 2;
             const s2 = 100 - s1;
-            preview.style.background = color3
+            const gradient = color3
                 ? `linear-gradient(${currentAngle}deg, ${val.color1} ${s1}%, ${val.color2} 50%, ${val.color3} ${s2}%)`
                 : `linear-gradient(${currentAngle}deg, ${val.color1} ${s1}%, ${val.color2} ${s2}%)`;
-            angleLine.style.transform = `rotate(${currentAngle}deg)`;
+            preview.style.setProperty('--roflux-gradient', gradient);
+            angleNeedle.style.transform = `rotate(${currentAngle}deg)`;
+            angleDial.setAttribute('aria-valuenow', String(currentAngle));
+            angleValue.textContent = `${currentAngle}°`;
+            fadeValue.textContent = `${val.fade}%`;
             if (save) handleSaveSettings(settingName, val);
             wrapper.dispatchEvent(
                 new CustomEvent('roflux-gradient-update', { detail: val }),
             );
         };
 
-        const onMove = (e) => {
-            if (!isDragging) return;
-            const rect = preview.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const dx = e.clientX - cx;
-            const dy = e.clientY - cy;
-
-            let angle = ((Math.atan2(dy, dx) * 180) / Math.PI + 90 + 360) % 360;
-
-            const snapInterval = e.shiftKey ? 1 : 15;
-            currentAngle = Math.round(angle / snapInterval) * snapInterval;
-
-            currentAngle = currentAngle % 360;
-            if (currentAngle < 0) currentAngle += 360;
-
+        const setAngle = (angle) => {
+            currentAngle = ((Math.round(angle) % 360) + 360) % 360;
             update();
         };
 
-        preview.addEventListener('mousedown', (e) => {
+        const onMove = (e) => {
+            if (!isDragging) return;
+            const rect = angleDial.getBoundingClientRect();
+            const dx = e.clientX - (rect.left + rect.width / 2);
+            const dy = e.clientY - (rect.top + rect.height / 2);
+            const angle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+            const snap = e.shiftKey ? 1 : 15;
+            setAngle(Math.round(angle / snap) * snap);
+        };
+
+        angleDial.addEventListener('mousedown', (e) => {
             e.preventDefault();
             e.stopPropagation();
             isDragging = true;
@@ -961,6 +946,17 @@ export function generateSettingInput(settingName, setting, REGIONS = {}) {
                 },
                 { once: true },
             );
+        });
+
+        angleDial.addEventListener('keydown', (e) => {
+            const step = e.shiftKey ? 1 : 15;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                setAngle(currentAngle + step);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                setAngle(currentAngle - step);
+            }
         });
 
         toggleInput.addEventListener('change', () => update());
