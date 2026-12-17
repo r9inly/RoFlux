@@ -26,7 +26,8 @@ async function setBadge(updateAvailable) {
     try {
         await chrome.action.setBadgeText({ text: updateAvailable ? 'NEW' : '' });
         if (updateAvailable) {
-            await chrome.action.setBadgeBackgroundColor({ color: '#2f7cf6' });
+            await chrome.action.setBadgeBackgroundColor({ color: '#f4f4f5' });
+            await chrome.action.setBadgeTextColor?.({ color: '#0b0b0c' });
         }
     } catch {
         // Badge is cosmetic; ignore failures.

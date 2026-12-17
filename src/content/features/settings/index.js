@@ -3020,7 +3020,7 @@ function renderAnonToggleArea(container, info) {
 }
 
 // Tabs not used by RoFlux.
-const ROFLUX_HIDDEN_TABS = new Set(['credits', 'donatorPerks', 'store']);
+const ROFLUX_HIDDEN_TABS = new Set(['credits', 'donatorPerks']);
 
 export const buttonData = [
     {
@@ -3029,31 +3029,34 @@ export const buttonData = [
             return ts('settings.tabs.info');
         },
         get content() {
+            const logo = getAssets().rofluxIcon;
+            const version = chrome.runtime.getManifest().version;
+            const card = (title, text) => `
+                <div class="roflux-info-card">
+                    <div class="roflux-info-card-title">${title}</div>
+                    <p class="roflux-info-card-text">${text}</p>
+                </div>`;
             return `
-            <div style="padding: 8px;">
-                <h2 style="margin-bottom: 10px; color: var(--roflux-main-text-color) !important;">${ts('settings.info.title')}</h2>
-                <p>${ts('settings.info.desc1')}</p>
-                <div style="margin-top: 5px;">
-                    <p>${ts('settings.info.desc2')}</p>
-                    <div style="margin-top: 5px;">
-                        <div style="margin-top: 5px;">
-                            <p>${ts('settings.info.desc4')}</p>
-                                <div style="margin-top: 5px;">
-                                    <p>${ts('settings.info.suggestions')}</p>
-                                    <div style="margin-top: 5px;">
-                                        <p>${ts('settings.info.bugs')}</p>
-                                        <div style="margin-top: 5px;">
-                                        </div>
-                                        <div style="margin-top: 10px; margin-bottom: 20px;">
-                                            <a href="https://github.com/r9inly/RoFlux" target="_blank" class="roflux-github-link">
-                                                <icon filled>github</icon> ${ts('settings.info.github')}
-                                            </a>
-                                            <br /></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="roflux-info">
+                <div class="roflux-info-hero roflux-shine-idle">
+                    <img class="roflux-info-logo" src="${logo}" alt="" />
+                    <div class="roflux-info-hero-text">
+                        <h2 class="roflux-info-title">${ts('settings.info.title')} <span class="roflux-info-version">v${version}</span></h2>
+                        <p class="roflux-info-tagline">${ts('settings.info.desc1')}</p>
                     </div>
+                </div>
+                <div class="roflux-info-grid">
+                    ${card(ts('settings.info.cardOpenTitle'), ts('settings.info.cardOpenText'))}
+                    ${card(ts('settings.info.cardApiTitle'), ts('settings.info.desc2'))}
+                    ${card(ts('settings.info.cardPassionTitle'), ts('settings.info.desc4'))}
+                </div>
+                <div class="roflux-info-actions">
+                    <a href="https://github.com/r9inly/RoFlux" target="_blank" rel="noopener noreferrer" class="roflux-info-button is-primary roflux-shine-idle roflux-glow">
+                        <icon filled>github</icon> ${ts('settings.info.github')}
+                    </a>
+                    <a href="https://github.com/r9inly/RoFlux/issues/new" target="_blank" rel="noopener noreferrer" class="roflux-info-button roflux-shine">${ts('settings.info.suggestButton')}</a>
+                    <a href="https://github.com/r9inly/RoFlux/issues/new" target="_blank" rel="noopener noreferrer" class="roflux-info-button roflux-shine">${ts('settings.info.bugButton')}</a>
+                    <a href="https://www.roblox.com/roflux-store" class="roflux-info-button roflux-shine">${ts('settings.info.storeButton')}</a>
                 </div>
             </div>`;
         },
@@ -3648,6 +3651,7 @@ async function renderStoreBorders(container) {
         container.innerHTML = '';
 
         const previewWrapper = document.createElement('div');
+        previewWrapper.className = 'rf-store-preview';
         previewWrapper.style.cssText =
             'display: flex; flex-direction: column; align-items: center; padding: 20px; background: var(--roflux-container-background-color); border-radius: 12px; margin-bottom: 20px;';
         previewWrapper.innerHTML = `
@@ -3723,6 +3727,7 @@ async function renderStoreBorders(container) {
         };
 
         const tabControls = document.createElement('div');
+        tabControls.className = 'rf-store-filter';
         tabControls.style.cssText =
             'display: flex; justify-content: flex-start; margin: 0 0 16px 0; overflow-x: auto; max-width: 100%;';
         const storeTabs = createPillToggle({
@@ -3746,12 +3751,14 @@ async function renderStoreBorders(container) {
             const categoryIsNew = isNewBorderCategory(category);
 
             const categoryHeader = document.createElement('h3');
+            categoryHeader.className = 'rf-store-category';
             categoryHeader.style.cssText =
                 'color: var(--roflux-main-text-color); font-size: 16px; margin: 20px 0 10px 0; padding-bottom: 8px; border-bottom: 1px solid var(--roflux-border-color);';
             categoryHeader.textContent = category.label;
             container.appendChild(categoryHeader);
 
             const variantsGrid = document.createElement('div');
+            variantsGrid.className = 'rf-store-grid';
             variantsGrid.style.cssText =
                 'display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 10px; align-items: flex-start;';
             container.appendChild(variantsGrid);
@@ -3783,6 +3790,7 @@ async function renderStoreBorders(container) {
 
                 const variantCard = document.createElement('div');
                 variantCard.setAttribute('data-border-card', '');
+                variantCard.className = 'rf-store-card';
                 variantCard.style.cssText = `display: flex; flex-direction: column; padding: 12px; background: var(--roflux-container-background-color); border-radius: 12px; border: 2px solid transparent;`;
 
                 const previewRow = document.createElement('div');
@@ -3923,6 +3931,7 @@ async function renderStoreBorders(container) {
                 }
 
                 const variantLabel = document.createElement('div');
+                variantLabel.className = 'rf-store-card-title';
                 variantLabel.style.cssText =
                     'color: var(--roflux-main-text-color); font-weight: 600; font-size: 13px; text-align: center; margin-bottom: 4px;';
                 variantLabel.textContent = variant.label;
@@ -3979,6 +3988,7 @@ async function renderStoreBorders(container) {
                     );
                 }
 
+                priceLabel.classList.add('rf-store-price');
                 variantCard.append(previewRow, variantLabel, priceLabel);
                 variantsGrid.appendChild(variantCard);
 
@@ -4421,6 +4431,7 @@ async function renderStoreFrames(container) {
         container.innerHTML = '';
 
         const previewWrapper = document.createElement('div');
+        previewWrapper.className = 'rf-store-preview';
         previewWrapper.style.cssText =
             'display: flex; flex-direction: column; align-items: center; padding: 20px; background: var(--roflux-container-background-color); border-radius: 12px; margin-bottom: 20px;';
         previewWrapper.innerHTML = `
@@ -4503,6 +4514,7 @@ async function renderStoreFrames(container) {
         );
 
         const tabControls = document.createElement('div');
+        tabControls.className = 'rf-store-filter';
         tabControls.style.cssText =
             'display: flex; justify-content: flex-start; margin: 0 0 16px 0; overflow-x: auto; max-width: 100%;';
         const frameTabs = createPillToggle({
@@ -4517,12 +4529,14 @@ async function renderStoreFrames(container) {
 
         for (const category of categories) {
             const categoryHeader = document.createElement('h3');
+            categoryHeader.className = 'rf-store-category';
             categoryHeader.style.cssText =
                 'color: var(--roflux-main-text-color); font-size: 16px; margin: 20px 0 10px 0; padding-bottom: 8px; border-bottom: 1px solid var(--roflux-border-color);';
             categoryHeader.textContent = category.label;
             container.appendChild(categoryHeader);
 
             const framesGrid = document.createElement('div');
+            framesGrid.className = 'rf-store-grid';
             framesGrid.style.cssText =
                 'display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-bottom: 10px; align-items: flex-start;';
             container.appendChild(framesGrid);
@@ -4541,6 +4555,7 @@ async function renderStoreFrames(container) {
                 const isSelected = currentFrameValue === frame.value;
 
                 const frameCard = document.createElement('div');
+                frameCard.className = 'rf-store-card rf-store-frame-card';
                 frameCard.dataset.frameCard = frame.value;
                 frameCard.style.cssText =
                     'display: flex; flex-direction: column; align-items: center; padding: 12px; background: var(--roflux-container-background-color); border-radius: 12px; border: none;';
@@ -4690,6 +4705,7 @@ function createEquipButton(
     pill.setAttribute('data-has-animated', hasAnimated ? 'true' : 'false');
     pill.style.cssText =
         'width: 100%; justify-content: center; font-size: 12px; font-weight: 700;';
+    pill.classList.add('rf-store-equip', 'roflux-shine');
     pill.onclick = async (e) => {
         e.stopPropagation();
         const currentText = pill.textContent.trim();

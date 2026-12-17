@@ -20,8 +20,8 @@
 }
 
 .roflux-shop-offer-pill {
-    background-color: #335fff !important;
-    color: #fff !important;
+    background-color: var(--roflux-accent, #f7f7f8) !important;
+    color: var(--roflux-accent-contrast, #121215) !important;
 }
 
 .roflux-shop-offer-note {

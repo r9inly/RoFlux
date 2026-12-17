@@ -1,0 +1,155 @@
+// Shared RoFlux effects: an animated shine that sweeps across buttons and a
+// soft glow. Use the classes (.roflux-shine, .roflux-shine-idle, .roflux-glow)
+// in markup, or the mixins inside other stylesheets.
+//
+// The shine is a background layer, so it never clashes with ::before/::after
+// that components already use. It follows the text color, so it shows on both
+// dark buttons (light sheen) and light buttons (soft dark sheen).
+
+@keyframes roflux-shine-sweep {
+    from {
+        background-position:
+            160% 0,
+            0 0;
+    }
+    to {
+        background-position:
+            -60% 0,
+            0 0;
+    }
+}
+
+// Sweeps once, then rests for the rest of the cycle
+@keyframes roflux-shine-idle {
+    0% {
+        background-position:
+            160% 0,
+            0 0;
+    }
+    28%,
+    100% {
+        background-position:
+            -60% 0,
+            0 0;
+    }
+}
+
+@keyframes roflux-glow-breathe {
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 1px var(--rf-glow-ring),
+            0 0 10px var(--rf-glow);
+    }
+    50% {
+        box-shadow:
+            0 0 0 1px var(--rf-glow-ring),
+            0 0 18px var(--rf-glow);
+    }
+}
+
+@mixin shine($idle: false) {
+    --rf-shine: color-mix(in srgb, currentColor 22%, transparent);
+    background-image:
+        linear-gradient(
+            110deg,
+            transparent 30%,
+            var(--rf-shine) 46%,
+            color-mix(in srgb, var(--rf-shine) 60%, transparent) 54%,
+            transparent 70%
+        ),
+        none;
+    background-size:
+        250% 100%,
+        auto;
+    background-repeat: no-repeat;
+    background-position:
+        160% 0,
+        0 0;
+
+    @if $idle {
+        animation: roflux-shine-idle 5s ease-in-out 1.2s infinite;
+    }
+
+    &:hover,
+    &:focus-visible {
+        animation: roflux-shine-sweep 0.75s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none !important;
+    }
+}
+
+@mixin glow($breathe: false) {
+    --rf-glow: color-mix(
+        in srgb,
+        var(--roflux-main-text-color, #ffffff) 28%,
+        transparent
+    );
+    --rf-glow-ring: color-mix(
+        in srgb,
+        var(--roflux-main-text-color, #ffffff) 10%,
+        transparent
+    );
+    box-shadow:
+        0 0 0 1px var(--rf-glow-ring),
+        0 0 10px var(--rf-glow);
+    transition:
+        box-shadow 0.25s ease,
+        transform 0.15s ease;
+
+    @if $breathe {
+        animation: roflux-glow-breathe 3.2s ease-in-out infinite;
+    }
+
+    &:hover,
+    &:focus-visible {
+        box-shadow:
+            0 0 0 1px var(--rf-glow-ring),
+            0 0 22px var(--rf-glow);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none !important;
+        transition: none;
+    }
+}
+
+.roflux-shine {
+    @include shine(false);
+}
+
+.roflux-shine-idle {
+    @include shine(true);
+}
+
+.roflux-glow {
+    @include glow(false);
+}
+
+.roflux-glow-breathe {
+    @include glow(true);
+}
+
+// Every RoFlux button gets the hover shine; primary buttons also shine on
+// their own every few seconds and glow.
+.roflux-ui-btn {
+    @include shine(false);
+}
+
+.roflux-btn-primary {
+    @include shine(true);
+    @include glow(false);
+}
+
+// Both effects on one element share `animation`, so combine them explicitly.
+.roflux-shine-idle.roflux-glow-breathe {
+    animation:
+        roflux-shine-idle 5s ease-in-out 1.2s infinite,
+        roflux-glow-breathe 3.2s ease-in-out infinite;
+}

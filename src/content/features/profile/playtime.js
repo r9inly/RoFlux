@@ -21,7 +21,7 @@ import { showSystemAlert } from '../../core/ui/roblox/alert.js';
 
 const SECTION_CLASS = 'roflux-profile-playtime';
 const DAY_MS = 24 * 60 * 60 * 1000;
-const CELL_SIZE = 10;
+const CELL_SIZE = 11;
 const CELL_GAP = 3;
 const LEFT_PADDING = 30;
 const TOP_PADDING = 20;
@@ -177,14 +177,14 @@ function renderHeatmap({ start, end, bucketsByDay, names, onSelect }) {
         rect.setAttribute('y', y);
         rect.setAttribute('width', CELL_SIZE);
         rect.setAttribute('height', CELL_SIZE);
-        rect.setAttribute('rx', 2);
+        rect.setAttribute('rx', 3);
         rect.setAttribute(
-            'fill',
+            'class',
             opacity
-                ? 'var(--roflux-playbutton-color)'
-                : 'var(--roflux-border-color)',
+                ? `${SECTION_CLASS}-cell`
+                : `${SECTION_CLASS}-cell is-empty`,
         );
-        rect.setAttribute('fill-opacity', opacity || 1);
+        if (opacity) rect.style.setProperty('--level', opacity);
         svg.appendChild(rect);
         return rect;
     };
@@ -327,6 +327,7 @@ function buildBars(buckets, end, names) {
 function renderGameList(container, title, buckets, names, thumbnails) {
     const games = summarize(buckets);
     const max = games[0]?.seconds || 1;
+    const sum = games.reduce((total, game) => total + game.seconds, 0) || 1;
 
     const heading = document.createElement('div');
     heading.className = 'roflux-profile-playtime-list-title';
@@ -334,7 +335,7 @@ function renderGameList(container, title, buckets, names, thumbnails) {
 
     const list = document.createElement('div');
     list.className = 'roflux-profile-playtime-list';
-    for (const game of games.slice(0, LIST_GAMES)) {
+    games.slice(0, LIST_GAMES).forEach((game, index) => {
         const name = names.get(game.placeId) || ts('common.unknown');
 
         const row = document.createElement('a');
@@ -360,13 +361,21 @@ function renderGameList(container, title, buckets, names, thumbnails) {
         track.appendChild(fill);
         info.append(nameElement, track);
 
+        const rank = document.createElement('span');
+        rank.className = 'roflux-profile-playtime-rank';
+        rank.textContent = String(index + 1);
+
         const time = document.createElement('span');
         time.className = 'roflux-profile-playtime-time';
-        time.textContent = formatDuration(game.seconds);
+        const timeValue = document.createElement('b');
+        timeValue.textContent = formatDuration(game.seconds);
+        const share = document.createElement('span');
+        share.textContent = `${Math.round((game.seconds / sum) * 100)}%`;
+        time.append(timeValue, share);
 
-        row.append(icon, info, time);
+        row.append(rank, icon, info, time);
         list.appendChild(row);
-    }
+    });
 
     container.replaceChildren(heading, list);
 }
@@ -438,6 +447,59 @@ async function createVisibilityToggle() {
     return wrapper;
 }
 
+function computeStats(buckets, names) {
+    const days = new Set(buckets.map((bucket) => bucket.time));
+    const total = buckets.reduce((sum, bucket) => sum + bucket.seconds, 0);
+    const top = summarize(buckets)[0];
+    return {
+        days: days.size,
+        average: days.size ? total / days.size : 0,
+        topName: top ? names.get(top.placeId) || ts('common.unknown') : '—',
+    };
+}
+
+function createStat(label, value) {
+    const stat = document.createElement('div');
+    stat.className = `${SECTION_CLASS}-stat`;
+    const statValue = document.createElement('div');
+    statValue.className = `${SECTION_CLASS}-stat-value`;
+    statValue.textContent = value;
+    statValue.title = value;
+    const statLabel = document.createElement('div');
+    statLabel.className = `${SECTION_CLASS}-stat-label`;
+    statLabel.textContent = label;
+    stat.append(statValue, statLabel);
+    return stat;
+}
+
+function createViewSwitch(views) {
+    const bar = document.createElement('div');
+    bar.className = `${SECTION_CLASS}-views`;
+    bar.setAttribute('role', 'tablist');
+    const buttons = views.map(({ label, element }, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `${SECTION_CLASS}-view`;
+        button.textContent = label;
+        button.setAttribute('role', 'tab');
+        button.addEventListener('click', () => select(index));
+        bar.appendChild(button);
+        return button;
+    });
+    const select = (active) => {
+        views.forEach(({ element }, index) => {
+            element.hidden = index !== active;
+            buttons[index].classList.toggle('is-active', index === active);
+            buttons[index].setAttribute(
+                'aria-selected',
+                String(index === active),
+            );
+        });
+    };
+    select(0);
+    return bar;
+}
+
 function createSampleBuckets(end) {
     let seed = 1337;
     const random = () => {
@@ -469,7 +531,11 @@ function createPreviewOverlay() {
     const text = document.createElement('div');
     text.className = `${SECTION_CLASS}-preview-text`;
     text.textContent = ts('playtime.previewOwnText');
-    overlay.append(title, text);
+    const button = document.createElement('a');
+    button.className = `${SECTION_CLASS}-preview-button roflux-shine roflux-glow`;
+    button.href = 'https://www.roblox.com/my/account?roflux=miscellaneous';
+    button.textContent = ts('playtime.previewButton');
+    overlay.append(title, text, button);
     return overlay;
 }
 
@@ -536,18 +602,37 @@ async function addPlaytimeSection(content) {
     const title = document.createElement('h2');
     title.className = 'content-emphasis text-heading-small padding-none';
     title.textContent = ts('playtime.topic');
-    const total = document.createElement('span');
-    total.className = `${SECTION_CLASS}-total`;
-    const totalValue = document.createElement('b');
-    totalValue.textContent = isPreview
-        ? ts('playtime.minutes', { value: 0 })
-        : formatTotal(totalSeconds);
-    total.append(`${ts('playtime.totalLabel')} `, totalValue);
+    const titleGroup = document.createElement('div');
+    titleGroup.className = `${SECTION_CLASS}-title-group`;
+    const subtitle = document.createElement('div');
+    subtitle.className = `${SECTION_CLASS}-subtitle`;
+    subtitle.textContent = ts('playtime.subtitle');
+    titleGroup.append(title, subtitle);
     const headerInfo = document.createElement('div');
     headerInfo.className = `${SECTION_CLASS}-header-info`;
-    headerInfo.append(total);
     if (visibilityToggle) headerInfo.append(visibilityToggle);
-    header.append(title, headerInfo);
+    header.append(titleGroup, headerInfo);
+
+    const stats = computeStats(buckets, names);
+    const statsRow = document.createElement('div');
+    statsRow.className = `${SECTION_CLASS}-stats`;
+    statsRow.append(
+        createStat(
+            ts('playtime.totalLabel').replace(/:$/, ''),
+            isPreview
+                ? ts('playtime.minutes', { value: 0 })
+                : formatTotal(totalSeconds),
+        ),
+        createStat(
+            ts('playtime.statDays'),
+            (isPreview ? 0 : stats.days).toLocaleString(),
+        ),
+        createStat(
+            ts('playtime.statAverage'),
+            isPreview ? '0m' : formatDuration(stats.average),
+        ),
+        createStat(ts('playtime.statTop'), isPreview ? '—' : stats.topName),
+    );
 
     const details = document.createElement('div');
     const showDetails = (selection) =>
@@ -579,6 +664,8 @@ async function addPlaytimeSection(content) {
         data: bars,
         height: 140,
         formatValue: formatDuration,
+        barColor:
+            'color-mix(in srgb, var(--roflux-main-text-color) 78%, transparent)',
         maxLabels: 10,
         onSelect: (_index, bar) => {
             heatmap.clearSelection();
@@ -587,6 +674,14 @@ async function addPlaytimeSection(content) {
     });
 
     showDetails(null);
+    const chartPanel = document.createElement('div');
+    chartPanel.className = `${SECTION_CLASS}-panel`;
+    chartPanel.append(heatmapContainer, chart.element);
+    const viewSwitch = createViewSwitch([
+        { label: ts('playtime.viewCalendar'), element: heatmapContainer },
+        { label: ts('playtime.viewTimeline'), element: chart.element },
+    ]);
+    details.className = `${SECTION_CLASS}-details`;
     if (isPreview) {
         const preview = document.createElement('div');
         preview.className = `${SECTION_CLASS}-preview`;
@@ -594,11 +689,11 @@ async function addPlaytimeSection(content) {
         body.className = `${SECTION_CLASS}-preview-body`;
         body.setAttribute('aria-hidden', 'true');
         body.inert = true;
-        body.append(heatmapContainer, chart.element, details);
+        body.append(statsRow, viewSwitch, chartPanel, details);
         preview.append(body, createPreviewOverlay());
         section.append(header, preview);
     } else {
-        section.append(header, heatmapContainer, chart.element, details);
+        section.append(header, statsRow, viewSwitch, chartPanel, details);
     }
     content.appendChild(section);
 

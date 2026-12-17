@@ -17,7 +17,7 @@ const RBXASSET_FONT_REGEX =
 const ROFLUX_FONTS = [];
 
 const MATERIAL_ICONS_CSS =
-    'https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons&display=swap';
+    'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&family=Material+Icons+Outlined&family=Material+Icons&display=block';
 
 const FONT_FACE_REGEX = /@font-face\s*\{[^}]*\}/gi;
 

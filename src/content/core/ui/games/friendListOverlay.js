@@ -99,9 +99,6 @@ export async function showFriendListOverlay(friends, gameName) {
         left.appendChild(nameContainer);
 
         const joinBtn = createButton(joinButtonText, 'primary');
-        joinBtn.style.backgroundColor = 'var(--roflux-playbutton-color)';
-        joinBtn.style.border = 'none';
-        joinBtn.style.color = 'var(--roflux-main-text-color)';
         joinBtn.style.minWidth = '80px';
         joinBtn.onclick = () => {
             followUser(friend.id);

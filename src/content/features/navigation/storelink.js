@@ -74,12 +74,19 @@ async function renderPage(contentDiv) {
     const shell = document.createElement('div');
     shell.className = 'roflux-store-page';
 
+    const hero = document.createElement('div');
+    hero.className = 'roflux-store-hero roflux-shine-idle';
     const title = document.createElement('h1');
     title.textContent = ts('navigation.rofluxStore');
     title.className = 'roflux-store-page-title';
+    const tagline = document.createElement('p');
+    tagline.className = 'roflux-store-tagline';
+    tagline.textContent = ts('navigation.rofluxStoreTagline');
+    hero.append(title, tagline);
 
     const storeContent = document.createElement('div');
-    shell.append(title, storeContent);
+    storeContent.className = 'roflux-store-content';
+    shell.append(hero, storeContent);
     contentDiv.appendChild(shell);
 
     await updateContent(storeButton, storeContent);

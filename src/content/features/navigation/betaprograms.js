@@ -1,10 +1,10 @@
+import { NAV_ICONS } from '../../core/ui/navIcons.js';
 import { createNavbarButton } from '../../core/ui/navbarButton.js';
 import { createRadioButton } from '../../core/ui/general/radio.js';
 import { callRobloxApi, callRobloxApiJson } from '../../core/api.js';
 import { createDropdownMenu } from '../../core/ui/dropdown.js';
 import { createSpinner } from '../../core/ui/spinner.js';
 import { t } from '../../core/locale/i18n.js';
-import { getAssets } from '../../core/assets.js';
 import { addTooltip } from '../../core/ui/tooltip.js';
 import { Icon } from '../../core/ui/buildericon.js';
 
@@ -111,12 +111,9 @@ async function getPreviousOnlyBetaPrograms(
 export async function addNavbarButton() {
     if (document.getElementById('roflux-beta-programs-toggle')) return;
 
-    const assets = getAssets();
-    const icon = assets.TerminalIcon;
-
     const button = await createNavbarButton({
         id: 'roflux-beta-programs-toggle',
-        iconSvgData: icon,
+        iconSvgData: NAV_ICONS.beta,
         tooltipText: await t('betaPrograms.toggleTooltip'),
     });
 

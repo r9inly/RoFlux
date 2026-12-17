@@ -19,6 +19,7 @@
     &:hover {
         border-color: color-mix(in srgb, currentColor 26%, transparent);
         background: color-mix(in srgb, currentColor 10%, transparent);
+        box-shadow: 0 0 14px color-mix(in srgb, currentColor 18%, transparent);
     }
 
     a {
@@ -46,5 +47,32 @@
         letter-spacing: 0.01em;
         text-overflow: ellipsis;
         white-space: nowrap;
+    }
+}
+
+// RoFlux's own top bar icons: follow the top bar text color, glow on hover
+.rbx-navbar-icon-group .roflux-nav-icon {
+    color: var(--roflux-main-text-color, currentColor);
+    transition:
+        filter 0.2s ease,
+        transform 0.15s ease;
+}
+
+.rbx-navbar-icon-group button:hover .roflux-nav-icon,
+.rbx-navbar-icon-group button:focus-visible .roflux-nav-icon {
+    filter: drop-shadow(
+        0 0 6px
+            color-mix(
+                in srgb,
+                var(--roflux-main-text-color, #fff) 55%,
+                transparent
+            )
+    );
+    transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rbx-navbar-icon-group .roflux-nav-icon {
+        transition: none;
     }
 }

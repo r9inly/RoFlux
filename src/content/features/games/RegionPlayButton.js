@@ -88,7 +88,7 @@ function injectCustomCSS() {
             padding: 0 !important; display: flex !important; align-items: center !important;
             justify-content: center !important; flex-shrink: 0 !important; visibility: visible !important;
             opacity: 1 !important; border: none !important;
-            background-color: var(--roflux-playbutton-color) !important; color: white !important;
+            background-color: var(--roflux-playbutton-color) !important; color: var(--roflux-accent-contrast) !important;
             cursor: pointer; border-radius: 12px;
             transition: background-color 0.2s;
             order: 5 !important;
@@ -97,7 +97,7 @@ function injectCustomCSS() {
             background-color: var(--roflux-playbutton-color) !important;
         }
         .${ROFLUX_BUTTON_CLASS} svg path { 
-            fill: white !important; 
+            fill: var(--roflux-accent-contrast) !important; 
             stroke: none !important;
         }
         ${targetContainerIdSelector} .stacked-play-buttons-container:has(.${ROFLUX_BUTTON_CLASS}) {

@@ -258,14 +258,14 @@
     flex-shrink: 0;
     border-color: var(--roflux-playbutton-color) !important;
     background-color: var(--roflux-playbutton-color) !important;
-    color: var(--roflux-main-text-color) !important;
+    color: var(--roflux-accent-contrast) !important;
 }
 
 .roflux-theme-card-action:hover,
 .roflux-theme-card-action:focus {
     border-color: var(--roflux-playbutton-color) !important;
     background-color: var(--roflux-playbutton-color) !important;
-    color: var(--roflux-main-text-color) !important;
+    color: var(--roflux-accent-contrast) !important;
 }
 
 .roflux-theme-card-edit-action {

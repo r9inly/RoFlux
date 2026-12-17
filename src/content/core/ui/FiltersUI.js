@@ -247,9 +247,6 @@ export function createAvatarFilterUI({
         applyBtn.className =
             'apply-button roflux-ui-btn roflux-btn-primary roflux-btn-full-width';
         applyBtn.style.marginTop = '20px';
-        applyBtn.style.backgroundColor = 'var(--roflux-playbutton-color)';
-        applyBtn.style.borderWidth = '0px';
-        applyBtn.style.color = 'white';
 
         applyBtn.onclick = async () => {
             if (onApply) {

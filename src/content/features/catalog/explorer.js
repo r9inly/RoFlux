@@ -3311,7 +3311,7 @@ async function openGuiViewer(
         });
 
         if (el) {
-            el.style.outline = '2px solid #00a2ff';
+            el.style.outline = '2px solid var(--roflux-accent, #f7f7f8)';
             el.style.outlineOffset = '1px';
         }
     }

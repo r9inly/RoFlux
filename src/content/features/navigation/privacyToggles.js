@@ -1,3 +1,4 @@
+import { NAV_ICONS } from '../../core/ui/navIcons.js';
 import { t } from '../../core/locale/i18n';
 import { settings } from '../../core/settings/getSettings';
 import { createDropdown, createDropdownMenu } from '../../core/ui/dropdown';
@@ -44,12 +45,9 @@ function addNavBtn() {
 async function createNavBtn() {
     const button = await createNavbarButton({
         id: NAV_ID,
-        iconData:
-            '<icon size="x-large" style="color: var(--roflux-main-text-color)"' +
-            ((await settings[OLD_ICON_SETTING_NAME])
-                ? '>three-bars-horizontal'
-                : ' filled>lock-closed') +
-            '</icon>',
+        iconSvgData: (await settings[OLD_ICON_SETTING_NAME])
+            ? NAV_ICONS.menu
+            : NAV_ICONS.privacy,
         tooltipText: await t('privacyToggles.nav.tooltip'),
     });
     if (!button || navItemPromise === null) return;
