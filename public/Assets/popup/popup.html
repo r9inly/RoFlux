@@ -6,234 +6,430 @@
     <meta charset="UTF-8">
     <style>
         :root {
-            --dark-bg: #0a0a0a;
-            --text-color: #ffffff;
-            --text-muted: #a0a0a0;
+            --bg: #0b0b0c;
+            --panel: #141416;
+            --panel-hover: #1b1b1e;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-strong: rgba(255, 255, 255, 0.16);
+            --text: #f4f4f5;
+            --muted: #9a9aa1;
+            --faint: #6b6b72;
+            --good: #4ade80;
+            --warn: #fbbf24;
+            --radius: 14px;
+        }
 
-            --glass-backdrop-filter: blur(3px);
-            --glass-border: 1px solid rgba(255, 255, 255, 0.027);
-            --glass-box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            width: 280px;
-            padding: 30px 20px 20px 20px;
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-color);
-
-            border-radius: 20px;
-            overflow: hidden;
-
-            position: relative;
+            width: 320px;
             margin: 0;
-            box-sizing: border-box;
-        }
-
-        .background-wrapper {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .background {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 200%;
-            height: 200%;
-            transform: translate(-50%, -50%) rotate(-15deg);
-            background-image: url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M44 0L0 0L0 44H44V0ZM16.0001 28V16H28V28H16.0001Z' fill='%23D9D9D9' fill-opacity='0.03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M88 44H44V88H88V44ZM60.0001 72V60H72V72H60.0001Z' fill='%23D9D9D9' fill-opacity='0.03'/%3E%3Cpath d='M16.0001 60L16.0001 72H28L28 60H16.0001Z' fill='%23D9D9D9' fill-opacity='0.03'/%3E%3Cpath d='M60.0001 16V28L72 28V16H60.0001Z' fill='%23D9D9D9' fill-opacity='0.03'/%3E%3C/svg%3E");
-            opacity: 0.5;
-            animation: slide 20s linear infinite;
-        }
-
-        .gradient-mask {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, rgba(10, 10, 10, 0) 0%, var(--dark-bg) 90%);
-        }
-
-        @keyframes slide {
-            from {
-                background-position: 0 0;
-            }
-
-            to {
-                background-position: -88px -88px;
-            }
-        }
-
-        .header {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 5px;
-        }
-
-        .svg-container {
-            width: 100%;
-            max-width: 220px;
-        }
-
-        .description {
-            font-size: 14px;
-            text-align: center;
-            margin-bottom: 25px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .fancy-button {
+            padding: 16px;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            background: var(--bg);
+            color: var(--text);
             position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            box-sizing: border-box;
-            margin-bottom: 12px;
-            padding: 12px 20px;
-
-            border-radius: 20px;
-            background: linear-gradient(135deg, rgba(255, 107.88, 107.88, 0.05) 0%, rgba(255, 162.01, 104.21, 0.05) 1%, rgba(255, 232.75, 106.66, 0.05) 47%, rgba(106.68, 255, 255, 0.05) 99%, rgba(200.17, 105.45, 255, 0.05) 100%), rgba(255, 255, 255, 0.1);
-            backdrop-filter: var(--glass-backdrop-filter);
-            -webkit-backdrop-filter: var(--glass-backdrop-filter);
-            border: var(--glass-border);
-            background-blend-mode: linear-burn, normal;
-            box-shadow: 0px 0px 13.8px rgba(255, 255, 255, 0.11) inset, var(--glass-box-shadow);
-
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
             overflow: hidden;
-            transition: transform 0.3s ease, color 0.3s ease;
         }
 
-        .fancy-button:hover {
-            transform: scale(1.03);
-            color: rgba(0, 0, 0, 0.7);
-        }
-
-        .fancy-button::before {
+        /* Soft light at the top so the popup isn't flat black */
+        body::before {
             content: "";
             position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            border-radius: 20px;
-            background: linear-gradient(135deg, rgba(255, 107.88, 107.88, 0.50) 0%, rgba(255, 162.01, 104.21, 0.50) 20%, rgba(255, 232.75, 106.66, 0.50) 47%, rgba(106.68, 255, 255, 0.50) 73%, rgba(200.17, 105.45, 255, 0.50) 100%), white;
-            background-blend-mode: linear-burn, normal;
-            box-shadow: 0px 0px 13.8px rgba(255, 255, 255, 0.28) inset;
-            backdrop-filter: blur(16.75px);
-            -webkit-backdrop-filter: blur(16.75px);
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            inset: -120px -60px auto -60px;
+            height: 260px;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.07), transparent 65%);
+            pointer-events: none;
             z-index: 0;
         }
 
-        .fancy-button:hover::before {
-            opacity: 1;
-        }
-
-        .fancy-button-text-wrapper {
+        main {
             position: relative;
             z-index: 1;
-        }
-
-        .footer-links {
             display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-direction: column;
+            gap: 12px;
         }
 
-        .footer-links a {
+        button {
+            font: inherit;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 2px 2px;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            display: grid;
+            place-items: center;
+        }
+
+        .logo img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .brand {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .brand-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .version-pill {
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tagline {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Cards */
+        .card {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--panel);
+        }
+
+        .status-card {
+            padding: 14px;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--faint);
+        }
+
+        .dot.good {
+            background: var(--good);
+            box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.12);
+        }
+
+        .dot.warn {
+            background: var(--warn);
+            box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.14);
+        }
+
+        .status-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .status-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .status-sub {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .icon-button {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .icon-button:hover {
+            background: var(--panel-hover);
+            border-color: var(--line-strong);
+            color: var(--text);
+        }
+
+        .icon-button.spinning svg {
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .update-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .update-actions[hidden] {
+            display: none;
+        }
+
+        .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 8px;
-            border-radius: 50%;
-            transition: all 0.2s ease;
-            color: var(--text-muted);
+            gap: 6px;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line-strong);
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
         }
 
-        .footer-links a:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #fff;
-            transform: scale(1.1);
+        .btn:hover {
+            background: var(--panel-hover);
         }
 
-        .footer-links svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
+        .btn:active {
+            transform: scale(0.98);
         }
-            .update-button {
-            background: linear-gradient(135deg, #2f7cf6, #6b4bff) !important;
-            margin-bottom: 10px;
+
+        .btn-primary {
+            flex: 1;
+            border-color: var(--text);
+            background: var(--text);
+            color: var(--bg);
         }
-        .update-button[hidden] {
-            display: none !important;
+
+        .btn-primary:hover {
+            background: #ffffff;
+            opacity: 0.9;
         }
-        .version-label {
-            margin-top: 8px;
+
+        .page-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .page-status strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Quick actions */
+        .section-label {
+            margin: 2px 2px -4px;
+            color: var(--faint);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .tile {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--panel);
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .tile:hover {
+            background: var(--panel-hover);
+            border-color: var(--line-strong);
+        }
+
+        .tile:active {
+            transform: scale(0.98);
+        }
+
+        .tile-icon {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+        }
+
+        .tile-title {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .tile-sub {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
             font-size: 11px;
-            opacity: 0.45;
-            text-align: center;
+        }
+
+        svg.i {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Footer */
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 2px 0;
+            color: var(--faint);
+            font-size: 11px;
+        }
+
+        .footer a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            text-decoration: none;
+            border-radius: 6px;
+            padding: 4px 6px;
+            margin: -4px -6px;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .footer a:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .footer svg.gh {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
         }
     </style>
 </head>
 
 <body>
-    <div class="background-wrapper">
-        <div class="background"></div>
-        <div class="gradient-mask"></div>
-    </div>
+    <main>
+        <header class="header">
+            <div class="logo"><img src="../icon-128.png" alt=""></div>
+            <div class="brand">
+                <div class="brand-name">RoFlux <span class="version-pill" id="version-label">v—</span></div>
+                <div class="tagline">Quality-of-life features for Roblox</div>
+            </div>
+        </header>
 
-    <div class="header">
-        <div class="svg-container">
-            <svg class="svg-base" viewBox="0 0 532 123" preserveAspectRatio="xMidYMid meet" fill="none"
-                xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RoFlux">
-                <image href="../icon-128.png" x="0" y="0" width="123" height="123" />
-                <path transform="translate(150 0)" d="M47.04 97.0 30.688000000000002 67.32H26.096V97.0H6.944V18.376000000000005H39.088Q48.384 18.376000000000005 54.936 21.624000000000002Q61.488 24.872 64.73599999999999 30.528Q67.984 36.184 67.984 43.128Q67.984 50.967999999999996 63.56 57.128Q59.136 63.288 50.512 65.864L68.656 97.0ZM26.096 53.768H37.968Q43.232 53.768 45.864000000000004 51.192Q48.496 48.616 48.496 43.912Q48.496 39.432 45.864000000000004 36.856Q43.232 34.28 37.968 34.28H26.096Z M76.16 65.752Q76.16 56.12 80.416 48.784Q84.672 41.448 92.064 37.528Q99.456 33.608 108.64 33.608Q117.82400000000001 33.608 125.21600000000001 37.528Q132.608 41.448 136.864 48.784Q141.12 56.12 141.12 65.752Q141.12 75.384 136.808 82.72Q132.496 90.056 125.048 93.976Q117.6 97.896 108.416 97.896Q99.232 97.896 91.896 93.976Q84.56 90.056 80.36 82.776Q76.16 75.496 76.16 65.752ZM121.632 65.752Q121.632 58.248 117.88 54.215999999999994Q114.128 50.184 108.64 50.184Q103.04 50.184 99.344 54.16Q95.648 58.135999999999996 95.648 65.752Q95.648 73.256 99.288 77.288Q102.928 81.32 108.416 81.32Q113.904 81.32 117.768 77.288Q121.632 73.256 121.632 65.752Z M202.49599999999998 18.376000000000005V33.72H170.464V50.296H194.432V65.19200000000001H170.464V97.0H151.31199999999998V18.376000000000005Z M231.728 14.120000000000005V97.0H212.576V14.120000000000005Z M307.328 34.504V97.0H288.176V88.488Q285.264 92.632 280.28 95.152Q275.296 97.672 269.248 97.672Q262.08 97.672 256.592 94.47999999999999Q251.10399999999998 91.288 248.07999999999998 85.24000000000001Q245.05599999999998 79.19200000000001 245.05599999999998 71.01599999999999V34.504H264.096V68.44Q264.096 74.712 267.344 78.184Q270.592 81.656 276.08 81.656Q281.68 81.656 284.928 78.184Q288.176 74.712 288.176 68.44V34.504Z M358.06399999999996 97.0 346.08 79.64 335.99999999999994 97.0H315.28L335.888 65.08L314.71999999999997 34.504H336.224L348.20799999999997 51.752L358.28799999999995 34.504H379.008L358.06399999999996 65.976L379.568 97.0Z" fill="#FFFFFF" />
-            </svg>
-        </div>
-    </div>
+        <section class="card status-card" aria-live="polite">
+            <div class="status-row">
+                <span class="dot" id="update-dot"></span>
+                <div class="status-text">
+                    <div class="status-title" id="update-title">Checking for updates…</div>
+                    <div class="status-sub" id="update-sub">Looking at the latest GitHub release</div>
+                </div>
+                <button class="icon-button" id="check-update" title="Check for updates" aria-label="Check for updates">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                </button>
+            </div>
 
-    <p class="description">Quality-of-life features for Roblox</p>
+            <div class="update-actions" id="update-actions" hidden>
+                <a href="#" class="btn btn-primary" id="update-link">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                    <span id="update-link-text">Update</span>
+                </a>
+                <a href="#" class="btn" id="download-link" title="Download the zip for this browser">.zip</a>
+            </div>
 
-    <a href="#" id="update-link" class="fancy-button update-button" hidden>
-        <span class="fancy-button-text-wrapper" id="update-link-text">Update available</span>
-    </a>
+            <div class="page-status">
+                <span class="dot" id="page-dot"></span>
+                <span id="page-status-text">Checking this tab…</span>
+            </div>
+        </section>
 
-    <a href="#" id="settings-link" class="fancy-button">
-        <span class="fancy-button-text-wrapper">Extension Settings</span>
-    </a>
+        <div class="section-label">Quick actions</div>
+        <nav class="grid">
+            <button class="tile" id="settings-link">
+                <span class="tile-icon"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h4"/><path d="M12 12h8"/><circle cx="10" cy="12" r="2"/><path d="M4 18h12"/><path d="M20 18h0"/><circle cx="18" cy="18" r="2"/></svg></span>
+                <span><span class="tile-title">Settings</span><span class="tile-sub">Toggle features</span></span>
+            </button>
+            <button class="tile" id="roblox-link">
+                <span class="tile-icon"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <span><span class="tile-title">Open Roblox</span><span class="tile-sub">Your home page</span></span>
+            </button>
+            <button class="tile" id="releases-link">
+                <span class="tile-icon"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg></span>
+                <span><span class="tile-title">Release notes</span><span class="tile-sub">What's new</span></span>
+            </button>
+            <button class="tile" id="issue-link">
+                <span class="tile-icon"><svg class="i" viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2"/><rect x="6" y="8" width="12" height="12" rx="6"/><path d="M12 12v4"/><path d="M3 13h3"/><path d="M18 13h3"/><path d="m4 19 2.5-1.5"/><path d="m20 19-2.5-1.5"/></svg></span>
+                <span><span class="tile-title">Report a bug</span><span class="tile-sub">Open a GitHub issue</span></span>
+            </button>
+        </nav>
 
-
-
-    <div class="footer-links">
-        <a href="#" id="github-link" title="View on GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path
-                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-            </svg>
-        </a>
-    </div>
+        <footer class="footer">
+            <a href="#" id="github-link" title="View on GitHub">
+                <svg class="gh" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                r9inly/RoFlux
+            </a>
+            <span id="build-label"></span>
+        </footer>
+    </main>
 
     <script src="popup.js"></script>
-    <p class="version-label" id="version-label"></p>
 </body>
 
 </html>
