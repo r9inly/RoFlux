@@ -36,6 +36,8 @@ export function createRapDiffPill(
 ) {
     const { text, bgColor, textColor } = getDiffData(diff, baseValue);
     const pill = createPill(text, 'RAP Difference');
+    pill.classList.add('roflux-trade-diff-pill');
+    if (diff) pill.dataset.trend = diff > 0 ? 'up' : 'down';
 
     Object.assign(pill.style, {
         backgroundColor: bgColor,
@@ -72,6 +74,8 @@ export function createValueDiffPill(
 ) {
     const { text, bgColor, textColor } = getDiffData(diff, baseValue);
     const pill = createPill(text, 'Value Difference');
+    pill.classList.add('roflux-trade-diff-pill');
+    if (diff) pill.dataset.trend = diff > 0 ? 'up' : 'down';
     const assets = getAssets();
 
     Object.assign(pill.style, {
