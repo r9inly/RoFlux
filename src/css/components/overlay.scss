@@ -1,12 +1,19 @@
 .roflux-global-overlay {
     position: fixed !important;
+    inset: 0;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    // Keep a gap around popups on every screen, and stay clear of notches
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     display: flex;
     align-items: center;
     justify-content: center;
+    overscroll-behavior: contain;
     background-color: rgba(0, 0, 0, 0.6);
     pointer-events: auto;
     z-index: 10000 !important;
@@ -25,6 +32,8 @@
 
 .roflux-overlay-content {
     position: relative;
+    box-sizing: border-box;
+    margin: auto;
     border-radius: 12px;
     background-color: var(--roflux-overlay-bg);
     color: var(--roflux-overlay-text);
@@ -34,8 +43,8 @@
     flex-direction: column;
     overflow: hidden;
     max-height: 90vh;
-    max-width: 90vw;
-    width: 90%;
+    max-width: 100%;
+    width: 100%;
     pointer-events: auto;
 }
 
@@ -295,4 +304,148 @@
         transform-origin: center;
         scale: 0.85;
     }
+}
+
+// Small screens: tighter padding and full-width footer buttons
+@media (max-width: 480px) {
+    .roflux-overlay-header {
+        padding: 18px 44px 12px 18px;
+        font-size: 18px;
+    }
+
+    .roflux-overlay-body {
+        padding: 0 18px 18px;
+    }
+
+    .roflux-overlay-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 18px 18px;
+
+        > * {
+            flex: 1 1 0;
+            min-width: 0;
+            justify-content: center;
+        }
+    }
+
+    .roflux-overlay-content {
+        border-radius: 14px;
+    }
+}
+
+// Confirmation prompt message (used by the guidelines popup and others)
+.roflux-prompt-message {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+
+    p {
+        margin: 0;
+    }
+}
+
+.roflux-guidelines-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        position: relative;
+        padding: 10px 12px 10px 34px;
+        border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+        border-radius: 10px;
+        background: color-mix(in srgb, currentColor 4%, transparent);
+        line-height: 1.45;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 13px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.55;
+            transform: translateY(-50%);
+        }
+    }
+}
+
+p.roflux-guidelines-note {
+    font-size: 12.5px;
+    opacity: 0.7;
+}
+
+// Welcome popup
+.roflux-onboarding {
+    font-size: 14px;
+    line-height: 1.55;
+
+    p {
+        margin: 0 0 12px;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
+
+.roflux-onboarding-howto {
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 10px;
+    background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.roflux-onboarding-section-title {
+    margin: 18px 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.65;
+}
+
+.roflux-onboarding-tour {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: 520px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.roflux-onboarding-tour-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 10px;
+}
+
+.roflux-onboarding-tour-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.roflux-onboarding-tour-text {
+    font-size: 12.5px;
+    line-height: 1.45;
+    opacity: 0.72;
+}
+
+p.roflux-onboarding-footnote {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.7;
 }

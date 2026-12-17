@@ -1,76 +1,105 @@
 import { createOverlay } from '../../core/ui/overlay.js';
 import { createButton } from '../../core/ui/buttons.js';
-import { getAssets } from '../../core/assets.js';
+import DOMPurify from 'dompurify';
 import { ts } from '../../core/locale/i18n.js';
+
+// Settings tabs shown in the welcome tour, in sidebar order.
+const TOUR_TABS = [
+    'marketplace',
+    'experiences',
+    'profile',
+    'home',
+    'communities',
+    'avatar',
+    'transactions',
+    'trading',
+    'plus',
+    'navigation',
+    'privacy',
+    'customization',
+    'webClient',
+    'developer',
+    'misc',
+];
+
+function buildTour() {
+    const list = document.createElement('ul');
+    list.className = 'roflux-onboarding-tour';
+
+    for (const key of TOUR_TABS) {
+        const item = document.createElement('li');
+        item.className = 'roflux-onboarding-tour-item';
+
+        const name = document.createElement('span');
+        name.className = 'roflux-onboarding-tour-name';
+        name.textContent = ts(`onboarding.tour.${key}.name`);
+
+        const text = document.createElement('span');
+        text.className = 'roflux-onboarding-tour-text';
+        text.textContent = ts(`onboarding.tour.${key}.text`);
+
+        item.append(name, text);
+        list.appendChild(item);
+    }
+
+    return list;
+}
 
 export function init() {
     chrome.storage.local.get({ onboardingShown: false }, function (settings) {
-        if (!settings.onboardingShown) {
-            const bodyContent = document.createElement('div');
-            const assets = getAssets();
-            bodyContent.style.maxHeight = 'calc(90vh - 150px)';
-            bodyContent.style.overflowY = 'auto';
+        if (settings.onboardingShown) return;
 
-            bodyContent.innerHTML = `
-                <p style="line-height: 1.6; margin-bottom: 15px;">
-                    ${ts('onboarding.thankYou')}
-                </p>
+        const bodyContent = document.createElement('div');
+        bodyContent.className = 'roflux-onboarding';
 
-                <p style="line-height: 1.6; margin-bottom: 15px;">
-                    ${ts('onboarding.exploreFeatures')}
-                </p>
-                <ul style="list-style-type: disc; margin-left: 20px; margin-bottom: 15px; line-height: 1.6;">
-                    <li>${ts('onboarding.settingsInstruction')}</li>
-                   
-                </ul>
+        const intro = document.createElement('p');
+        intro.className = 'roflux-onboarding-intro';
+        intro.innerHTML = DOMPurify.sanitize(ts('onboarding.thankYou'));
 
-                <img src="${assets.onboarding}" alt="${ts('onboarding.imageAlt')}" style="max-width: 100%; height: auto; display: block; margin: 5px auto 20px auto; border-radius: 8px; border: 1px solid var(--roflux-overlay-border-primary, #D9DADB);"/>
+        const howTo = document.createElement('p');
+        howTo.className = 'roflux-onboarding-howto';
+        howTo.innerHTML = DOMPurify.sanitize(
+            ts('onboarding.settingsInstruction'),
+        );
 
-                <p style="line-height: 1.6;">
-                    ${ts('onboarding.description')}
-                </p>
-                <p style="margin-top: 10px; font-size: 12px">
-                    ${ts('onboarding.agreement')}
+        const tourTitle = document.createElement('h3');
+        tourTitle.className = 'roflux-onboarding-section-title';
+        tourTitle.textContent = ts('onboarding.tourTitle');
 
-                </p>
-                <p style="margin-top: 10px; font-size: 12px">
-                <a href="https://github.com/r9inly/RoFlux"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="text-decoration: underline;">
-                RoFlux on GitHub
-                </a>
-                </p>
-                
-            `; // Verified
-            //I dont think terms of use and privacy policy needs translations support, mainly cuz you cant even see it as a normal user cuz it defaults to english lol
+        const footer = document.createElement('p');
+        footer.className = 'roflux-onboarding-footnote';
+        footer.append(`${ts('onboarding.description')} ${ts('onboarding.agreement')} `);
+        const githubLink = document.createElement('a');
+        githubLink.href = 'https://github.com/r9inly/RoFlux';
+        githubLink.target = '_blank';
+        githubLink.rel = 'noopener noreferrer';
+        githubLink.textContent = ts('onboarding.github');
+        footer.append(githubLink);
 
-            const acknowledgeOnboarding = () => {
-                chrome.storage.local.set(
-                    { onboardingShown: true },
-                    function () {
-                        console.log(
-                            'RoFlux: Onboarding acknowledged and marked as shown.',
-                        );
-                    },
+        bodyContent.append(intro, howTo, tourTitle, buildTour(), footer);
+
+        const acknowledgeOnboarding = () => {
+            chrome.storage.local.set({ onboardingShown: true }, function () {
+                console.log(
+                    'RoFlux: Onboarding acknowledged and marked as shown.',
                 );
-            };
-
-            const gotItButton = createButton(ts('onboarding.gotIt'), 'primary');
-
-            const { close } = createOverlay({
-                title: ts('onboarding.title'),
-                bodyContent: bodyContent,
-                actions: [gotItButton],
-                maxWidth: 'min(550px, 90vw)',
-                showLogo: true,
-                preventBackdropClose: true,
-                onClose: acknowledgeOnboarding,
             });
+        };
 
-            gotItButton.addEventListener('click', () => {
-                close();
-            });
-        }
+        const gotItButton = createButton(ts('onboarding.gotIt'), 'primary');
+
+        const { close } = createOverlay({
+            title: ts('onboarding.title'),
+            bodyContent: bodyContent,
+            actions: [gotItButton],
+            maxWidth: '620px',
+            showLogo: true,
+            preventBackdropClose: true,
+            onClose: acknowledgeOnboarding,
+        });
+
+        gotItButton.addEventListener('click', () => {
+            close();
+        });
     });
 }

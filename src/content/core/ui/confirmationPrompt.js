@@ -20,7 +20,7 @@ export function showConfirmationPrompt({
 }) {
     const bodyContent = document.createElement('div');
     bodyContent.innerHTML = DOMPurify.sanitize(
-        `<p class="text-body" style="margin: 0; font-size: 14px; line-height: 1.5;">${message}</p>`,
+        `<div class="text-body roflux-prompt-message">${message}</div>`,
     );
 
     let isConfirmed = false;
