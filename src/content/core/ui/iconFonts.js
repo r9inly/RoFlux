@@ -1,4 +1,4 @@
-import { callRobloxApi, callRobloxApiJson } from '../api.js';
+import { callRobloxApi } from '../api.js';
 import { getWebClientBaseUrl } from '../utils/webClientVersion.js';
 
 const STRICT_CSP_HOSTS = new Set(['create.roblox.com']);
@@ -39,12 +39,10 @@ function fetchRofluxFont(endpoint) {
     }).then(readBuffer);
 }
 
+// Public Roblox CDN files are fetched directly: callRobloxApi adds Roblox
+// auth headers when signed in, which the CDN rejects.
 function fetchRbxcdnFont(fullUrl) {
-    return callRobloxApi({
-        fullUrl,
-        method: 'GET',
-        credentials: 'omit',
-    }).then(readBuffer);
+    return fetch(fullUrl, { credentials: 'omit' }).then(readBuffer); // Verified
 }
 
 function fetchExternalFont(url) {
@@ -65,11 +63,11 @@ async function addFont(family, loadBuffer, descriptors = {}) {
 
 async function getBuilderIconFontUrls() {
     const baseUrl = await getWebClientBaseUrl();
-    const manifest = await callRobloxApiJson({
-        fullUrl: `${baseUrl}${BUILDER_ICONS_MANIFEST_PATH}`,
-        method: 'GET',
+    const response = await fetch(`${baseUrl}${BUILDER_ICONS_MANIFEST_PATH}`, {
         credentials: 'omit',
-    });
+    }); // Verified
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const manifest = await response.json();
 
     const urls = new Map();
     for (const face of Array.isArray(manifest?.faces) ? manifest.faces : []) {
@@ -81,13 +79,9 @@ async function getBuilderIconFontUrls() {
     return urls;
 }
 
-async function loadBuilderIconFont({ family, file }, url) {
-    const loadedFromCdn =
-        !!url && (await addFont(family, () => fetchRbxcdnFont(url)));
-    if (!loadedFromCdn) {
-        // No mirror: the Roblox CDN is the only source for Builder Icons.
-        void file;
-    }
+function loadBuilderIconFont({ family }, url) {
+    // No mirror: the Roblox CDN is the only source for Builder Icons.
+    return !!url && addFont(family, () => fetchRbxcdnFont(url));
 }
 
 export async function loadBuilderIcons() {
@@ -101,11 +95,14 @@ export async function loadBuilderIcons() {
         console.warn('RoFlux: Failed to get the Builder Icons fonts', error);
     }
 
-    await Promise.all(
+    const results = await Promise.all(
         Object.entries(BUILDER_ICON_FONTS).map(([faceName, font]) =>
             loadBuilderIconFont(font, urls.get(faceName)),
         ),
     );
+
+    // Let a later page load try again instead of staying broken.
+    if (!results.every(Boolean)) builderIconsLoaded = false;
 }
 
 function getDescriptor(block, name) {
