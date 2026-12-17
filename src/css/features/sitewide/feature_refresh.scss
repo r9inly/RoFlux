@@ -122,3 +122,51 @@ $glow: 0 0 18px
 .roflux-mutual-friends-content {
     border-radius: 999px;
 }
+
+// Trades: gain / loss pills glow in their own color
+.roflux-trade-diff-pill {
+    border-radius: 999px !important;
+    padding: 4px 10px !important;
+
+    &[data-trend='up'] {
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+            0 0 14px rgba(0, 176, 111, 0.45);
+    }
+
+    &[data-trend='down'] {
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+            0 0 14px rgba(212, 63, 58, 0.45);
+    }
+}
+
+// Trades: Rolimons value lines under each side
+.roflux-total-value-line,
+.roflux-total-demand-line {
+    font-weight: 700;
+}
+
+.roflux-value-label {
+    opacity: 0.8;
+}
+
+// Server list: region / uptime / version / performance pills
+.roflux-meta-pill .foundation-web-badge {
+    box-shadow: inset 0 0 0 1px $line;
+    transition: box-shadow 0.2s ease;
+}
+
+.roflux-meta-pill:hover .foundation-web-badge {
+    box-shadow:
+        inset 0 0 0 1px $line-strong,
+        $glow;
+}
+
+.roflux-meta-icons {
+    gap: 4px;
+}
+
+.roflux-server-extra-details {
+    opacity: 0.85;
+}
