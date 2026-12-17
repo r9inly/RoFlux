@@ -23,10 +23,9 @@ export const SETTINGS_CONFIG = {
             rofluxLanguage: {
                 label: 'RoFlux Language',
                 description: [
-                    'Manually configure a language for RoFlux. Some translations may be missing.',
+                    'Choose which language RoFlux uses, separate from your Roblox language.',
                     // it works on the setting page only once it figures out the language from other pages' URLs
-                    'The page will reload to apply changes. Might not work immediately on the settings page.',
-                    'We do not promise up to date translations. These translations are translated by the community, we cannot promise 100% accuracy ',
+                    '**Good to know:** The page reloads to apply it, and the settings page may not switch right away. Translations come from the community, so some text may still be in English or slightly off.',
                 ],
                 type: 'select',
                 options: [
@@ -114,73 +113,77 @@ export const SETTINGS_CONFIG = {
         title: 'Marketplace',
         settings: {
             betterGraphsEnabled: {
-                label: 'Better Graphs',
+                label: 'Show a Better Price Chart for Limiteds',
                 description: [
-                    'Replaces the price chart of limited items with one graph RAP and volume, with full history and series you can hide.',
+                    'Replaces the price chart on limited items with one combined RAP and sales volume graph, with full history.',
+                    '**Good to know:** Click a series in the legend to hide or show it.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             SaveLotsRobuxEnabledv1: {
-                label: 'Save 10%-40% Robux on Purchases',
+                label: 'Get 10–40% Robux Back on Purchases',
                 description: [
-                    'This adds a button allowing you to save 40% on items on the marketplace.',
-                    'Keep in mind, a group is required for this to work.',
-
-                    "**When buying something there will be a 'Save X Robux' Button which when pressed will set up the experience required for it to work for you, if not already set up.**",
+                    'Adds a **Save X Robux** button when buying items, which buys through your own experience so you get part of the price back.',
+                    '**Good to know:** You need a community (group) for this to work. The first time you press the button, RoFlux sets up the experience it needs for you.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     RobuxPlaceId: {
-                        label: 'Place ID to use for the 10%-40% Robux back',
+                        label: 'Place Used for Robux Back',
                         description: [
-                            'It is best not to modify this, as the feature automatically sets the correct place ID when used.',
-                            "**Don't change this unless you know what you're doing.**",
+                            'The place RoFlux buys through to get your Robux back. It\'s filled in automatically the first time you use the feature.',
+                            '**Don\'t change this unless you know what you\'re doing.**',
                         ],
                         type: 'input',
                         default: null,
                         placeholder: 'Enter Place ID here...',
                     },
                     configureGame: {
-                        label: 'Configure Experience',
+                        label: 'Set Up the Robux Back Experience',
                         description:
-                            'Open the setup to configure an experience for the 40% method without needing to be in a purchase flow.',
+                            [
+                            'Opens the setup for the experience used by Robux back, without having to start a purchase first.',
+                        ],
                         type: 'button',
                         buttonText: 'Open Setup',
                         event: 'roflux:open40methodSetup',
                     },
                     fortyMethodIndicatorEnabled: {
-                        label: '40% Method Indicator',
+                        label: 'Mark Items That Support Robux Back',
                         description: [
-                            'Shows if an item supports the 40% method on its thumbnail.',
+                            'Shows a small marker on item thumbnails that can be bought with Robux back.',
                         ],
                         type: 'checkbox',
                         default: false,
                     },
                     useSoberSupportDeeplinks: {
-                        label: 'Use Roblox deeplinks for Sober support',
+                        label: 'Use Roblox Deeplinks (for Sober Users)',
                         description:
-                            'This is less stable and should only be used if on sober',
+                            [
+                            'Opens the Robux back experience through Roblox deeplinks instead of the usual launcher.',
+                            '**Good to know:** This is less reliable. Only turn it on if you play through Sober on Linux.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                 },
             },
             hiddenCatalogEnabled: {
-                label: 'View Hidden / Moderated Items',
+                label: 'View Hidden and Moderated Items',
                 description: [
-                    'This recreates the item page of avatar items and bundles that are hidden from the Marketplace, like archived, unreleased or moderated items.',
-                    'You can view them through **/hidden-catalog/ITEM_ID** and **/hidden-bundles/BUNDLE_ID**, and opening a hidden item or bundle will automatically take you there.',
+                    'Rebuilds the item page for avatar items and bundles the Marketplace hides, like archived, unreleased or moderated items.',
+                    'Open them at **/hidden-catalog/ITEM_ID** and **/hidden-bundles/BUNDLE_ID**. Opening a hidden item or bundle takes you there automatically.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     hiddenCatalogDetectionFallbackEnabled: {
-                        label: 'Use Robust Hidden Item Detection',
+                        label: 'Use Extra Checks to Detect Hidden Items',
                         description: [
-                            "This makes sure it can identify when you're trying to view a hidden or moderated item.",
-                            'Without this, it may fail to show hidden item pages when you open their links directly.',
+                            'Double-checks whether an item is hidden or moderated when you open its link directly.',
+                            '**Good to know:** Without this, some hidden item links may show Roblox\'s error page instead.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -189,68 +192,81 @@ export const SETTINGS_CONFIG = {
                 },
             },
             marketplace3DRenderEnabledV2: {
-                label: 'Enable Custom 3D Marketplace Item Renderer',
+                label: 'Show Items in 3D on Your Avatar',
                 description: [
-                    'Adds a try-on preview when hovering over items and adds a feature-rich 3D renderer to item pages.',
+                    'Adds a try-on preview when you hover over items, and a detailed 3D viewer on item pages.',
                     'This feature was made possible because of {{[RoAvatar](https://github.com/steinann/RoAvatar) githubLink}} ❤️',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     marketplace3DRenderHoverPreviewDisabled: {
-                        label: 'Disable Hover Preview',
+                        label: 'Turn Off the Hover Try-On Preview',
                         description:
-                            'Disables the 3D try-on preview when hovering over marketplace items.',
+                            [
+                            'Stops the 3D try-on preview from appearing when you hover over Marketplace items. The 3D viewer on item pages still works.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                     marketplace3DPostProcessing: {
-                        label: 'Post Processing',
+                        label: 'Use High-Quality 3D Effects',
                         description:
-                            'Post processing allows for advanced effects such as bloom and ambient occlusion, but requires a powerful device.',
+                            [
+                            'Adds effects like bloom and soft shadows to the 3D viewer.',
+                            '**Good to know:** This needs a powerful device. Turn it off if the viewer feels slow.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                 },
             },
             EnableRobuxAfterPurchase: {
-                label: 'Robux After Purchase',
+                label: 'Show Your Balance After Purchase',
                 description:
-                    "This feature restores the 'Your balance after this transaction will be X' text to the new Roblox purchase UI after it was removed.",
+                    [
+                    'Brings back the "Your balance after this transaction will be X" line in Roblox\'s purchase window.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             recentlyViewedEnabled: {
-                label: 'Recently Viewed Items',
+                label: 'Show Recently Viewed Items',
                 description: [
-                    'Adds a Recently Viewed row to the top of the Marketplace with the last items and bundles you opened.',
-                    'Items can be removed one by one or all at once. Your history is only stored on this device.',
+                    'Adds a Recently Viewed row at the top of the Marketplace with the items and bundles you opened last.',
+                    '**Good to know:** You can remove items one by one or clear them all. Your history is only stored on this device.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_recently_viewed',
                 childSettings: {
                     recentlyViewedPriceChanges: {
-                        label: 'Show Price Changes',
+                        label: 'Show Price Changes Since You Viewed',
                         description:
-                            'Shows if an item got cheaper, more expensive, went off sale or came back on sale since you viewed it.',
+                            [
+                            'Marks recently viewed items that got cheaper, more expensive, went off sale or came back on sale.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             heroUnitsEnabled: {
-                label: 'Marketplace Hero Units',
+                label: 'Show Featured Collections on the Marketplace',
                 description:
-                    'Adds the featured hero units, like seasonal item collections, to the top of the Marketplace landing page with when they end.',
+                    [
+                    'Adds Roblox\'s featured banners, like seasonal item collections, to the top of the Marketplace, with when each one ends.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
 
             bonusItemEnabled: {
-                label: 'Robux Purchase Bonus Item Selector',
+                label: 'Choose a Bonus Item When Buying Robux',
                 description:
-                    'Adds a bonus item selector to eligible Robux purchases of 2,000 Robux or more.',
+                    [
+                    'Lets you pick a bonus item on eligible Robux purchases of 2,000 Robux or more.',
+                ],
                 type: 'checkbox',
                 default: false,
                 beta: 'Currently missing gamepasses.',
@@ -258,86 +274,103 @@ export const SETTINGS_CONFIG = {
                 isPermanent: true,
             },
             EnableItemDependencies: {
-                label: 'Item Dependencies',
+                label: 'Show an Item\'s Files (Mesh, Texture and More)',
                 description: [
-                    "This feature shows an item's dependencies, which means you can view the texture, mesh, and more.",
+                    'Lists the assets an item is built from, like its mesh and texture, so you can view them.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             friendOwnershipEnabled: {
-                label: 'Friends Who Own the Item',
-                description: 'Shows which of your friends own the item.',
+                label: 'Show Friends Who Own an Item',
+                description: [
+                    'Shows which of your friends own the item you\'re looking at.',
+                ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     friendOwnershipOwnedSince: {
-                        label: 'Show When Friends Got the Item',
+                        label: 'Show When Each Friend Got It',
                         description:
-                            'Shows when each friend got the item under their name, only loaded for friends you can see in the list.',
+                            [
+                            'Adds the date each friend got the item under their name.',
+                            '**Good to know:** Dates only load for friends who are visible in the list.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             priceFloorEnabled: {
-                label: 'Show Price Floor',
+                label: 'Show the Price Floor',
                 description:
-                    "This will show the price floor when viewing items, and shows if the item you're viewing is sold at or above the price floor.",
+                    [
+                    'Shows the lowest price Roblox allows for the item, and whether it\'s being sold at or above that floor.',
+                ],
                 type: 'checkbox',
                 default: false,
                 locked: 'Pain to maintain due to how Roblox updates the API this uses. They update it without any backwards compatibility in mind.',
                 isPermanent: true,
             },
             ParentItemsEnabled: {
-                label: 'Show what bundle an item is a part of.',
+                label: 'Show Which Bundle an Item Is From',
                 description:
-                    'When viewing items pages of items inside of a bundle it will tell you what bundle that item is from.',
+                    [
+                    'On items that are part of a bundle, shows which bundle they come from.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             PreviousPriceEnabled: {
-                label: 'Previous Price to item cards and on item pages.',
+                label: 'Show Price Before Offsale',
                 description:
-                    'This shows the price of an offsale item before it went offsale and when it was last on sale.',
+                    [
+                    'Shows what an offsale item cost before it went offsale and when it was last on sale, on item cards and item pages.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
 
             lastEquippedEnabled: {
-                label: 'Last Equipped on Item Pages',
+                label: 'Show When You Last Wore an Item',
                 description:
-                    'Shows when you last equipped an item on item pages.',
+                    [
+                    'Shows on item pages when you last equipped the item.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             ownedSinceEnabled: {
-                label: 'Owned Since on Item Pages',
+                label: 'Show When You Got an Item',
                 description:
-                    'Makes the "Item Owned" label on item pages clickable, showing when you got the item.',
+                    [
+                    'Makes the "Item Owned" label on item pages clickable to show when you got the item.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             improvedAttributesEnabled: {
-                label: 'Improved Attributes',
+                label: 'Show More Item Details',
                 description: [
-                    'Adds more attributes to item pages, like if an item has particles, scripts, sounds, lights, fire and more, or if it cannot be sold in experiences.',
+                    'Adds extra details to item pages, like whether an item has particles, scripts, sounds, lights or fire, or can\'t be sold in experiences.',
                     'This feature was made possible because of {{[RoAvatar](https://github.com/steinann/RoAvatar) githubLink}} ❤️',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             ownedItemPriceEnabled: {
-                label: 'Price on Owned Item Pages',
+                label: 'Show Price on Items You Own',
                 description:
-                    'Shows the price of an item on its item page even when you already own it.',
+                    [
+                    'Keeps showing an item\'s price on its page even after you own it.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             itemTradingEnabled: {
-                label: 'Item Trading Info',
+                label: 'Show Trading Values on Item Pages',
                 description: [
-                    'Shows Rolimons values, demand, trend, rare, projected and more on item pages.',
+                    'Shows Rolimons value, demand, trend, rare and projected status, and more on item pages.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -348,18 +381,18 @@ export const SETTINGS_CONFIG = {
         title: 'Experiences',
         settings: {
             gameBookmarksEnabled: {
-                label: 'Game Bookmarks',
+                label: 'Bookmark Experiences',
                 description: [
-                    'Save games to your own bookmark categories and find them later on Home.',
+                    'Save experiences into your own bookmark categories and find them again on Home.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_game_bookmarks',
                 childSettings: {
                     gameBookmarksCardButtonsEnabled: {
-                        label: 'Show Bookmark Buttons on Game Cards',
+                        label: 'Show Bookmark Button on Experience Cards',
                         description: [
-                            'Shows a Bookmark button when you hover over game cards.',
+                            'Shows a Bookmark button when you hover over experience cards.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -368,21 +401,20 @@ export const SETTINGS_CONFIG = {
             },
             PreferredRegionEnabled: {
                 usesRofluxApi: true,
-                label: 'Preferred Region Play Button',
+                label: 'Play in Your Preferred Region',
                 description: [
-                    'This adds a play button that joins your preferred region.',
-                    'This also automatically serverhops.',
-                    'If you have this enabled along with Quick Play, there will be a Preferred Region quick play button.',
+                    'Adds a play button that joins a server in the region you pick, hopping servers automatically until it finds one.',
+                    '**Good to know:** With Quick Play turned on, you also get a preferred region button in Quick Play.',
                 ],
                 type: 'checkbox',
                 default: true,
 
                 childSettings: {
                     robloxPreferredRegion: {
-                        label: 'Preferred Region',
+                        label: 'Your Preferred Region',
                         description: [
-                            'Select your preferred region for joining experiences.',
-                            '**Automatic** will automatically attempt to find the closest region to you.',
+                            'The region the preferred region button joins.',
+                            '**Automatic** tries to find the region closest to you.',
                         ],
                         type: 'select',
                         options: 'REGIONS',
@@ -390,19 +422,19 @@ export const SETTINGS_CONFIG = {
                         default: 'AUTO',
                     },
                     preferredRegionUseRobloxLatencyv1: {
-                        label: 'Prioritize biggest servers when using Automatic Mode',
+                        label: 'Prefer the Fullest Nearby Servers (Automatic Mode)',
                         description: [
-                            'This makes Preferred Region join the servers closest to you with the most players.',
-                            'May cause issues with some VPNs',
+                            'In Automatic mode, joins the servers closest to you that have the most players.',
+                            '**Good to know:** This can pick the wrong region if you use a VPN.',
                         ],
                         type: 'checkbox',
                         default: false,
                     },
                     preferredRegionLocalSearchEnabled: {
-                        label: 'Force Local Server Search',
+                        label: 'Search Servers on Your Device Instead',
                         description: [
-                            'Searches Roblox servers locally instead of using RoFlux to find servers by region.',
-                            "**This isn't recommended for normal users, as it'll be much slower.**",
+                            'Looks through Roblox\'s servers on your own device instead of asking RoFlux which servers are in your region.',
+                            '**This isn\'t recommended for most people, as it\'s much slower.**',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -410,7 +442,7 @@ export const SETTINGS_CONFIG = {
                 },
             },
             hidePlayInBrowserEnabled: {
-                label: 'Hide Play in Browser Button',
+                label: 'Hide the Play in Browser Button',
                 description: [
                     'Hides the "Play in browser" button and its beta notice on experience pages.',
                 ],
@@ -418,11 +450,10 @@ export const SETTINGS_CONFIG = {
                 default: false,
             },
             QuickPlayEnable: {
-                label: 'Quick Play Button',
+                label: 'Add Quick Play to Experience Cards',
                 description: [
-                    'This will add a quick play button to experiences so you can quickly join the experience without opening the experience page.',
-                    'If you have Preferred Region Play Button enabled it will also add a Preferred Region quick play button to quickly join your preferred region.',
-                    "This is made to look like the official Roblox client's Quick Play button.",
+                    'Adds a Quick Play button so you can join an experience without opening its page, styled like the one in the Roblox app.',
+                    '**Good to know:** With Play in Your Preferred Region turned on, Quick Play also gets a preferred region button.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -430,24 +461,24 @@ export const SETTINGS_CONFIG = {
                     privateservers: {
                         label: 'Show Private Servers in Quick Play',
                         description: [
-                            'This adds a button to quickly browse and join private servers to the quick play.',
+                            'Adds a button to Quick Play for browsing and joining your private servers.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     PaidAccessPriceBadgeEnabled: {
-                        label: 'Show Paid Game Access Price',
+                        label: 'Show the Price of Paid Experiences',
                         description: [
-                            'This adds a small box that shows the price of paid Games.',
+                            'Shows a small price tag in Quick Play on experiences that cost Robux to join.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     playbuttonpreferredregionenabled: {
                         usesRofluxApi: true,
-                        label: 'Change the normal Play button to join your preferred region in Quick Play',
+                        label: 'Make Quick Play\'s Play Button Join Your Region',
                         description: [
-                            'This makes the Roblox Play button in the Quick Play join servers closest to you, instead of a random region.',
+                            'Makes the regular Play button in Quick Play join servers closest to you instead of a random region.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -455,61 +486,68 @@ export const SETTINGS_CONFIG = {
                 },
             },
             wideGameTileStatsEnabled: {
-                label: 'Player Counts on Wide Tiles',
+                label: 'Show Player Counts on Wide Experience Tiles',
                 description: [
-                    'Shows the concurrent player count alongside the rating on wide experience tiles.',
+                    'Shows how many people are playing next to the rating on wide experience tiles.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             whatamIJoiningEnabled: {
                 usesRofluxApi: true,
-                label: 'What Am I Joining',
+                label: 'Show Server Info When Joining',
                 description: [
-                    "This shows the server ID, region, if it's a private server, and more info about the server you're joining when joining an experience.",
+                    'While you join an experience, shows the server ID, region, whether it\'s a private server and more.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     AlwaysGetInfo: {
-                        label: 'Always Get Server Info',
+                        label: 'Always Look Up Server Info',
                         description: [
-                            'This will always get the server info, even if no server data is available.',
-                            'It has a very small chance to get inaccurate information.',
+                            'Tries to get server info even when RoFlux has no data for that server yet.',
+                            '**Good to know:** There\'s a very small chance the info is wrong.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     closeUiByClickingTheBackground: {
-                        label: "Close the 'What am I joining' UI by clicking the background",
+                        label: 'Close Server Info by Clicking Outside',
                         description:
-                            'This allows you to click the background to close the UI, can be annoying if you want to see the info provided in the UI',
+                            [
+                            'Lets you close the server info window by clicking the background.',
+                            '**Good to know:** Leave this off if you keep closing it by accident while reading.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             EnableImprovedEvents: {
-                label: 'Improved Events',
+                label: 'Show Past Events and Event Counts',
                 description:
-                    'This allows you to view past events on experiences and how many are going.',
+                    [
+                    'Lets you see an experience\'s past events and how many people are going to upcoming ones.',
+                ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     eventsTabEnabled: {
-                        label: 'Separate Events Tab',
+                        label: 'Give Events Their Own Tab',
                         description:
-                            'Moves experience events from About to their own tab.',
+                            [
+                            'Moves an experience\'s events out of About and into their own tab.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                 },
             },
             EnableGameTrailer: {
-                label: 'Experience Trailer',
+                label: 'Better Experience Trailers',
                 description: [
-                    "This adds experience trailers not on YouTube to the website, replacing Roblox's way of doing it.",
-                    'As a result, it adds quality-of-life features such as full-screen playback, autoplay controls, video length, playback speed, and picture-in-picture mode.',
+                    'Shows trailers that aren\'t on YouTube in RoFlux\'s own player instead of Roblox\'s.',
+                    'It adds full screen, autoplay controls, video length, playback speed and picture-in-picture.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -517,9 +555,9 @@ export const SETTINGS_CONFIG = {
                 isPermanent: true,
                 childSettings: {
                     Enableautoplay: {
-                        label: 'Auto Play Trailer',
+                        label: 'Play Trailers Automatically',
                         description: [
-                            'This will automatically play the trailer.',
+                            'Starts the trailer as soon as you open the experience page.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -527,56 +565,61 @@ export const SETTINGS_CONFIG = {
                 },
             },
             EnableDevProducts: {
-                label: 'View Developer Products',
+                label: 'Show Developer Products in the Store',
                 description:
-                    'This allows you to view the developer products of an experience directly on the store page.',
+                    [
+                    'Lists an experience\'s developer products right on its Store tab.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             storeSaleFilterEnabled: {
-                label: 'Store Sale Filter',
+                label: 'Filter the Store by Sale Status',
                 description:
-                    'Adds a sale status filter to the store tab of experiences to show on sale, off sale or all passes and developer products.',
+                    [
+                    'Adds a filter to an experience\'s Store tab to show passes and developer products that are on sale, off sale, or all of them.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             shopWidgetsEnabled: {
-                label: 'View In-Game Shop',
+                label: 'Show the In-Game Shop on the Website',
                 description:
-                    'This adds a Shop tab to the experience store page, bringing the in-game shop to the website.',
+                    [
+                    'Adds a Shop tab to the experience\'s Store page, showing the in-game shop on the website.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             shopOffersEnabled: {
-                label: 'Show In-game Discounts',
+                label: 'Show In-Game Discounts',
                 description: [
-                    'This shows active Roblox discounts for in-game purchases.',
-                    'So you dont have to join a game to see it.',
+                    'Shows Roblox\'s active discounts for in-game purchases, so you don\'t have to join the experience to see them.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             QuickOutfitsEnabled: {
-                label: 'Quick Equip Outfits',
+                label: 'Switch Outfits from Experience Pages',
                 description: [
-                    'This allows you to quickly switch your avatar on an experience page.',
+                    'Lets you quickly change into one of your outfits right from an experience page.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             privateGameViewerEnabled: {
-                label: 'View Private / Moderated Games',
+                label: 'View Private and Moderated Experiences',
                 description: [
-                    'This recreates the games page of private / moderated games, allowing you to view them.',
+                    'Rebuilds the page of private or moderated experiences so you can still view them.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     privateGameDetectionFallbackEnabled: {
-                        label: 'Use Robust Private / Moderated Games Detection',
+                        label: 'Use Extra Checks to Detect Private Experiences',
                         description: [
-                            "This makes sure it can identify when you're trying to view a private or moderated game.",
-                            'Without this, it may fail to show private or moderated game pages when you open their links directly.',
+                            'Double-checks whether an experience is private or moderated when you open its link directly.',
+                            '**Good to know:** Without this, some links may show Roblox\'s error page instead.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -585,15 +628,15 @@ export const SETTINGS_CONFIG = {
                 },
             },
             gamePassViewerEnabled: {
-                label: 'View Gamepasses in Private / Moderated Games',
+                label: 'View Passes of Private and Moderated Experiences',
                 description: [
-                    'This recreates the gamepass page of private / moderated games, allowing you to view them.',
+                    'Rebuilds the pass pages of private or moderated experiences so you can still view them.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             friendsPlayedEnabled: {
-                label: 'Friends Who Played',
+                label: 'Show Friends Who Played',
                 description: [
                     'Shows which of your friends have played the experience.',
                 ],
@@ -601,9 +644,9 @@ export const SETTINGS_CONFIG = {
                 default: true,
             },
             underReviewPillEnabled: {
-                label: 'Show All-Ages Review Status',
+                label: 'Show When an Experience Is Being Reviewed',
                 description: [
-                    'Shows a small notice on experience pages when Roblox is reviewing the experience for all-ages eligibility.',
+                    'Shows a small notice on experience pages while Roblox is reviewing whether the experience is suitable for all ages.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -611,24 +654,24 @@ export const SETTINGS_CONFIG = {
                 isPermanent: true,
             },
             botdataEnabled: {
-                label: 'Bot Data',
+                label: 'Warn About Experiences with Many Bots',
                 description: [
-                    'Shows if an experience has a lot of bots in the description of the experience.',
-                    "It doesn't show the amount of bots, since the sample size is too small to give an accurate number.",
+                    'Shows a notice in the description when an experience seems to have a lot of bot players.',
+                    '**Good to know:** It doesn\'t show a bot count, because the sample is too small to be accurate.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             subplacesEnabled: {
-                label: 'Subplaces',
+                label: 'Show an Experience\'s Subplaces',
                 description: [
-                    'This adds a tab to an experience page that shows the subplaces of the experience.',
+                    'Adds a tab to experience pages listing the other places inside that experience.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     subplacesSortEnabled: {
-                        label: 'Sorting',
+                        label: 'Sort Subplaces',
                         description: [
                             'Adds sort and order controls to the Subplaces tab.',
                         ],
@@ -639,71 +682,70 @@ export const SETTINGS_CONFIG = {
             },
             hiddenBadgesEnabled: {
                 usesRofluxApi: true,
-                label: 'Hidden Badges',
+                label: 'Show Hidden Badges',
                 description: [
-                    'Adds a Hidden Badges tab to experience pages.',
-                    'This will show all badges normally hidden on the games page.',
-                    "Hidden badges information powered by [Rolimon's](https://www.rolimons.com/)",
+                    'Adds a Hidden Badges tab to experience pages with the badges Roblox normally hides.',
+                    'Hidden badges information powered by [Rolimon\'s](https://www.rolimons.com/)',
                 ],
                 type: 'checkbox',
                 default: true,
                 indexedDbStore: 'badges',
             },
             badgeLayoutToggleEnabled: {
-                label: 'Badge Layout Toggle',
+                label: 'Switch Badges Between List and Grid',
                 description: [
-                    'Adds a List / Grid toggle to experience badge sections.',
+                    'Adds a List / Grid toggle to the badges section of experiences.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             badgeSortEnabled: {
-                label: 'Badge Sorting',
+                label: 'Sort Badges',
                 description: [
-                    'Adds a Sort dropdown to experience badge sections.',
-                    'Sort by recently updated, newest, oldest, most or least won, won yesterday, rarity, or name.',
+                    'Adds a Sort menu to the badges section of experiences.',
+                    'Sort by recently updated, newest, oldest, most or least won, won yesterday, rarity or name.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             badgeOwnershipEnabled: {
-                label: 'Dim Unowned Badges',
+                label: 'Dim Badges You Don\'t Have',
                 description: [
-                    "Makes experience badges you don't own darker on badge pages. (Similar to how BTRoblox does it)",
+                    'Darkens the badges you haven\'t earned yet, so the ones you have stand out.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             badgeEarnedDateEnabled: {
-                label: 'Badge Earned Date',
+                label: 'Show When You Earned a Badge',
                 description: [
-                    'Shows when you earned a badge on badge and experience pages.',
+                    'Shows the date you earned a badge on badge and experience pages.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             freeBadgeQuotaEnabled: {
-                label: 'Free Badge Quota',
+                label: 'Show Free Badges Left Today',
                 description: [
-                    'Shows how many badges an experience can still create for free today in its stats.',
-                    'Roblox lets each experience create 5 free badges every 24 hours.',
+                    'Shows in an experience\'s stats how many more badges it can create for free today.',
+                    '**Good to know:** Roblox lets each experience create 5 free badges every 24 hours.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             gameStatTimestampsEnabled: {
-                label: 'Detailed Created / Updated Dates',
+                label: 'Show Exact Created and Updated Dates',
                 description: [
-                    'Replaces the Created and Updated dates on experience pages with exact, clickable timestamps.',
+                    'Replaces the Created and Updated dates on experience pages with exact times you can click.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             updateHistoryEnabled: {
                 usesRofluxApi: true,
-                label: 'Update History',
+                label: 'Show an Experience\'s Update History',
                 description: [
-                    'This adds a tab to an experience page that has a heatmap showing the update history of an experience.',
+                    'Adds a tab to experience pages with a heatmap of when the experience was updated.',
                     'This feature was heavily inspired by a RoPro v2 feature.',
                 ],
                 type: 'checkbox',
@@ -711,9 +753,9 @@ export const SETTINGS_CONFIG = {
                 beta: 'This feature is lacking update history data. It will slowly get it over time.',
             },
             recentServersEnabled: {
-                label: 'Recent Servers',
+                label: 'Show Servers You Joined Recently',
                 description: [
-                    'Shows the 4 most recent servers you joined under an experience.',
+                    'Shows the last 4 servers you joined on an experience\'s page, so you can rejoin them.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -721,28 +763,27 @@ export const SETTINGS_CONFIG = {
             },
             TotalServersEnabled: {
                 usesRofluxApi: true,
-                label: 'Total Servers',
+                label: 'Show How Many Servers RoFlux Tracks',
                 description: [
-                    'This shows the total amount of servers RoFlux is tracking under that experience.',
+                    'Shows the total number of servers RoFlux is tracking for the experience.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             GameVersionEnabled: {
-                label: 'Experience Version',
+                label: 'Show the Current Place Version',
                 description: [
-                    'This shows the current version an experience is on.',
-                    'Useful for developers.',
+                    'Shows which version the experience is currently on.',
+                    '**Good to know:** Mostly useful for developers.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             TotalSpentGamesEnabled: {
-                label: 'Total Spent on Experience',
+                label: 'Show How Much You\'ve Spent on an Experience',
                 description: [
-                    'This shows how much Robux you have spent total on this experience.',
-                    'This will scan your transactions in the background and store the total spent locally.',
-                    'This may take a few minutes to work after you first install the extension.',
+                    'Shows the total Robux you\'ve spent on the experience.',
+                    '**Good to know:** RoFlux scans your transactions in the background and keeps the total on this device. It can take a few minutes to appear after installing.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -751,63 +792,67 @@ export const SETTINGS_CONFIG = {
             },
             OldestVersionEnabled: {
                 usesRofluxApi: true,
-                label: 'Oldest Server Version',
+                label: 'Show the Oldest Version Still Running',
                 description: [
-                    'This shows the oldest place version that servers are still running on.',
-                    'Useful for developers.',
+                    'Shows the oldest place version that servers are still running.',
+                    '**Good to know:** Mostly useful for developers.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             ServerFilterEnabled: {
-                label: 'Server Filters',
+                label: 'Filter the Server List',
                 description: [
-                    'This adds a filter to the server list.',
-                    "**It is highly recommended that the 'Server List Modifications' setting is enabled for this to work correctly.**",
+                    'Adds filters to an experience\'s server list.',
+                    '**For this to work properly, keep \'Improve the Server List\' turned on too.**',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     RegionFiltersEnabled: {
                         usesRofluxApi: true,
-                        label: 'Region Filters',
-                        description: 'Adds Region filters in the server list.',
+                        label: 'Filter Servers by Region',
+                        description: [
+                            'Adds region filters to the server list.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     UptimeFiltersEnabled: {
                         usesRofluxApi: true,
-                        label: 'Uptime Filters',
+                        label: 'Filter Servers by Uptime',
                         description:
-                            'Adds Server Uptime filters in the server list.',
+                            [
+                            'Adds filters for how long servers have been running.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     VersionFiltersEnabled: {
                         usesRofluxApi: true,
-                        label: 'Place Version Filters',
+                        label: 'Filter Servers by Place Version',
                         description:
-                            'Adds Place Version filters in the server list allowing you to filter by servers running a specific place version.',
+                            [
+                            'Adds filters to show only servers running a specific place version.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             ServerlistmodificationsEnabled: {
-                label: 'Server List Modifications',
+                label: 'Improve the Server List',
                 description: [
-                    'This adds multiple features to the server list.',
-                    "These modifications will also apply to the 'Servers My Friends Are In' section.",
-                    'This will also add filters to Private servers',
+                    'Adds extra info and tools to the server list. The options below turn each part on or off.',
+                    '**Good to know:** These also apply to the \'Servers My Friends Are In\' section, and add filters to private servers.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     PrivateServerGridEnabled: {
-                        label: 'Private Server Grid',
+                        label: 'Show Private Servers in a Grid',
                         description: [
-                            'Displays private/VIP servers in a compact responsive grid.',
-                            'Only changes the private server section.',
+                            'Shows private servers in a compact grid. Only the private servers section changes.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -815,66 +860,62 @@ export const SETTINGS_CONFIG = {
                     PinPrivateServersEnabled: {
                         label: 'Pin Private Servers',
                         description: [
-                            'Allows private/VIP servers to be pinned to the top of the list.',
-                            'Pinned servers stay above normal private servers.',
-                            'Missing a bit of quality of life.',
+                            'Lets you pin private servers so they stay at the top of the list.',
                         ],
                         type: 'checkbox',
                         default: false,
                     },
                     enableShareLink: {
-                        label: 'Share link button',
+                        label: 'Add a Share Link Button',
                         description: [
-                            'This adds a share link button under the join button so you can send a link to the server for other people to join with.',
-                            'This uses fishstrap.app for the share link.',
+                            'Adds a button under Join that copies a link other people can use to join that server.',
+                            '**Good to know:** The link goes through fishstrap.app.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     EnableServerUptime: {
                         usesRofluxApi: true,
-                        label: 'Server Uptime',
+                        label: 'Show Server Uptime',
                         description: [
-                            "This shows an estimate of a server's uptime in the server list.",
-                            'This works by RoFlux tracking hundreds of thousands of servers in a database and then estimating the uptime.',
+                            'Shows roughly how long each server has been running.',
+                            '**Good to know:** It\'s an estimate, based on RoFlux tracking hundreds of thousands of servers.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     EnableServerRegion: {
                         usesRofluxApi: true,
-                        label: 'Server Region',
+                        label: 'Show Server Region',
                         description: [
-                            "This shows the server's region or location.",
+                            'Shows where each server is located.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     EnablePlaceVersion: {
                         usesRofluxApi: true,
-                        label: 'Server Version',
+                        label: 'Show Server Version',
                         description: [
-                            'This shows the version of the experience that a specific server is running.',
+                            'Shows which version of the experience each server is running.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     EnableFullServerID: {
-                        label: 'Show the entire ServerID',
+                        label: 'Show the Full Server ID',
                         description: [
-                            'This shows the entire ServerID',
-                            'By default Roblox only shows a part of it.',
-                            "It'll hide ServerIDs of servers that you're playing in or friends are playing in unless hovered over.",
+                            'Shows each server\'s whole ID. Roblox normally shows only part of it.',
+                            '**Good to know:** IDs of servers you or your friends are in stay hidden until you hover over them.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
 
                     EnableFullServerIndicators: {
-                        label: 'Full Server Indicators',
+                        label: 'Mark Full Servers',
                         description: [
-                            'This adds indicators when a server is full',
-                            "Like text that tells you the server is full if we don't have region data.",
+                            'Clearly marks servers that are full, even when RoFlux has no region data for them.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -882,30 +923,32 @@ export const SETTINGS_CONFIG = {
                     EnableServerPerformance: {
                         label: 'Show Server Performance',
                         description: [
-                            'This shows the server performance, which is useful if you want to avoid poorly performing servers.',
+                            'Shows how well each server is running, so you can skip laggy ones.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     EnableMiscIndicators: {
-                        label: 'Show misc indicators',
+                        label: 'Mark Servers You Can\'t Join',
                         description: [
-                            "This shows indicators for servers you can't join, such as when someone is playing in a private server.",
+                            'Marks servers you can\'t join, like a friend\'s private server.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     EnableDatacenterandId: {
-                        label: 'Show Datacenter ID and Server Ip',
+                        label: 'Show Datacenter ID and Server IP',
                         description:
-                            'This shows the Datacenter ID server Ip of servers in the server list.',
+                            [
+                            'Shows the datacenter ID and IP address of each server.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                 },
             },
             HidePrivateServersEnabled: {
-                label: 'Hide Private Servers',
+                label: 'Option to Hide Private Servers',
                 description: [
                     'Adds an option to hide private servers from the server list.',
                 ],
@@ -915,15 +958,15 @@ export const SETTINGS_CONFIG = {
                 experimental: 'Has a few quality of life issues.',
             },
             PrivateQuickLinkCopy: {
-                label: 'Quick Private Server Link Copy and Generation',
+                label: 'Copy or Make Private Server Links Quickly',
                 description: [
-                    'This allows you to quickly copy a private server link or generate a new private server link.',
+                    'Adds buttons to copy a private server\'s link or generate a new one in one click.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     privateServerFriendsToggleEnabled: {
-                        label: 'Friends Allowed Toggle',
+                        label: 'Add a Friends Allowed Switch',
                         description: [
                             'Adds a Friends Allowed switch under Allow Joining, so you can let friends in or keep them out without opening the server settings.',
                         ],
@@ -933,27 +976,27 @@ export const SETTINGS_CONFIG = {
                 },
             },
             autoFriendsAllowedEnabled: {
-                label: 'Friends Allowed On New Private Servers',
+                label: 'Allow Friends on New Private Servers',
                 description: [
-                    'Turns on Friends Allowed as soon as you create a private server, so your friends can join without you going into its settings first.',
-                    'Only new servers are changed. Servers you already have are left as they are.',
+                    'Turns on Friends Allowed as soon as you create a private server, so friends can join right away.',
+                    '**Good to know:** Only new servers change. Your existing servers stay as they are.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             thumbnailAltTextEnabled: {
-                label: 'Thumbnail Alt Text',
+                label: 'Show Thumbnail Descriptions (Alt Text)',
                 description: [
-                    'Shows an ALT button in the bottom left corner of game thumbnails that displays the thumbnails alt text when you hover over it.',
+                    'Adds an ALT button to the corner of experience thumbnails that shows the image\'s description when you hover over it.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             thumbnailAiDisclosureEnabled: {
-                label: 'Build AI Disclosure',
+                label: 'Mark Experiences Made with Roblox AI Build',
                 description: [
-                    'Shows a notice below the maturity label when a game was AI generated by Build',
-                    'There is an extremely low change of this being wrong',
+                    'Shows a notice under the maturity label when an experience was generated with Roblox\'s AI Build tool.',
+                    '**Good to know:** There\'s a very small chance this is wrong.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -964,28 +1007,27 @@ export const SETTINGS_CONFIG = {
         title: 'Profile',
         settings: {
             userGamesEnabled: {
-                label: 'Hidden User Experiences',
+                label: 'Show a User\'s Hidden Experiences',
                 description: [
-                    "Shows a user's hidden experiences on their profile.",
+                    'Shows the experiences a user has hidden from their profile.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             avatarDownloadEnabled: {
-                label: 'Download Avatar',
+                label: 'Download Someone\'s Avatar as an Image',
                 description: [
-                    'Adds a button to save avatar as a PNG on their profile.',
+                    'Adds a button to profiles that saves the user\'s avatar as a PNG.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             profilePronouns: {
                 usesRofluxApi: true,
-                label: 'Profile Pronouns',
+                label: 'Your Pronouns',
                 description: [
-                    'Displays your pronouns beside your username on your profile for other RoFlux users.',
-                    'Maximum 15 characters.',
-                    'Emojis and spaces are allowed. Special characters such as /, comma, or ; are changed to |.',
+                    'Shows your pronouns next to your username for other RoFlux users.',
+                    '**Good to know:** Up to 15 characters. Emojis and spaces are fine; characters like /, commas and ; are turned into |.',
                 ],
                 type: 'input',
                 placeholder: 'Enter Pronouns',
@@ -998,21 +1040,20 @@ export const SETTINGS_CONFIG = {
                 default: null,
             },
             profileNotesEnabled: {
-                label: 'Profile Notes',
+                label: 'Private Notes on Profiles',
                 description: [
-                    'Adds a private note field to Roblox profiles.',
-                    'Notes are stored only locally and are never shared to RoFlux or Roblox.',
-                    'Maximum 256 characters.',
+                    'Adds a private note box to profiles, so you can remember who someone is.',
+                    '**Good to know:** Notes stay on this device and are never sent to RoFlux or Roblox. Up to 256 characters each.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_profile_notes',
                 childSettings: {
                     profileNotesBackup: {
-                        label: 'Notes Backup',
+                        label: 'Back Up Your Notes',
                         description: [
-                            'Export all profile notes or import them from a .json file.',
-                            'Imported notes are merged with notes already stored in this browser.',
+                            'Export all your profile notes to a .json file, or import them from one.',
+                            '**Good to know:** Imported notes are added to the notes you already have in this browser.',
                         ],
                         type: 'buttonGroup',
                         buttons: [
@@ -1029,10 +1070,10 @@ export const SETTINGS_CONFIG = {
                 },
             },
             profileViewsEnabled: {
-                label: 'Profile Views',
+                label: 'Show Profile View Counts',
                 description: [
-                    'Shows profile view counts on profiles.',
-                    'Disabling this hides profile views locally and hides your profile views from other RoFlux users.',
+                    'Shows how many times a profile has been viewed.',
+                    '**Good to know:** Turning this off hides view counts for you and hides your own views from other RoFlux users.',
                     'Credit to [syra](https://www.roblox.com/users/170038374/profile) for making a concept which this feature is based on.',
                 ],
                 type: 'checkbox',
@@ -1041,35 +1082,35 @@ export const SETTINGS_CONFIG = {
                 isPermanent: true,
             },
             creatorStatsEnabled: {
-                label: 'Creator Stats',
+                label: 'Show Creator Stats',
                 description: [
-                    "Shows a user's combined CCU, experience visits, and owned community member count on their profile.",
+                    'Shows a user\'s combined players online, total experience visits and community members on their profile.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             socialLinksEnabled: {
-                label: 'Profile Social Links',
+                label: 'Show Social Links',
                 description: [
-                    'Shows social links below the profile description.',
+                    'Shows a user\'s social links under their profile description.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             profileCustomizationEnabled: {
                 usesRofluxApi: true,
-                label: 'Profile Customization',
+                label: 'Quick Profile Customization',
                 description: [
-                    'Adds a customization button to your own profile for quickly switching avatar borders.',
+                    'Adds a Customize button to your own profile for quickly switching your avatar border.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             profileShowcaseEnabled: {
                 usesRofluxApi: true,
-                label: 'Profile Showcase',
+                label: 'Profile Showcase Tab',
                 description: [
-                    'Adds a Showcase tab to profiles for featuring a favourite experience and community.',
+                    'Adds a Showcase tab to profiles where people can feature a favorite experience and community.',
                     'Credit to [syra](https://www.roblox.com/users/170038374/profile) for making a concept which this feature is based on.',
                 ],
                 type: 'checkbox',
@@ -1077,18 +1118,18 @@ export const SETTINGS_CONFIG = {
             },
             profilePlaytimeEnabled: {
                 usesRofluxApi: true,
-                label: 'Profile Playtime',
+                label: 'Show What Someone Plays and When',
                 description: [
-                    'Adds a Playtime section to the bottom of profiles with a heatmap and graph of what the user played and when.',
+                    'Adds a Playtime section to the bottom of profiles, with a heatmap and graph of what the user played and when.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     profilePlaytimePublic: {
-                        label: 'Public Playtime',
+                        label: 'Let Others See Your Playtime',
                         description: [
                             'Lets anyone with RoFlux see the Playtime section on your profile.',
-                            'When this is off, only you can see your playtime.',
+                            '**Good to know:** When this is off, only you can see your playtime.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -1100,19 +1141,20 @@ export const SETTINGS_CONFIG = {
             },
 
             userSniperEnabled: {
-                label: 'Instant Joiner',
+                label: 'Join Someone the Moment They Start Playing',
                 description: [
-                    'This joins a user instantly when they go into an experience, best used for people with a lot of people trying to join them.',
+                    'Waits for a user to join an experience, then joins them right away. Handy for popular players lots of people try to join.',
                     '### Requirements',
-                    '- This feature requires the user to have their joins enabled for everyone or for you to be friends with them.',
+                    '- The user has to allow joins from everyone, or be your friend.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     deeplinkEnabled: {
-                        label: 'Join through deeplinks',
+                        label: 'Join Through Deeplinks (Faster)',
                         description: [
-                            'This will use deeplinks to join the user for faster joining but may be less reliable.',
+                            'Uses Roblox deeplinks to join even faster.',
+                            '**Good to know:** This can be less reliable.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -1121,10 +1163,10 @@ export const SETTINGS_CONFIG = {
             },
 
             profile3DRenderEnabled: {
-                label: 'Enable Custom 3D Profile Renderer',
+                label: 'Show Profile Avatars in 3D',
                 description: [
-                    'Replaces the default profile avatar with a more customizable and feature-rich 3D renderer.',
-                    'This feature is required for other render-related settings.',
+                    'Replaces the profile avatar with RoFlux\'s own 3D viewer, with more options.',
+                    '**Good to know:** The other 3D avatar settings need this turned on.',
                     'This feature was made possible because of {{[RoAvatar](https://github.com/steinann/RoAvatar) githubLink}} ❤️',
                 ],
                 type: 'checkbox',
@@ -1134,36 +1176,39 @@ export const SETTINGS_CONFIG = {
                     'This feature may cause performance issues. And may be buggy',
                 childSettings: {
                     profileRenderRotateEnabled: {
-                        label: 'Auto-Rotate Profile Avatar',
+                        label: 'Slowly Spin the Avatar',
                         description: [
-                            'Automatically rotates the 3D avatar on the profile page.',
+                            'Slowly rotates the 3D avatar on profile pages.',
                         ],
                         type: 'checkbox',
                         default: false,
                     },
                     profile3DRenderPostProcessing: {
-                        label: 'Post Processing',
+                        label: 'Use High-Quality 3D Effects',
                         description:
-                            'Post processing allows for advanced effects such as bloom and ambient occlusion, but requires a powerful device.',
+                            [
+                            'Adds effects like bloom and soft shadows to the 3D avatar.',
+                            '**Good to know:** This needs a powerful device. Turn it off if the profile feels slow.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                 },
             },
             groupFiltersEnabled: {
-                label: 'Community Filters',
+                label: 'Sort and Filter Communities on Profiles',
                 description: [
-                    'Adds filters to the community section on profiles allowing you to sort by A-Z, Z-A, Newest and Oldest, also allows you to view groups in a row format or grid format.',
+                    'Adds sorting (A–Z, Z–A, newest, oldest) and a row or grid view to the Communities section of profiles.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_group_filters_view',
             },
             trustedConnectionsEnabledv3: {
-                label: 'Trusted Friends',
+                label: 'Manage Trusted Friends on the Website',
                 description: [
-                    'This feature allows you to accept, request and remove trusted friends on the site by pressing the (...) on their profile, this will only work for eligible friends.',
-                    'Trusted Friends might not be available in some regions.',
+                    'Lets you request, accept and remove Trusted Friends from the (...) menu on a friend\'s profile, for friends who are eligible.',
+                    '**Good to know:** Trusted Friends may not be available in your region.',
                     '**Note:** Roblox uses an algorithm that may prevent adding someone even if they meet these requirements. [Learn more here.](https://en.help.roblox.com/hc/en-us/articles/46158344285204)',
                 ],
                 type: 'checkbox',
@@ -1173,67 +1218,72 @@ export const SETTINGS_CONFIG = {
             },
 
             lastOnlineEnabled: {
-                label: 'Show Last Online / Last Seen',
+                label: 'Show When a Friend Was Last Online',
                 description: [
-                    'Shows when a user was last online / seen on their profile.',
-                    'Only works for friends.',
+                    'Shows on a friend\'s profile when they were last online.',
+                    '**Good to know:** Only works for people on your friends list.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             friendsSinceEnabled: {
-                label: 'Friends Since',
+                label: 'Show How Long You\'ve Been Friends',
                 description:
-                    'This feature shows how long you have been friends with someone on their profile and in your friends list.',
+                    [
+                    'Shows how long you\'ve been friends with someone, on their profile and in your friends list.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             mutualFriendsEnabled: {
-                label: 'Mutual Friends',
+                label: 'Show Mutual Friends',
                 description: [
                     'Shows how many friends you have in common with a user on their profile.',
-                    'Click it to see them in a Mutuals tab on their friends page.',
+                    '**Good to know:** Click it to see them in a Mutuals tab on their friends page.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             followsYouEnabled: {
-                label: 'Follows You Indicator',
+                label: 'Show Who Follows You',
                 description:
-                    'Shows a "Follows you" label beside the username on the profile of anyone who follows you.',
+                    [
+                    'Adds a "Follows you" label next to the username of anyone who follows you.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             friendRequestFiltersEnabled: {
-                label: 'Friend Request Filters',
+                label: 'Filter and Sort Friend Requests',
                 description: [
-                    'Adds a Filters button to your friend requests to filter them by Roblox Plus, verified and Roblox admin badges, mutual friends, friend, follower and following counts, and join date.',
-                    'Requests can also be sorted by date sent, mutual friends, friend, follower and following counts, or join date.',
-                    'Shows the real number of friend requests once the filters are opened.',
+                    'Adds a Filters button to your friend requests. Filter by Roblox Plus, verified and admin badges, mutual friends, friend, follower and following counts, and join date.',
+                    '**Good to know:** You can also sort requests by date sent, mutual friends, counts or join date, and you\'ll see your real number of requests once filters are open.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             friendRequestCardsEnabled: {
-                label: 'Improved Friend Request Cards',
+                label: 'Show Where Friend Requests Came From',
                 description: [
-                    'Shows when each friend request was sent and where it was sent from on its card.',
+                    'Shows on each friend request when it was sent and where it was sent from.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             hideIgnoreAllRequestsEnabled: {
-                label: 'Hide Ignore All Button',
+                label: 'Hide the Ignore All Button',
                 description: [
-                    'Hides the "Ignore all" button on your friend requests page.',
+                    'Hides the "Ignore all" button on your friend requests page, so you can\'t press it by accident.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             groupRoleEnabled: {
-                label: 'Show Community Roles',
+                label: 'Show Someone\'s Community Roles',
                 description:
-                    "Shows a user's role in a community on their profile.",
+                    [
+                    'Shows a user\'s role in each community on their profile.',
+                ],
                 type: 'checkbox',
                 default: true,
                 locked: 'Roblox released their own version of this.',
@@ -1241,96 +1291,105 @@ export const SETTINGS_CONFIG = {
             },
 
             groupJoinedDateEnabled: {
-                label: 'Show Community Joined Date',
+                label: 'Show When Someone Joined a Community',
                 description:
-                    'Shows when a user joined a community on their profile.',
+                    [
+                    'Shows on profiles when the user joined each community.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             showFriendedFromEnabled: {
-                label: 'Show Friended From',
+                label: 'Show Where You Became Friends',
                 description:
-                    'This shows where you became friends with a user, e.g., in game, profile, etc.',
+                    [
+                    'Shows where you became friends with someone, like in an experience or from their profile.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             lastPlayedTogetherEnabled: {
-                label: 'Most Frequent Played Together',
+                label: 'Show What You Play Together Most',
                 description:
-                    'Shows the experience you played the most with a friend on their profile.',
+                    [
+                    'Shows on a friend\'s profile the experience you\'ve played together the most.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
             bulkUnfriendEnabled: {
-                label: 'Bulk Unfriend',
+                label: 'Unfriend Several People at Once',
                 description:
-                    'This allows you to unfriend people from your friends list in bulk',
+                    [
+                    'Lets you select and remove multiple friends from your friends list in one go.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             bulkBadgeRemoverEnabled: {
-                label: 'Bulk Badge Removal',
-                description: 'This allows you to delete your badges in bulk.',
+                label: 'Delete Several Badges at Once',
+                description: [
+                    'Lets you select and delete many of your badges in one go.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             unfriendDetectorEnabled: {
-                label: 'Unfriend Detector',
+                label: 'Tell Me When Someone Unfriends Me',
                 experimental: 'May cause issues',
                 type: 'checkbox',
                 default: false,
                 description: [
-                    'Tracks your friends list and alerts you with a popup if someone unfriends you, showing who unfriended you.',
+                    'Keeps track of your friends list and shows a popup with who unfriended you.',
                 ],
             },
             PrivateServerBulkEnabled: {
-                label: 'Private Server Bulk Removal',
+                label: 'Turn Off Several Private Servers at Once',
                 description: [
-                    'This will add a toggle to the private server inventory tab that allows you to easily set a bunch of private servers as inactive.',
-                    'This also works for setting inactive private servers as active',
+                    'Adds a toggle to the Private Servers tab of your inventory for setting many servers to inactive, or back to active, at once.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             idVerificationBadgeEnabled: {
-                label: 'ID Verification Badge',
+                label: 'Show If Someone Verified Their ID',
                 description: [
-                    'Shows if a user has verified their ID on their profile.',
-                    'This is added to the "more" tab of the profile.',
+                    'Shows whether a user has verified their ID, in the More tab of their profile.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             ageVerificationBadgeEnabled: {
-                label: 'Age Checked Badge',
+                label: 'Show If Someone Completed Age Check',
                 description: [
-                    'Shows whether a user has completed Roblox age check on their profile.',
-                    'This is added to the "more" tab of the profile.',
+                    'Shows whether a user has completed Roblox\'s age check, in the More tab of their profile.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             statusBubbleEnabled: {
                 usesRofluxApi: true,
-                label: 'Status Bubble',
+                label: 'Status Bubbles',
                 description: [
-                    'This allows you to set a status bubble on your profile that anyone with RoFlux can see.',
-                    "Also allows you to view other RoFlux users' status bubbles.",
-                    '**This is saved on RoFluxs database so anyone with RoFlux can view it. It being saved on RoFluxs database used to be a tier 1 Donator perk, we are working on a replacement perk.**',
+                    'Lets you set a status bubble on your profile, and see the status bubbles of other RoFlux users.',
+                    '**Your status is saved on RoFlux\'s servers so anyone with RoFlux can see it.**',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     statusBubbleHomePage: {
-                        label: 'Status bubble for friends on home page, and other parts of the site where friends might show.',
+                        label: 'Show Friends\' Status Bubbles Around the Site',
+                        description: [
+                            'Shows your friends\' status bubbles on Home and other places friends appear.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     statusImagesEnabled: {
-                        label: 'Status Images',
+                        label: 'Add an Image to Your Status',
                         description: [
-                            'Allows you to add an image to your status bubble using a decal ID.',
-                            '**The image is saved on RoFluxs database so anyone with RoFlux can view it.**',
+                            'Lets you add an image to your status bubble using a decal ID.',
+                            '**The image is saved on RoFlux\'s servers so anyone with RoFlux can see it.**',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -1339,9 +1398,9 @@ export const SETTINGS_CONFIG = {
                             'Donator Tier 3 is required to add images to your status.',
                     },
                     hideStatusImages: {
-                        label: 'Hide Status Images',
+                        label: 'Hide Images in Other People\'s Statuses',
                         description: [
-                            "Hides images in other users' status bubbles.",
+                            'Hides images in other users\' status bubbles. Their text still shows.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -1349,9 +1408,9 @@ export const SETTINGS_CONFIG = {
                 },
             },
             donationbuttonEnable: {
-                label: 'Donation Button',
+                label: 'Donate to Someone from Their Profile',
                 description: [
-                    "This will add a donation button to a user's profile, allowing you to donate directly from their profile without needing to join a game.",
+                    'Adds a Donate button to profiles, so you can send someone Robux without joining an experience.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -1360,50 +1419,55 @@ export const SETTINGS_CONFIG = {
             },
 
             categorizeWearingEnabled: {
-                label: 'Improved Currently Wearing',
+                label: 'Better Currently Wearing Section',
                 description: [
-                    "Separates the 'Currently Wearing' section on profiles into categories like Items, Emotes, Body Parts and Animations.",
-                    'Also improves the item cards making them look a bit better and adds total outfit price.',
+                    'Splits \'Currently Wearing\' on profiles into categories like Items, Emotes, Body Parts and Animations, with nicer item cards and the total outfit price.',
                     'This feature was heavily inspired by a [roseal](https://www.roseal.live/) feature.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     CategorizeBodyParts: {
-                        label: 'Body Parts in their own category',
+                        label: 'Give Body Parts Their Own Category',
                         description:
-                            'This puts Body Parts into their own category.',
+                            [
+                            'Shows body parts in a separate category.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     CategorizeEmotes: {
-                        label: 'Emotes in their own category',
+                        label: 'Give Emotes Their Own Category',
                         description:
-                            'This puts Emotes into their own category.',
+                            [
+                            'Shows emotes in a separate category.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     CategorizeAnimations: {
-                        label: 'Animations in their own category',
+                        label: 'Give Animations Their Own Category',
                         description:
-                            'This puts Animations into their own category.',
+                            [
+                            'Shows animations in a separate category.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             userRapEnabled: {
-                label: 'User RAP/Value',
+                label: 'Show Someone\'s Total RAP and Value',
                 description: [
-                    "This shows a user's total RAP/Value on their profile.",
+                    'Shows the total RAP and value of a user\'s limiteds on their profile.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     HideSerial: {
-                        label: 'Hide Serial Numbers',
+                        label: 'Hide Serial Numbers Until Hovered',
                         description: [
-                            'This hides serial numbers on limiteds unless you hover over them.',
+                            'Hides the serial numbers on limiteds until you hover over them.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -1411,50 +1475,50 @@ export const SETTINGS_CONFIG = {
                 },
             },
             useroutfitsEnabled: {
-                label: 'User Outfits',
+                label: 'Show Someone\'s Saved Outfits',
                 description: [
-                    "This allows you to view a user's saved outfits on their profile.",
+                    'Lets you browse a user\'s saved outfits on their profile.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             RoFluxBadgesEnable: {
                 usesRofluxApi: true,
-                label: 'RoFlux Badges',
+                label: 'Show RoFlux Badges on Profiles',
                 description: [
-                    'Disabling this will hide any RoFlux badges from profiles.',
+                    'Shows RoFlux\'s own badges on profiles. Turn this off to hide all of them.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     robloxGroupFeaturesEnabled: {
-                        label: 'Roblox Group Badges',
+                        label: 'Show Roblox Program Badges',
                         description: [
-                            'Enables Badges for groups, like star creator program, Roblox Community feedback Program etc.',
+                            'Shows badges for Roblox programs, like the Star Creator Program and the Roblox Community Feedback Program.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     rofluxTeamBadgesEnabled: {
-                        label: 'Team Badges',
+                        label: 'Show RoFlux Team Badges',
                         description: [
-                            'Shows RoFlux team badges, like the creator, contributor, translator, tester and artist badges.',
+                            'Shows badges for the RoFlux team, like creator, contributor, translator, tester and artist.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     donatorBadgesEnabled: {
-                        label: 'Donator Badges',
+                        label: 'Show Donator Badges',
                         description: [
-                            'Shows donator tier badges for people who donated to RoFlux.',
+                            'Shows donator tier badges for people who supported RoFlux.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     customProfileBadgesEnabled: {
-                        label: 'Custom Badges',
+                        label: 'Show Custom Badges',
                         description: [
-                            'Shows custom profile badges that donators got from RoFlux.',
+                            'Shows the custom profile badges donators got from RoFlux.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -1463,17 +1527,19 @@ export const SETTINGS_CONFIG = {
             },
             profileBackgroundGradientEnabled: {
                 usesRofluxApi: true,
-                label: 'Custom Profile Background Gradient',
+                label: 'Show Profile Background Gradients',
                 description: [
-                    "Shows a user's selected gradient on their profile.",
+                    'Shows the background gradient each user picked on their profile.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     profileGradient: {
-                        label: 'Profile Gradient',
+                        label: 'Your Profile Gradient',
                         description:
-                            'Set your own gradient for your own profile',
+                            [
+                            'Pick the gradient shown behind your own profile.',
+                        ],
                         type: 'gradient',
                         avatarPreview: true,
                         donatorTier: 2,
@@ -1488,9 +1554,9 @@ export const SETTINGS_CONFIG = {
                         },
                     },
                     applyGradientToAvatarTile: {
-                        label: 'Apply Gradient Background to Profile Thumbnails',
+                        label: 'Use Gradients on Avatar Thumbnails Too',
                         description: [
-                            'This adds the Gradient Background to profile thumbnails across the site like on the home page',
+                            'Also shows the gradient behind profile thumbnails around the site, like on Home.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -1498,16 +1564,18 @@ export const SETTINGS_CONFIG = {
                 },
             },
             bannedUserViewerEnabled: {
-                label: 'View Banned Users Profile',
-                description: ["Allows you to view banned users' profiles."],
+                label: 'View Banned Users\' Profiles',
+                description: [
+                    'Lets you view the profiles of banned users.',
+                ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     bannedUserDetectionFallbackEnabled: {
-                        label: 'Use Robust Banned User Detection',
+                        label: 'Use Extra Checks to Detect Banned Users',
                         description: [
-                            "This makes sure it never fails to identify when you're trying to view a banned user.",
-                            'Without this it would fail to show banned user profiles if you open their link directly',
+                            'Double-checks whether a user is banned when you open their profile link directly.',
+                            '**Good to know:** Without this, some banned profiles may show Roblox\'s error page instead.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -1517,18 +1585,18 @@ export const SETTINGS_CONFIG = {
             },
             avatarBorderEnabled: {
                 usesRofluxApi: true,
-                label: "Shows a user's Avatar Border",
+                label: 'Show Avatar Borders',
                 description: [
-                    'Shows a decorative border around avatars on friend tiles and profile pages.',
-                    "**Your selected border is saved to RoFlux's database so other RoFlux users can see it.**",
+                    'Shows decorative borders around avatars on friend tiles and profiles.',
+                    '**Your selected border is saved to RoFlux\'s servers so other RoFlux users can see it.**',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     avatarBorderChoice: {
-                        label: 'Get all Avatar borders for free',
+                        label: 'Choose Your Avatar Border (Free)',
                         description: [
-                            'Allows you to use any avatar border completely free of charge.',
+                            'Pick any avatar border, completely free.',
                         ],
                         type: 'button',
                         buttonText: 'Open Border Store',
@@ -1543,19 +1611,18 @@ export const SETTINGS_CONFIG = {
             },
             profileFrameEnabled: {
                 usesRofluxApi: true,
-                label: "Shows a user's Profile Frame",
+                label: 'Show Profile Frames',
                 description: [
-                    'Draws a frame around the avatar display on profile pages.',
-                    'Frames are separate from avatar borders, they wrap the whole avatar thumbnail holder instead of the avatar tile.',
-                    "**Your selected frame is saved to RoFlux's database so other RoFlux users can see it.**",
+                    'Draws a frame around the avatar on profile pages. Unlike borders, frames wrap the whole avatar area, not just the tile.',
+                    '**Your selected frame is saved to RoFlux\'s servers so other RoFlux users can see it.**',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     profileFrameChoice: {
-                        label: 'Profile Frames',
+                        label: 'Choose Your Profile Frame',
                         description: [
-                            'Pick a profile frame from the Frames tab of the RoFlux store.',
+                            'Pick a frame from the Frames tab of the RoFlux store.',
                         ],
                         type: 'button',
                         buttonText: 'Open Frame Store',
@@ -1565,35 +1632,38 @@ export const SETTINGS_CONFIG = {
                 },
             },
             improvedAvatarCard: {
-                label: 'Improved Avatar Card',
+                label: 'Cleaner Avatar Card',
                 description: [
-                    'Adds a gap around the profile avatar making it look a bit nicer and modern.',
+                    'Adds some space around the profile avatar for a cleaner, more modern look.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             usernameColor: {
-                label: 'Username Color Preview',
+                label: 'Show Someone\'s In-Game Chat Color',
                 description: [
-                    "Changes the user's username color on their profile to the color Roblox would give them in in-game chats. Inspired by https://github.com/RyloRiz/rblx-name-color.",
+                    'Colors a user\'s name on their profile with the color Roblox gives them in in-game chat.',
+                    'Inspired by https://github.com/RyloRiz/rblx-name-color.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             displayNameGradientEnabled: {
                 usesRofluxApi: true,
-                label: 'Gradient Display Name',
+                label: 'Show Gradient Display Names',
                 description: [
-                    'Shows three-color gradient display names on profiles to all RoFlux users.',
-                    'Donator Tier 3 is required to set your own gradient display name.',
+                    'Shows three-color gradient display names on profiles.',
+                    '**Good to know:** Setting your own gradient name needs Donator Tier 3.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     displayNameGradient: {
-                        label: 'Display Name Gradient',
+                        label: 'Your Display Name Gradient',
                         description:
-                            'Choose the three colors used on your display name gradient.',
+                            [
+                            'Pick the three colors for your display name gradient.',
+                        ],
                         type: 'gradient',
                         colorCount: 3,
                         previewText: 'Display Name',
@@ -1610,9 +1680,11 @@ export const SETTINGS_CONFIG = {
                         },
                     },
                     displayNameGradientEffect: {
-                        label: 'Display Name Effect',
+                        label: 'Your Display Name Effect',
                         description:
-                            'Adds an optional shine, roll, or bloom effect to your gradient display name.',
+                            [
+                            'Add an optional shine, roll or bloom effect to your gradient display name.',
+                        ],
                         type: 'select',
                         options: [
                             { value: 'none', label: 'None' },
@@ -1648,27 +1720,27 @@ export const SETTINGS_CONFIG = {
         title: 'Home',
         settings: {
             homeGreetingEnabled: {
-                label: 'Home Greeting',
+                label: 'Greet Me on the Home Page',
                 description: [
                     'Replaces the Home page header with a greeting, your avatar and your username.',
-                    'The greeting changes between good morning, good afternoon, good evening and good night based on your local time.',
+                    '**Good to know:** It says good morning, afternoon, evening or night based on your local time.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     homeGreetingCustomEnabled: {
-                        label: 'Custom Greeting',
+                        label: 'Use My Own Greeting',
                         description: [
-                            'Use your own greeting message instead of the time based one.',
+                            'Shows your own message instead of the time-based greeting.',
                         ],
                         type: 'checkbox',
                         default: false,
                     },
                     homeGreetingCustomMessage: {
-                        label: 'Custom Greeting Message',
+                        label: 'Your Greeting Message',
                         description: [
-                            'The greeting shown when Custom Greeting is enabled.',
-                            'Use **{displayname}** where you want your display name to show.',
+                            'The message shown when Use My Own Greeting is on.',
+                            'Put **{displayname}** where you want your display name to appear.',
                         ],
                         type: 'input',
                         placeholder: 'Hello, {displayname}',
@@ -1680,17 +1752,17 @@ export const SETTINGS_CONFIG = {
                 },
             },
             AccurateContinueEnabled: {
-                label: 'Accurate Continue',
+                label: 'Sort Continue by When You Last Played',
                 description: [
-                    'This sorts the continue accurately based off when you last played the game.',
+                    'Orders the Continue row on Home by when you actually last played each experience.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     accurateContinueAutoRefreshEnabled: {
-                        label: 'Auto Refresh Continue',
+                        label: 'Refresh Continue Automatically',
                         description: [
-                            'Updates the Continue row after a game launches, without reloading the page.',
+                            'Updates the Continue row after you launch an experience, without reloading the page.',
                         ],
                         type: 'checkbox',
                         default: false, // Not on by default cuz people are used to it not updating, so it randomly uipdating will get annoying.
@@ -1698,10 +1770,10 @@ export const SETTINGS_CONFIG = {
                 },
             },
             pinnedFriendsEnabled: {
-                label: 'Pin Friends',
+                label: 'Pin Friends to the Front',
                 description: [
-                    'Adds an entry to the friend menu on the Home page that keeps someone at the front of the friends row.',
-                    'Pinned friends stay first whatever their status is, so the people you actually play with are not buried behind everyone who happens to be online.',
+                    'Adds a Pin option to the friend menu on Home that keeps someone at the front of your friends row.',
+                    '**Good to know:** Pinned friends stay first whatever their status, so the people you actually play with aren\'t buried behind everyone who happens to be online.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -1709,18 +1781,18 @@ export const SETTINGS_CONFIG = {
             },
             underratedGamesEnabled: {
                 usesRofluxApi: true,
-                label: 'Underrated Games',
+                label: 'Show Underrated Experiences on Home',
                 description: [
-                    'Adds RoFlux community-picked underrated games to the Home page.',
+                    'Adds a row of underrated experiences picked by the RoFlux community to Home.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             friendsSecondRowEnabled: {
-                label: 'Second Friends Row',
+                label: 'Show Two Rows of Friends on Home',
                 description: [
-                    'Shows a second row of friends in the Home page friends carousel instead of only one row.',
-                    'Some extensions may overwrite this feature.',
+                    'Shows a second row in the friends carousel on Home instead of just one.',
+                    '**Good to know:** Other extensions may override this.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -1728,26 +1800,26 @@ export const SETTINGS_CONFIG = {
                 isPermanent: false,
             },
             HideAddFriendsButton: {
-                label: 'Hide Add Friends Button',
+                label: 'Hide the Add Friends Button on Home',
                 description: [
-                    'Hides the Add Friends button from the Home page and allows friend cards to use the freed space.',
+                    'Removes the Add Friends button from Home and gives the space to your friend cards.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             friendsCarouselRedesignEnabled: {
-                label: 'App-Style Friends Carousel',
+                label: 'Use the Roblox App\'s Friends Carousel',
                 description: [
-                    'Replaces the Home page friends carousel with the arrow-navigated carousel from the Roblox app.',
+                    'Replaces the friends row on Home with the carousel from the Roblox app, with arrows to scroll through friends.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
 
             friendLabelsEnabled: {
-                label: 'Friend Labels',
+                label: 'Label Your Friends',
                 description: [
-                    'Create colored labels with icons for friends on Home and the Friends page.',
+                    'Create colored labels with icons and put them on friends, shown on Home and the Friends page.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -1758,35 +1830,35 @@ export const SETTINGS_CONFIG = {
             },
 
             friendUsernamesEnabled: {
-                label: 'Show Usernames On Friend Cards',
+                label: 'Show Usernames on Friend Cards',
                 description: [
-                    "Shows a friend's @username below their display name on the Home page.",
-                    "In 'Servers My Friends Are In' it shows friends as 'DisplayName (@Username)', and also shows the username in a tooltip when hovering their avatar.",
-                    'Other extensions may overwrite this feature.',
+                    'Shows each friend\'s @username under their display name on Home.',
+                    'In \'Servers My Friends Are In\', friends show as \'DisplayName (@Username)\', and hovering their avatar shows the username too.',
+                    '**Good to know:** Other extensions may override this.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             robloxAdminBadgesEnabled: {
-                label: 'Roblox Admin Badges',
+                label: 'Show Roblox Admin Badges',
                 description: [
-                    'Shows the official Roblox Administrator badge beside names on supported user cards, including Home and the friends list.',
+                    'Shows the official Roblox Administrator badge next to names on user cards, like on Home and in your friends list.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             homeLayoutEnabled: {
-                label: 'Home Layout',
+                label: 'Rearrange the Home Page',
                 description: [
-                    'Lets you save a custom order for the rows on the Home page.',
+                    'Lets you save your own order for the rows on Home.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     homeLayoutButtonEnabled: {
-                        label: 'Show Home Layout Button',
+                        label: 'Show the Layout Button on Home',
                         description: [
-                            'Adds the RoFlux Layout button to the Home page.',
+                            'Adds the RoFlux Layout button to Home for changing the row order.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -1794,10 +1866,10 @@ export const SETTINGS_CONFIG = {
                 },
             },
             currentlyPlayingSubplaceEnabled: {
-                label: 'Currently Playing Subplace',
+                label: 'Show Exactly Which Place Someone Is In',
                 description: [
-                    'Master toggle for showing the exact subplace and rootplace a user is playing.',
-                    'Turn this off to disable both the home subplace UI and the profile subplace UI.',
+                    'Shows the exact place (subplace) and main experience a user is playing.',
+                    '**Good to know:** Turning this off turns off both options below.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -1806,17 +1878,17 @@ export const SETTINGS_CONFIG = {
                 isPermanent: true,
                 childSettings: {
                     currentlyPlayingSubplaceHomeEnabled: {
-                        label: 'Home Subplace',
+                        label: 'On Home Friend Cards',
                         description: [
-                            'Shows the subplace section inside Roblox home/friends cards.',
+                            'Shows the place on friend cards on Home.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     currentlyPlayingSubplaceProfileEnabled: {
-                        label: 'Profile Page Subplace',
+                        label: 'On Profile Pages',
                         description: [
-                            'Shows the subplace UI and details on profile pages.',
+                            'Shows the place and its details on profile pages.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -1829,15 +1901,17 @@ export const SETTINGS_CONFIG = {
         title: 'Communities',
         settings: {
             groupGamesEnabled: {
-                label: 'Hidden Community Experiences',
-                description: ['Shows a communities hidden experiences.'],
+                label: 'Show a Community\'s Hidden Experiences',
+                description: [
+                    'Shows the experiences a community has hidden.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             pendingRobuxEnabled: {
-                label: 'Unpending Robux',
+                label: 'Show Pending Robux Arriving Soon',
                 description: [
-                    'Shows an estimate of how many pending Robux will stop pending within 24 hours.',
+                    'Estimates how many of a community\'s pending Robux will become available in the next 24 hours.',
                 ],
                 experimental:
                     'May be inaccurate. And will take ages depending on the amount of sales',
@@ -1845,11 +1919,10 @@ export const SETTINGS_CONFIG = {
                 default: false,
             },
             antibotsEnabled: {
-                label: 'Anti-Bot Members',
+                label: 'Scan a Community for Bots',
                 description: [
-                    'This adds a button that will allow you to scan all members in a community for bots.',
-                    'If there is any bots it will allow you to quickly ban or kick them.',
-                    'This calculates bots by similar avatars and display names, so it may not be 100% accurate.',
+                    'Adds a button that scans all members of a community for bots, then lets you quickly ban or kick them.',
+                    '**Good to know:** Bots are detected by similar avatars and display names, so it isn\'t 100% accurate.',
                 ],
                 experimental: 'Takes ages since Roblox has heavy rate limits.',
                 type: 'checkbox',
@@ -1858,9 +1931,9 @@ export const SETTINGS_CONFIG = {
                 isPermanent: false,
             },
             QuickActionsEnabled: {
-                label: 'Quick Actions',
+                label: 'Ban or Kick Many Members at Once',
                 description: [
-                    'This adds a quick action button allowing you to quickly ban or kick a bunch of users at once.',
+                    'Adds a Quick Actions button for banning or kicking several members of a community in one go.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -1868,60 +1941,61 @@ export const SETTINGS_CONFIG = {
                 isPermanent: false,
             },
             draggableGroupsEnabled: {
-                label: 'Draggable Communities',
+                label: 'Reorder Your Communities by Dragging',
                 description: [
-                    'Hold and drag your communities to reorder them however you want.',
-                    'Your custom order will be saved and persist across page refreshes.',
-                    'Just hold down on a community for a moment and drag it up or down.',
+                    'Hold a community for a moment, then drag it up or down to reorder your list.',
+                    '**Good to know:** Your order is saved and stays after you refresh.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_groups_order',
             },
             bulkLeaveGroupsEnabled: {
-                label: 'Bulk Leave Communities',
-                description: ['This allows you to leave communities in bulk.'],
+                label: 'Leave Several Communities at Once',
+                description: [
+                    'Lets you select and leave many communities in one go.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             pendingGroupsTabEnabled: {
-                label: 'Pending Communities Tab',
+                label: 'Show Communities You\'ve Requested to Join',
                 description: [
-                    'Adds a Joined / Pending toggle to the communities list so you can see communities you have requested to join.',
+                    'Adds a Joined / Pending switch to your communities list, so you can see your pending join requests.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             groupPlaceVisitsEnabled: {
-                label: 'Total Community Place Visits',
+                label: 'Show a Community\'s Total Visits',
                 description: [
-                    "Shows the total number of visits across all of a community's experiences in the insights section.",
+                    'Shows the combined visits of all of a community\'s experiences in its insights section.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             groupCreateDateEnabled: {
-                label: 'Community Creation Date',
+                label: 'Show When a Community Was Created',
                 description: [
-                    'Shows when a community was created in its header.',
+                    'Shows a community\'s creation date in its header.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             groupPendingFundsEnabled: {
-                label: 'Pending Community Funds',
+                label: 'Show a Community\'s Pending Funds',
                 description: [
-                    "Shows a community's pending Robux in the funds section of its info dialog.",
-                    'If funds are showing publicly.',
+                    'Shows a community\'s pending Robux in the funds section of its info window.',
+                    '**Good to know:** Only works when the community\'s funds are public.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             groupFundsPillEnabled: {
-                label: 'Community Funds Pill',
+                label: 'Show Community Funds at the Top',
                 description: [
-                    "Shows a community's funds as a pill on its page if your role can see them, even when they aren't public.",
-                    'Clicking it opens the revenue summary.',
+                    'Shows a community\'s funds as a small pill on its page whenever your role can see them, even if they aren\'t public.',
+                    '**Good to know:** Click it to open the revenue summary.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -1932,87 +2006,88 @@ export const SETTINGS_CONFIG = {
         title: 'Avatar',
         settings: {
             forceR6Enabled: {
-                label: 'Remove R6 Warning',
-                description: ['Removes the R6 warning when switching to R6.'],
+                label: 'Remove the R6 Warning',
+                description: [
+                    'Stops the warning that pops up when you switch your avatar to R6.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             multiEquipEnabled: {
-                label: 'Multi-Equip',
+                label: 'Wear More Items at Once',
                 description: [
-                    'Allows you to equip multiple items like accessories seamlessly without having to use the advanced tab.',
+                    'Lets you equip several items of the same type, like accessories, without using the Advanced tab.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             stickyAvatarEnabled: {
-                label: 'Sticky Avatar Preview',
+                label: 'Keep the Avatar Preview in View',
                 description:
-                    'This forces the avatar preview to always be in view on the avatar editor.',
+                    [
+                    'Keeps your avatar preview on screen while you scroll the avatar editor.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             avatarFiltersEnabled: {
-                label: 'Avatar Filters',
+                label: 'Filter Items in the Avatar Editor',
                 description: [
-                    'Adds filters to the avatar page, allowing you to filter by effect items, limited, offsale / onsale and more.',
+                    'Adds filters to the avatar editor, like items with effects, limiteds, and on sale or off sale.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             searchbarEnabled: {
-                label: 'Adds a Searchbar to the Avatar Page',
+                label: 'Search Items in the Avatar Editor',
                 description: [
-                    'Allowing you to quickly search for items in the avatar editor.',
+                    'Adds a search bar to the avatar editor for finding your items quickly.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             advancedAvatarTabEnabled: {
-                label: 'Advanced Avatar Tab',
+                label: 'Advanced Avatar Editing',
                 description: [
                     'Adds an Advanced button under your avatar in the avatar editor.',
-                    'Add items by name or ID, change the layering order of layered clothing, and adjust the position, rotation and scale of accessories.',
-                    'Also lets you customize your full body and headshot thumbnails, with every change previewed instantly using RoAvatar.',
+                    'Add items by name or ID, change the order of layered clothing, and move, rotate and resize accessories. You can also set up your full-body and headshot thumbnails, with every change previewed instantly using RoAvatar.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: ['roflux_advanced_avatar_prefs'],
             },
             bodyColorsEnabled: {
-                label: 'Custom Body Colors',
+                label: 'Pick Any Body Color',
                 description: [
-                    "Adds a custom color to the body colors in the avatar editor, so you are not limited to Roblox's preset palette.",
-                    'Colors you pick are saved next to the presets so you can reuse them. Right click a saved color to remove it.',
+                    'Adds a custom color picker to body colors in the avatar editor, so you\'re not limited to Roblox\'s presets.',
+                    '**Good to know:** Colors you pick are saved next to the presets. Right-click a saved color to remove it.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: ['roflux_body_color_presets'],
             },
             bodyCategoriesEnabled: {
-                label: 'Extra Avatar Categories',
+                label: 'Show Extra Avatar Categories',
                 description: [
-                    'Adds Mood Animations and Dynamic Heads (Asset) to the Body tab, and Eyebrows (Asset) and Eyelashes (Asset) to the Makeup tab in the avatar editor.',
+                    'Adds Mood Animations and Dynamic Heads (Asset) to the Body tab, and Eyebrows (Asset) and Eyelashes (Asset) to the Makeup tab.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             gameOutfitsEnabled: {
-                label: 'Outfits Per Experience',
+                label: 'Wear a Different Outfit per Experience',
                 description: [
-                    'Lets you set an outfit that gets equipped automatically when you play, one for R6 experiences and one for R15 experiences.',
-                    'Experiences that let you choose your own avatar type use whichever of the two matches the type you are currently on.',
-                    'Individual experiences can be given their own outfit from their page, which overrides both.',
+                    'Set an outfit that\'s put on automatically when you play: one for R6 experiences and one for R15.',
+                    '**Good to know:** Experiences that let you pick your avatar type use the one matching your current type. You can also give a single experience its own outfit from its page, which overrides both.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: ['roflux_game_outfits'],
             },
             avatarRotatorEnabled: {
-                label: 'Avatar Rotator',
+                label: 'Switch Avatars Automatically',
                 description: [
-                    'Adds an avatar Rotator allowing you to Rotate between different avatars on a set interval.',
-                    'Allowing you to have a random avatar equipped every time you join an experience or respawn.',
+                    'Rotates between avatars you pick on a set interval, so you can have a different avatar each time you join or respawn.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -2029,10 +2104,10 @@ export const SETTINGS_CONFIG = {
         settings: {
             robuxFiatEstimatesEnabled: {
                 usesRofluxApi: true,
-                label: 'Robux Fiat Estimates',
+                label: 'Show Robux in Real Money',
                 description: [
-                    'Shows a money estimate beside Robux values on the transactions page, group revenue pages, and related Robux UI.',
-                    'You can choose both the display currency and whether the estimate uses Roblox purchase pricing or the current DevEx cash-out rate.',
+                    'Shows an estimated money value next to Robux amounts on the transactions page, community revenue pages and other Robux screens.',
+                    '**Good to know:** You can pick the currency, and whether the estimate uses Roblox\'s purchase price or the DevEx cash-out rate.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -2040,58 +2115,64 @@ export const SETTINGS_CONFIG = {
                     'Sometimes shows the wrong amount. And it might causes some issues on the site.',
                 childSettings: {
                     robuxFiatDisplayCurrency: {
-                        label: 'Display Currency',
+                        label: 'Currency to Show',
                         description: [
-                            'Select which currency RoFlux should convert Robux estimates into.',
+                            'The currency RoFlux converts Robux into.',
                         ],
                         type: 'select',
                         options: TRANSACTION_FIAT_CURRENCY_OPTIONS,
                         default: 'USD',
                     },
                     robuxFiatRateMode: {
-                        label: 'Valuation Mode',
+                        label: 'How to Value Robux',
                         description: [
-                            'Normal Purchase Rate uses Roblox purchase pricing as the estimate source.',
-                            'DevEx Cash-Out Rate uses the current Roblox DevEx cash-out rate of $0.0038 per Earned Robux before converting to your selected currency.',
+                            '**Normal Purchase Rate** uses what Roblox charges to buy Robux.',
+                            '**DevEx Cash-Out Rate** uses Roblox\'s current DevEx rate of $0.0038 per earned Robux, then converts it to your currency.',
                         ],
                         type: 'select',
                         options: TRANSACTION_FIAT_RATE_OPTIONS,
                         default: 'normal',
                     },
                     robuxFiatEstimateGradient: {
-                        label: 'Estimate Text Gradient',
+                        label: 'Money Estimate Color',
                         description: [
-                            'Customize the gradient used for the fiat estimate text.',
+                            'Pick the gradient used for the money estimate text.',
                         ],
                         type: 'gradient',
                         previewText: '≈ $4.99 USD',
                         default: ROBUX_FIAT_ESTIMATE_DEFAULT_GRADIENT,
                     },
                     robuxFiatEstimateBold: {
-                        label: 'Bold Estimate Text',
-                        description: ['Render the fiat estimate text in bold.'],
+                        label: 'Make Money Estimates Bold',
+                        description: [
+                            'Shows the money estimate text in bold.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                     robuxFiatEstimateItalic: {
-                        label: 'Italic Estimate Text',
+                        label: 'Make Money Estimates Italic',
                         description: [
-                            'Render the fiat estimate text in italic.',
+                            'Shows the money estimate text in italics.',
                         ],
                         type: 'checkbox',
                         default: false,
                     },
                     devexEstimateEnabled: {
-                        label: 'DevEx Earnings Estimate',
+                        label: 'Estimate Your DevEx Earnings',
                         description:
-                            'Shows your estimated DevEx earnings on the Monetization overview and next to Robux in its charts.',
+                            [
+                            'Shows how much you\'d get from DevEx on the Monetization overview and next to Robux in its charts.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     devexPayoutMethod: {
-                        label: 'DevEx Payment Method',
+                        label: 'Your DevEx Payment Method',
                         description:
-                            'Your DevEx portal payment method. RoFlux takes its fee, your US tax withholding and the exchange fee out of DevEx estimates.',
+                            [
+                            'The payment method you use in the DevEx portal. RoFlux subtracts its fee, US tax withholding and exchange fees from your DevEx estimates.',
+                        ],
                         type: 'select',
                         options: DEVEX_PAYOUT_METHOD_OPTIONS,
                         default: 'paypal',
@@ -2099,19 +2180,18 @@ export const SETTINGS_CONFIG = {
                 },
             },
             totalspentEnabled: {
-                label: 'Total Spent',
+                label: 'Show How Much You\'ve Spent in Total',
                 description: [
-                    'This calculates the total amount of Robux and money you have spent on your account based on your transaction history.',
+                    'Adds up all the Robux and money you\'ve spent on your account from your transaction history.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             spendingEnabled: {
-                label: 'Spending Breakdown',
+                label: 'Break Down Your Spending',
                 description: [
-                    'Shows a timeline of how much Robux you have spent, along with how much you have spent on each creator and experience on the transactions page.',
-                    'Click a month or year to filter by it, or use **View purchases** to see everything you bought from a creator or experience.',
-                    'Uses the transaction scan from **Total Spent on Experience**.',
+                    'Shows a timeline of the Robux you\'ve spent on the transactions page, and how much went to each creator and experience.',
+                    '**Good to know:** Click a month or year to filter, or use **View purchases** to see everything you bought from a creator or experience. Uses the same transaction scan as **Show How Much You\'ve Spent on an Experience**.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -2119,28 +2199,27 @@ export const SETTINGS_CONFIG = {
                 dependsOn: ['TotalSpentGamesEnabled'],
             },
             revenueEnabled: {
-                label: 'Revenue Breakdown',
+                label: 'Break Down Your Earnings',
                 description: [
-                    'Shows a timeline of how much Robux you have earned from sales, along with who bought from you and which experiences sold the most on the transactions page.',
-                    'Also shows the same breakdown on the revenue page of communities you manage.',
-                    'Sales are scanned in the background while the page is open, so the first scan may take a while.',
+                    'Shows a timeline of the Robux you\'ve earned from sales on the transactions page, with who bought from you and which experiences sold the most. Also works on the revenue page of communities you manage.',
+                    '**Good to know:** Sales are scanned in the background while the page is open, so the first scan can take a while.',
                 ],
                 type: 'checkbox',
                 default: true,
                 indexedDbStore: 'transactions',
             },
             totalearnedEnabled: {
-                label: 'Total Earned',
+                label: 'Show How Much You\'ve Earned in Total',
                 description: [
-                    'This calculates the amount of Robux you have earned throughout the years via things like gamepasses, item sales, etc.',
+                    'Adds up all the Robux you\'ve earned over the years from passes, item sales and more.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             pendingrobuxtrans: {
-                label: 'Unpending Robux Transactions',
+                label: 'Show Your Pending Robux Arriving Soon',
                 description: [
-                    'This estimates how many Robux will stop pending in 24 hours.',
+                    'Estimates how many of your pending Robux will become available in the next 24 hours.',
                 ],
                 experimental:
                     'May be inaccurate. And will take ages depending on the amount of sales',
@@ -2154,148 +2233,177 @@ export const SETTINGS_CONFIG = {
         settings: {
             tradeValuesEnabled: {
                 usesRofluxApi: true,
-                label: 'Trade Values',
+                label: 'Show Item Values While Trading',
                 description: [
-                    'This shows a bunch of useful information when trading, stuff like:',
-                    'Rolimons Values, Trade differences in values and rap, item demand, item trend and more.',
+                    'Adds useful info to trades, like Rolimons values, value and RAP differences, item demand and trend. Use the options below to pick what shows.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     tradeShowItemValues: {
-                        label: 'Show Item Values',
+                        label: 'Value on Each Item',
                         description:
-                            'Display Rolimons item values on individual trade item cards',
+                            [
+                            'Shows the Rolimons value on each item card in a trade.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     tradeShowProjectedIndicator: {
-                        label: 'Show Projected Item Indicator',
-                        description: 'Display warning icon for projected items',
+                        label: 'Warn About Projected Items',
+                        description: [
+                            'Shows a warning icon on items whose RAP is likely inflated (projected).',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     tradeShowRareIndicator: {
-                        label: 'Show Rare Item Indicator',
-                        description: 'Display rare item indicator icon',
+                        label: 'Mark Rare Items',
+                        description: [
+                            'Shows an icon on items that are rare.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     tradeShowItemInfo: {
-                        label: 'Show Item Info / Trend / Demand',
+                        label: 'Item Trend, Demand and Risk Tooltip',
                         description:
-                            'Display item information tooltip with trend, demand and risk data',
+                            [
+                            'Shows a tooltip with each item\'s trend, demand and risk.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     tradeShowTotalValue: {
-                        label: 'Show Total Trade Value',
+                        label: 'Total Trade Value',
                         description:
-                            'Display total value summary line in trade offers',
+                            [
+                            'Shows the total value of each side of the trade.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     tradeShowTotalDemand: {
-                        label: 'Show Average Demand',
+                        label: 'Average Demand',
                         description:
-                            'Display average demand summary line in trade offers',
+                            [
+                            'Shows the average demand of each side of the trade.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     tradeShowDiffPills: {
-                        label: 'Show Value / RAP Difference Pills',
+                        label: 'Value and RAP Difference',
                         description:
-                            'Display the value and RAP difference comparison pills at the bottom of the trade window',
+                            [
+                            'Shows how much you gain or lose in value and RAP at the bottom of the trade window.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             tradePreviewEnabled: {
-                label: 'Trade Preview',
+                label: 'Preview Trades Before Opening Them',
                 description: [
-                    'Allows you to preview the value differences of a trade before opening it up.',
-                    'Also changes the trade timestamp to a more readable format and adds an "Open in Rolimons" link beside a user\'s username.',
+                    'Shows the value difference of a trade in your trade list, before you open it.',
+                    'It also shows trade times in an easier-to-read format and adds an "Open in Rolimons" link next to usernames.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             tradeFilterEnabled: {
-                label: 'Trade Filter',
+                label: 'Search Your Trades by Item',
                 description:
-                    'Adds a search bar to the trade page. Allowing you to search for trades containing specific items.',
+                    [
+                    'Adds a search bar to the trades page for finding trades that include a specific item.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             tradeSearchEnabled: {
-                label: 'Trade Search',
+                label: 'Search Items When Making a Trade',
                 description:
-                    'Allows you to search for items in the create trade pages to quickly find them.',
+                    [
+                    'Lets you search both inventories when creating a trade, so you can find items quickly.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             tradeCompletedDateEnabled: {
-                label: 'Trade Completed Date',
+                label: 'Show When a Trade Was Completed',
                 description:
-                    'Shows when a completed trade was completed, next to when it was sent.',
+                    [
+                    'Shows the date a completed trade went through, next to when it was sent.',
+                ],
                 type: 'checkbox',
                 default: true,
                 storageKey: ['roflux_trade_completed_dates'],
             },
             confirmTradeEnabled: {
-                label: 'Trade Protection',
+                label: 'Show the Trade in the Confirm Popup',
                 description:
-                    "This adds a small preview of the trade you're making in the accept / decline confirmation pop-up.",
+                    [
+                    'Adds a small preview of the trade to the accept / decline confirmation popup, so you know exactly what you\'re agreeing to.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             tradeProofEnabled: {
-                label: 'Proof Trades',
+                label: 'Copy Trade Proof for Rolimons',
                 description:
-                    'This allows you to quickly copy the rolimons proof format for any trade.',
+                    [
+                    'Adds a button to copy any trade in Rolimons\' proof format.',
+                ],
                 type: 'checkbox',
                 default: false,
                 experimental:
                     "This may be inaccurate and may in some cases cause issues resulting in an inaccurate proof. Please verify it's correct before using it.",
             },
             tradeRiskEnabled: {
-                label: 'Show Item Risk',
+                label: 'Show How Risky an Item Is',
                 description:
-                    'Shows the calculated risk of an item based on its trading history on item pages and trade pages.',
+                    [
+                    'Shows a risk rating for items, based on their trading history, on item pages and trade pages.',
+                ],
                 type: 'checkbox',
                 default: false,
                 experimental:
                     "May be inaccurate. It isn't recommended to rely on this completely.",
             },
             blockUserEnabled: {
-                label: 'Block User',
+                label: 'Block Traders from the Trades Page',
                 description:
-                    'Allows you to block users on the trade page, preventing them from sending you trade offers.',
+                    [
+                    'Lets you block users from the trades page so they can\'t send you trade offers.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
             sendTradeEnabled: {
-                label: 'Send Trade',
+                label: 'Send Trades from the Trades Page',
                 description:
-                    'Allows you to send new trade offers to other users from the trade page.',
+                    [
+                    'Lets you start a new trade offer with someone right from the trades page.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
             tradeRecentItemsEnabled: {
-                label: 'Recent Trade Items',
+                label: 'Remember Items You Trade Often',
                 description: [
-                    'Remembers the items you recently offered and requested, and shows them above each inventory when making a trade.',
-                    'Clicking one finds and selects it for you. Your history is only stored on this device.',
+                    'Shows items you recently offered and asked for above each inventory when making a trade. Click one to find and select it.',
+                    '**Good to know:** Your history is only stored on this device.',
                 ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_trade_recent_items',
             },
             tradeQuickActionsEnabled: {
-                label: 'Trade Quick Actions',
+                label: 'Quick Trade Filters and Bulk Decline',
                 description: [
-                    'Adds quick actions to the trades page, letting you only show trades above a certain value or hide trades that are a loss for you.',
-                    'Also adds a button to decline every received trade that is a loss by value, after asking you to confirm.',
+                    'Adds quick filters to the trades page, like only showing trades above a certain value or hiding trades that lose you value.',
+                    '**Good to know:** It also adds a button to decline every received trade that loses you value. You\'ll be asked to confirm first.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -2306,25 +2414,28 @@ export const SETTINGS_CONFIG = {
         title: 'Roblox Plus',
         settings: {
             reducePlusAds: {
-                label: 'Less Roblox Plus',
+                label: 'Tone Down Roblox Plus Ads',
                 description: [
-                    'Makes Roblox Plus advertising more subtle.',
-                    'Not recommended if you have an active Roblox Plus subscription.',
+                    'Makes Roblox Plus advertising around the site less in your face.',
+                    '**Good to know:** Not recommended if you\'re subscribed to Roblox Plus.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     removeAllPlusAdds: {
-                        label: 'Remove all Roblox Plus advertising.',
+                        label: 'Remove All Roblox Plus Ads',
+                        description: [
+                            'Hides Roblox Plus advertising completely instead of just toning it down.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                 },
             },
             PlusPrivateServerTooltipEnabled: {
-                label: 'Roblox Plus Free Server Tooltip',
+                label: 'Show What Free Private Servers Would Cost',
                 description: [
-                    'Adds a tooltip showing the original cost of a private server if it is free due to Roblox Plus.',
+                    'When a private server is free thanks to Roblox Plus, shows its normal price in a tooltip.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -2333,9 +2444,9 @@ export const SETTINGS_CONFIG = {
             },
 
             currencyTransferEnabled: {
-                label: 'Send Robux',
+                label: 'Send Robux from Profiles (App)',
                 description: [
-                    "This allows Roblox Plus subscribers to start a currency transfer by pressing the (...) on anyone's profile.",
+                    'Lets Roblox Plus subscribers start sending Robux from the (...) menu on anyone\'s profile.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -2344,17 +2455,17 @@ export const SETTINGS_CONFIG = {
                 hidden: true,
             },
             sendRobuxEnabled: {
-                label: 'Send Robux',
+                label: 'Send Robux on the Website',
                 description: [
-                    "This allows Roblox Plus subscribers to start a transfer by pressing the (...) on anyone's profile, but now directly on the website!",
+                    'Lets Roblox Plus subscribers send Robux from the (...) menu on anyone\'s profile, right on the website.',
                     'You can also use the "Send" button on the [Buy Robux](https://www.roblox.com/upgrades/robux) page.',
-                    'If you have an account under 18 you may need to accept Robux transfers in the notifications tab.',
+                    '**Good to know:** On accounts under 18, you may need to accept Robux transfers in your notifications.',
                 ],
                 childSettings: {
                     keepRobuxAppButtonEnabled: {
-                        label: 'Keep The Open In App button',
+                        label: 'Keep the Open in App Option',
                         description: [
-                            'Keeps the profile item that opens the app to send Robux.',
+                            'Keeps Roblox\'s own profile menu option that opens the app to send Robux.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -2364,24 +2475,31 @@ export const SETTINGS_CONFIG = {
                 default: true,
             },
             plusStatsEnabled: {
-                label: 'Show Plus Stats',
+                label: 'Show Roblox Plus Stats',
                 description:
-                    "Shows Roblox Plus Stats on the [Plus](https://www.roblox.com/plus) page even if you aren't subscribed.",
+                    [
+                    'Shows Roblox Plus stats on the [Plus](https://www.roblox.com/plus) page, even if you aren\'t subscribed.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             plusTransferLimitsEnabled: {
-                label: 'Show Plus Transfer Limits',
+                label: 'Show Robux Transfer Limits Left',
                 description:
-                    'Shows how much Robux you have left before the daily and monthly Roblox Plus transfer limits on the [Plus](https://www.roblox.com/plus) page.',
+                    [
+                    'Shows how much more Robux you can send before hitting the daily and monthly Roblox Plus transfer limits, on the [Plus](https://www.roblox.com/plus) page.',
+                ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_robux_transfer_limits_v1',
             },
             plusReferralEnabled: {
-                label: 'Show RoFlux Plus Referral',
+                label: 'Show RoFlux\'s Roblox Plus Referral',
                 description:
-                    'Shows RoFlux’s referral offer on the [Plus](https://www.roblox.com/plus) page. Only new Roblox Plus users qualify for the reward.',
+                    [
+                    'Shows RoFlux\'s referral offer on the [Plus](https://www.roblox.com/plus) page.',
+                    '**Good to know:** Only people new to Roblox Plus qualify for the reward.',
+                ],
                 type: 'checkbox',
                 default: false,
                 hidden: true,
@@ -2392,50 +2510,53 @@ export const SETTINGS_CONFIG = {
         title: 'Navigation',
         settings: {
             privacyTogglesEnabled: {
-                label: 'Privacy Toggles in Navigation',
+                label: 'Privacy Shortcuts in the Top Bar',
                 description: [
-                    'This setting adds a <icon filled>lock-closed</icon> button to the top navigation bar.',
-                    'This allows you to quickly manage privacy settings.',
+                    'Adds a <icon filled>lock-closed</icon> button to the top bar for changing your privacy settings in a couple of clicks.',
+                    'Pick which shortcuts show in it below.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     // Toggles to be in the menu
                     privacyTogglesDropdownOnlineStatusEnabled: {
-                        label: 'Online Status Toggle',
-                        description: ['Quickly manage your online status.'],
+                        label: 'Who Can See You\'re Online',
+                        description: [
+                            'Adds a shortcut for who can see your online status.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     privacyTogglesDropdownJoinStatusEnabled: {
-                        label: 'Experience Status Toggle',
+                        label: 'Who Can Join You',
                         description: [
-                            'Quickly manage who can join you in experiences.',
+                            'Adds a shortcut for who can join you in experiences.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     privacyTogglesDropdownPrivateServerPrivacyEnabled: {
-                        label: 'Private Server Privacy Toggle',
+                        label: 'Who Can Invite You to Private Servers',
                         description: [
-                            'Quickly manage who can invite you to private servers.',
+                            'Adds a shortcut for who can invite you to private servers.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     privacyTogglesDropdownInventoryPrivacyEnabled: {
-                        label: 'Inventory Privacy Toggle',
+                        label: 'Who Can See Your Inventory',
                         description: [
-                            'Quickly manage who can view your inventory.',
+                            'Adds a shortcut for who can view your inventory.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     // Keep this one last please
                     privacyTogglesOldIconEnabled: {
-                        label: 'Old QOL Toggles Icon',
+                        label: 'Use the Old Menu Icon',
                         description: [
-                            'Enable the old QOL Toggles icon (<icon>three-bars-horizontal</icon>). <b>Needs a refresh</b>',
+                            'Shows the old <icon>three-bars-horizontal</icon> icon instead of the lock.',
+                            '**Good to know:** Refresh the page after changing this.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -2443,9 +2564,11 @@ export const SETTINGS_CONFIG = {
                 },
             },
             qolTogglesEnabled: {
-                label: 'Adds quality of life toggles to the navigation bar',
+                label: 'Quick Toggles in the Top Bar',
                 description:
-                    'Allowing you to quickly change your online status, experience status, private server privacy, and inventory visibility without going into settings.',
+                    [
+                    'Lets you change your online status, who can join you, private server privacy and inventory visibility from the top bar, without going into settings.',
+                ],
                 type: 'checkbox',
                 default: false,
                 exclusiveWith: ['privacyTogglesEnabled'],
@@ -2455,12 +2578,11 @@ export const SETTINGS_CONFIG = {
                 hidden: true,
             },
             accountSwitcherEnabled: {
-                label: 'Account Switcher',
+                label: 'Switch Between Accounts',
                 description: [
-                    'Adds a <icon>person-with-smaller-person</icon> button to the top navigation bar, next to the settings icon, or next to the sign up button when logged out.',
-                    'This lets you save multiple Roblox accounts and quickly switch between them.',
-                    'Saved accounts are stored locally in your browser and never leave your device.',
-                    "**Anyone with access to your browser could use the saved accounts, only use this on a device you trust. Don't use this feature on a shared desktop such as a school computer**",
+                    'Adds a <icon>person-with-smaller-person</icon> button to the top bar (next to settings, or next to Sign Up when logged out) for saving several Roblox accounts and switching between them.',
+                    '**Good to know:** Saved accounts stay in this browser and never leave your device.',
+                    '**Anyone who can use this browser can use your saved accounts. Only use this on a device you trust, never on a shared or school computer.**',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -2468,23 +2590,27 @@ export const SETTINGS_CONFIG = {
                 storageKey: 'roflux_account_switcher_accounts',
             },
             rofluxStoreSidebarLinkEnabled: {
-                label: 'RoFlux Store sidebar link',
+                label: 'Add RoFlux Store to the Sidebar',
                 description:
-                    'Adds a RoFlux Store link below Communities in the Roblox sidebar that opens the RoFlux store.',
+                    [
+                    'Adds a RoFlux Store link under Communities in the Roblox sidebar.',
+                ],
                 type: 'checkbox',
                 default: true,
             },
             sidebarCollapseEnabled: {
                 label: 'Collapsible Sidebar',
-                description: ['Adds a button to collapse the Roblox sidebar.'],
+                description: [
+                    'Adds a button to collapse the Roblox sidebar and give pages more room.',
+                ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'rofluxSidebarCollapsed',
                 childSettings: {
                     sidebarExpandOnHover: {
-                        label: 'Expand on Hover',
+                        label: 'Expand When Hovered',
                         description: [
-                            'Temporarily expands the collapsed sidebar while hovering over it.',
+                            'Opens the collapsed sidebar while your mouse is over it.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -2492,41 +2618,41 @@ export const SETTINGS_CONFIG = {
                 },
             },
             friendsNavbarButtonEnabled: {
-                label: 'Friends Navbar Button',
+                label: 'Friend Requests Button in the Top Bar',
                 description: [
-                    'Adds a <icon>two-people</icon> button to the top navigation bar that opens your friend requests.',
+                    'Adds a <icon>two-people</icon> button to the top bar that opens your friend requests.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             messagesNavbarButtonEnabled: {
-                label: 'Messages Navbar Button',
+                label: 'Messages Button in the Top Bar',
                 description: [
-                    'Adds a <icon>speech-bubble-align-center</icon> button to the top navigation bar that opens your messages inbox.',
+                    'Adds a <icon>speech-bubble-align-center</icon> button to the top bar that opens your messages.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             hideFriendRequestCountEnabled: {
-                label: 'Hide Friend Request Count',
+                label: 'Hide the Friend Request Count',
                 description: [
-                    'Hides the friend request count beside Friends in the sidebar.',
+                    'Hides the number next to Friends in the sidebar.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             hideMessageCountEnabled: {
-                label: 'Hide Message Count',
+                label: 'Hide the Message Count',
                 description: [
-                    'Hides the message count beside Messages in the sidebar.',
+                    'Hides the number next to Messages in the sidebar.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             sidebarLayoutEnabled: {
-                label: 'Sidebar Layout',
+                label: 'Rearrange the Sidebar',
                 description: [
-                    'Lets you reorder and hide buttons in the Roblox sidebar.',
+                    'Lets you reorder and hide the buttons in the Roblox sidebar.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -2536,17 +2662,17 @@ export const SETTINGS_CONFIG = {
                 ],
             },
             voiceBanIndicatorEnabled: {
-                label: 'Voice Ban Indicator',
+                label: 'Show When Your Voice Chat Is Suspended',
                 description: [
-                    'Shows a voice status icon in the top bar while your Roblox voice chat is suspended.',
+                    'Shows an icon in the top bar while your Roblox voice chat is suspended.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             topbarLayoutEnabled: {
-                label: 'Topbar Layout',
+                label: 'Rearrange the Top Bar',
                 description: [
-                    'Lets you reorder and hide buttons in the Roblox topbar.',
+                    'Lets you reorder and hide the buttons in the Roblox top bar.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -2558,17 +2684,17 @@ export const SETTINGS_CONFIG = {
                 isPermanent: true,
             },
             moreRobuxDigitsEnabled: {
-                label: 'More Robux Digits',
+                label: 'Show More of Your Robux Balance',
                 description: [
-                    'Shows additional digits for abbreviated Robux balances such as 1M+ in the navigation bar.',
+                    'Shows extra digits when your balance is shortened, like 1.25M instead of 1M+.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     moreRobuxDigits: {
-                        label: 'Digits to Show',
+                        label: 'Decimal Places',
                         description: [
-                            'Choose how many digits to show after the decimal point in abbreviated Robux balances.',
+                            'How many digits to show after the decimal point.',
                         ],
                         type: 'select',
                         options: [
@@ -2581,10 +2707,10 @@ export const SETTINGS_CONFIG = {
                 },
             },
             ageKidsThemeEnabled: {
-                label: 'Age Theme',
+                label: 'Choose Roblox\'s Age Theme',
                 description: [
-                    'Lets you choose which Roblox age theme is used across the site.',
-                    'Overrides other age-theme settings.',
+                    'Lets you pick which Roblox age theme is used across the site.',
+                    '**Good to know:** This overrides the other age theme settings.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -2592,7 +2718,9 @@ export const SETTINGS_CONFIG = {
                     ageThemeSelection: {
                         label: 'Theme',
                         description:
-                            'Choose which Roblox age theme class should be applied.',
+                            [
+                            'The age theme to use.',
+                        ],
                         type: 'select',
                         options: [
                             { label: 'Normal Roblox', value: 'normal' },
@@ -2606,19 +2734,19 @@ export const SETTINGS_CONFIG = {
                         default: 'normal',
                     },
                     ageThemeNavbarEnabled: {
-                        label: 'Show Age Theme in the navigation bar',
+                        label: 'Theme Switcher in the Top Bar',
                         description:
-                            'Adds a navigation bar button for switching the age theme live.',
+                            [
+                            'Adds a top bar button for switching the age theme on the fly.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                     ageThemeTextMatch: {
-                        label: 'Match Age Badge',
+                        label: 'Match the Badge Text to the Theme',
                         description: [
-                            'Matches the age badge text to the theme you listed.',
-                            '(Note: this is overridden by Custom Age Theme Badge Text.',
-                            'This also means that this will be **automatically turned off** if',
-                            'the Custom Age Theme Badge Text setting is active.)',
+                            'Changes the age badge text next to the Roblox logo to match the theme you picked.',
+                            '**Good to know:** This turns off automatically when Custom Age Badge Text is on, since that takes priority.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -2627,62 +2755,68 @@ export const SETTINGS_CONFIG = {
                 },
             },
             ageKidsTextEnabled: {
-                label: 'Custom Age Theme Badge Text',
+                label: 'Custom Age Badge Text',
                 description: [
-                    'Change the "SELECT" or "KIDS" text in the badge by the Roblox logo.',
-                    "You can even use this if you're not in those age groups!",
-                    'If you want you can also choose to hide the badge.',
+                    'Change the "SELECT" or "KIDS" badge next to the Roblox logo to your own text, or hide it.',
+                    '**Good to know:** Works even if you\'re not in those age groups.',
                 ],
                 type: 'checkbox',
                 default: false,
                 exclusiveWith: ['ageThemeTextMatch'],
                 childSettings: {
                     ageKidsTextInput: {
-                        label: 'Custom Badge Text',
+                        label: 'Badge Text',
                         description: [
-                            'The text you would like to display in the badge.',
-                            'Maximum 30 characters.',
-                            'This will be overridden by the Hide The Badge setting',
+                            'The text to show in the badge. Up to 30 characters.',
+                            '**Good to know:** Hide the Badge overrides this.',
                         ],
                         type: 'input',
                         default: null,
                     },
                     ageKidsTextPushNavbarEnabled: {
-                        label: 'Show Full Badge Text',
+                        label: 'Show the Full Badge Text',
                         description: [
-                            'Expands the badge to show all of your custom text.',
-                            'Moves the navigation links to the right when more room is needed.',
+                            'Widens the badge to fit all your text, moving the top bar links over when needed.',
                         ],
                         type: 'checkbox',
                         default: false,
                     },
                     ageKidsTextHiddenEnabled: {
-                        label: 'Hide The Badge',
+                        label: 'Hide the Badge',
                         description:
-                            'Hide the badge text describing your age group.',
+                            [
+                            'Hides the age group badge completely.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                 },
             },
             hideRoFluxSettingsNavbarDropdown: {
-                label: 'Hide RoFlux Settings from the navigation bar dropdown',
+                label: 'Remove RoFlux Settings from the Gear Menu',
                 description:
-                    'Removes the RoFlux Settings shortcut from the Roblox settings dropdown in the top navigation bar.',
+                    [
+                    'Removes the RoFlux Settings shortcut from the Roblox settings (gear) menu in the top bar.',
+                    '**Good to know:** You can still open RoFlux settings from the extension popup.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
             betaProgramsEnabled: {
-                label: 'Adds a beta programs toggle to the navigation bar',
+                label: 'Beta Programs Menu in the Top Bar',
                 description:
-                    "This allows you to toggle beta programs you're enrolled in easily.",
+                    [
+                    'Adds a top bar menu for turning the Roblox beta programs you\'re in on or off.',
+                ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     previousBetaProgramsEnabled: {
-                        label: 'Show Previous Beta Programs',
+                        label: 'Show Ended Beta Programs',
                         description:
-                            'Stores beta programs you have seen before and shows programs that are no longer returned by Roblox as disabled entries in the dropdown.',
+                            [
+                            'Remembers beta programs you\'ve seen and shows ones Roblox no longer offers as greyed-out entries.',
+                        ],
                         type: 'checkbox',
                         default: true,
                         storageKey: 'roflux_previous_beta_programs',
@@ -2690,83 +2824,105 @@ export const SETTINGS_CONFIG = {
                 },
             },
             transactionsSidebarLinkEnabled: {
-                label: 'My Transactions sidebar link',
+                label: 'Add My Transactions to the Sidebar',
                 description:
-                    'Adds a My Transactions link below Communities in the Roblox sidebar.',
+                    [
+                    'Adds a My Transactions link under Communities in the Roblox sidebar.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
             quickSearchEnabled: {
-                label: 'Quick Search',
+                label: 'Smarter Search Suggestions',
                 description:
-                    'This adds an autocomplete to the search dropdown for users, friends and experiences',
+                    [
+                    'Adds instant suggestions for users, friends, experiences and items to the search dropdown.',
+                ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     userSearchEnabled: {
-                        label: 'Quick User Search',
+                        label: 'Suggest Users',
                         description:
-                            'Shows a user that matched what you searched in the search dropdown.',
+                            [
+                            'Shows the user that matches what you typed.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     gameSearchEnabled: {
-                        label: 'Quick Experience Search',
+                        label: 'Suggest Experiences',
                         description:
-                            'Shows an experience that has the best match to what you searched in the search dropdown.',
+                            [
+                            'Shows the experience that best matches what you typed.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     friendSearchEnabled: {
-                        label: 'Quick Friend Search',
+                        label: 'Suggest Friends',
                         description:
-                            'Shows a list of friends that has the best match to what you searched in the search dropdown.',
+                            [
+                            'Shows the friends that best match what you typed.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     itemSearchEnabled: {
-                        label: 'Quick Item Search',
+                        label: 'Suggest Limiteds by Short Name',
                         description:
-                            'Shows limited items whose Rolimons acronym matches what you searched, like 8BRC for the 8-Bit Royal Crown.',
+                            [
+                            'Shows limiteds whose Rolimons acronym matches what you typed, like 8BRC for the 8-Bit Royal Crown.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             searchHistoryEnabled: {
-                label: 'Search History',
+                label: 'Keep a Search History',
                 description:
-                    'This tracks what you search on Roblox and allows you to view it.',
+                    [
+                    'Remembers what you search for on Roblox so you can look back at it.',
+                ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_search_history',
             },
             GroupFundsEnabled: {
-                label: 'Show Community Funds',
+                label: 'Show Community Funds from Your Balance',
                 description:
-                    'Shows the funds of a specific community when pressing your Robux amount in the navigation bar.',
+                    [
+                    'Shows the funds of communities you pick when you click your Robux balance in the top bar.',
+                ],
                 type: 'checkbox',
                 default: false,
                 storageKey: 'roflux-group-funds-data',
                 childSettings: {
                     GroupFundsNavbarTotalEnabled: {
-                        label: 'Combine Community Funds with Robux Balance',
+                        label: 'Add Community Funds to Your Balance',
                         description:
-                            'Combines your Robux balance with your configured community funds in the navbar. Click the balance to see your Robux and each community separately.',
+                            [
+                            'Shows your Robux and your communities\' funds as one total in the top bar. Click it to see each one separately.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                     GroupFindsCombinedEnabled: {
-                        label: 'Show combined tab',
+                        label: 'Show a Combined Total Tab',
                         description:
-                            'Shows a combined tab for community funds in the group funds page. This is useful if you have a lot of community funds and want to see them all at once.',
+                            [
+                            'Adds a tab that shows all your communities\' funds together. Handy if you have a lot of communities.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                     GroupFundsIds: {
-                        label: 'Community IDs',
+                        label: 'Communities to Show',
                         description:
-                            'The IDs of the communities to show funds for.',
+                            [
+                            'The IDs of the communities whose funds you want to see.',
+                        ],
                         type: 'list',
                         default: [''],
                         addButtonText: 'Add Another Community',
@@ -2775,17 +2931,18 @@ export const SETTINGS_CONFIG = {
                 },
             },
             incidentTrackingEnabled: {
-                label: 'RoFlux Status Banners',
+                label: 'Show RoFlux Status Alerts',
                 description: [
-                    "This feature shows when RoFlux, or it's services are experiencing issues. We do not recommend turning this off.",
+                    'Shows a banner when RoFlux or its services are having problems.',
+                    '**We don\'t recommend turning this off.**',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             removeDownloadButton: {
-                label: 'Remove Download Button',
+                label: 'Remove the Download Button from the Top Bar',
                 description: [
-                    'Removes the out of place download button from the topbar.',
+                    'Removes the out-of-place download button from the top bar.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -2798,7 +2955,9 @@ export const SETTINGS_CONFIG = {
             browserNotificationsEnabled: {
                 label: 'Browser Notifications',
                 description:
-                    'Sends browser notifications for the things you pick below.',
+                    [
+                    'Sends you browser notifications for the things you pick below.',
+                ],
                 type: 'checkbox',
                 default: false,
                 requiredPermissions: ['notifications'],
@@ -2806,25 +2965,29 @@ export const SETTINGS_CONFIG = {
                 childSettings: {
                     tradeNotificationsEnabled: {
                         usesRofluxApi: true,
-                        label: 'Trades',
-                        description: 'Notifies you when you get a new trade.',
+                        label: 'New Trades',
+                        description: [
+                            'Notifies you when you receive a new trade.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     friendNotificationsEnabled: {
-                        label: 'Pinned Friends',
+                        label: 'Pinned Friends Start Playing',
                         description:
+                            [
                             'Notifies you when a pinned friend joins an experience.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             updateChangelogHeaderEnabled: {
-                label: 'Update Changelog Header',
+                label: 'Tell Me What\'s New After Updates',
                 description: [
-                    'Shows a header at the top of every page after RoFlux updates, linking to the changelog.',
-                    'It goes away for good once you close it, open the changelog, or leave it alone for a minute.',
+                    'Shows a banner at the top of pages after RoFlux updates, linking to what changed.',
+                    '**Good to know:** It disappears for good once you close it, open the changelog, or leave it for a minute.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -2836,16 +2999,16 @@ export const SETTINGS_CONFIG = {
             richRobloxLinksEnabled: {
                 label: 'Rich Roblox Links',
                 description: [
-                    'Turns Roblox links in descriptions into pills with their icon, name and verified badge.',
-                    'Hover a pill to preview the community, user, experience or item.',
+                    'Turns Roblox links in descriptions into pills with an icon, name and verified badge.',
+                    '**Good to know:** Hover a pill to preview the community, user, experience or item.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             sidebarVerifiedBadgeEnabled: {
-                label: 'Fixes a few spots where the verified badge is missing',
+                label: 'Show Your Verified Badge Everywhere',
                 description: [
-                    "Shows the verified badge next to your name in the sidebar and top bar if you're verified.",
+                    'Adds your verified badge next to your name in the sidebar and top bar, where Roblox leaves it out.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -2853,9 +3016,9 @@ export const SETTINGS_CONFIG = {
                 locked: 'Roblox is adding an official version of this.',
             },
             disableThumbnailBackground: {
-                label: 'Disable Thumbnail Backgrounds',
+                label: 'Remove Backgrounds from Avatar Headshots',
                 description: [
-                    'This prevents profile backgrounds from showing in avatar headshots and other places.',
+                    'Stops profile backgrounds from showing in avatar headshots and other thumbnails.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -2863,85 +3026,81 @@ export const SETTINGS_CONFIG = {
             deeplinkLaunchOverrideEnabled: {
                 label: 'Launch Roblox Through Deeplinks',
                 description: [
-                    "Overrides Roblox's launching so every join opens the client through roblox:// deeplinks instead.",
-                    'This can be less reliable than the normal launcher.',
+                    'Opens Roblox with roblox:// deeplinks every time you join, instead of the normal launcher.',
+                    '**Good to know:** This can be less reliable than the normal launcher.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             disableThumbnailProfileFrame: {
-                label: 'Disable Roblox Thumbnail Profile Frames',
+                label: 'Remove Roblox Frames from Avatar Headshots',
                 description: [
-                    'This prevents Roblox profile frames from showing around avatar headshots.',
+                    'Stops Roblox\'s profile frames from showing around avatar headshots.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             ExplorerEnabled: {
-                label: 'Explorer',
+                label: 'Explore an Item\'s or Experience\'s Files',
                 description: [
-                    'Adds an Explorer button on item pages and your experiences.',
+                    'Adds an Explorer button to item pages and your own experiences for browsing what\'s inside them.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             ServerdataEnabled: {
                 usesRofluxApi: true,
-                label: "Send Server IDs and Place IDs to RoFlux's API",
+                label: 'Share Server IDs to Improve Server Stats',
                 description: [
-                    "This feature sends server IDs and place IDs to RoFlux's API when you browse the site.",
-                    'This data is used for the server uptime and the Total Servers features.',
-                    'Leaving this feature on will help improve the Server Uptime and Total Servers features.',
-                    'This can use extra bandwidth compared to other features, if you are in limited bandwidth it is recommended to turn this off.',
+                    'Sends the server and place IDs you come across to RoFlux, which powers the Server Uptime and Total Servers features.',
+                    '**Good to know:** Keeping this on makes those features more accurate. It uses a bit more data than other features, so turn it off if your internet is limited.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             ServerdataLegacyEnabled: {
                 usesRofluxApi: true,
-                label: 'Use Legacy Server Data Submission',
+                label: 'Use the Old Way of Sharing Server Data',
                 description: [
-                    'Sends only server IDs and place IDs.',
-                    'Pretty much nerdy experimental development stuff.',
+                    'Only sends server and place IDs, using the older method.',
+                    '**Good to know:** This is experimental and mainly for development.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             playtimeEnabled: {
                 usesRofluxApi: true,
-                label: 'Playtime Tracking',
+                label: 'Track How Long You Play',
                 description: [
-                    'Allows RoFlux to track and store how long you are playing a game for which allows you to view the total playtime on that game.',
-                    "This is currently experimental and won't show up anywhere in the extension until a future update.",
-                    'This information is stored server side.',
+                    'Lets RoFlux record how long you play each experience, so you can see your total playtime.',
+                    '**Good to know:** This is stored on RoFlux\'s servers. It\'s experimental and won\'t show anywhere yet until a future update.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             loginBannerEnabled: {
-                label: 'Login Banner',
+                label: 'Confirm You\'re on the Real Roblox Login',
                 description: [
-                    "Adds a banner to the login page to verify you're on the official Roblox website.",
-                    "This helps prevent phishing by ensuring you know when you're on the real site.",
+                    'Adds a banner to the login page that confirms you\'re on the official Roblox website, to help protect you from fake login pages.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
 
             legacyThemeSwitcherEnabled: {
-                label: 'Legacy Theme Switcher',
+                label: 'Bring Back the Old Theme Switcher',
                 description: [
-                    'This adds a dropdown in the Roblox settings which replicates how the old theme switcher worked',
-                    "This means you won't have to switch to your preferred theme when logging in on a new browser.",
+                    'Adds the old theme dropdown to Roblox settings.',
+                    '**Good to know:** Your theme then sticks across browsers, so you don\'t have to pick it again when you log in somewhere new.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
 
             modernIconsEnabled: {
-                label: 'Modern Icons',
+                label: 'Use Modern Icons',
                 description: [
-                    'Replaces default Roblox playing and like icons on the site, with the new modern icons used by the client.',
+                    'Replaces Roblox\'s old playing and like icons on the site with the modern ones from the Roblox app.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -2952,46 +3111,54 @@ export const SETTINGS_CONFIG = {
             },
 
             cssfixesEnabled: {
-                label: 'Site Fixes',
+                label: 'Fix Roblox Website Issues',
                 description: [
-                    'This fixes various site issues or just poor design choices by Roblox.',
+                    'Fixes various bugs and awkward design choices on the Roblox website. Pick which fixes to use below.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     giantInvisibleLink: {
-                        label: "Fix the Continue and Favorites buttons' clickable area",
+                        label: 'Fix Oversized Continue and Favorites Buttons',
                         description: [
-                            'Fixes the Continue and Favorites buttons on the home page being wider than shown visually.',
+                            'Fixes the Continue and Favorites buttons on Home being clickable far beyond where they appear.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     gameTitleIssueEnable: {
-                        label: 'Fix the experience title issues',
+                        label: 'Fix Cut-Off Experience Titles',
                         description:
-                            'Fixes the top and bottom of experience titles on profiles getting cut off.',
+                            [
+                            'Fixes the top and bottom of experience titles getting cut off on profiles.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     FixCartRemoveButton: {
-                        label: 'Fix Cart Remove Button Size',
+                        label: 'Fix the Tiny Remove Button in Your Cart',
                         description:
-                            'Fixes the size of the remove item from cart button being super small in the shopping cart.',
+                            [
+                            'Makes the remove button in the shopping cart a normal, clickable size.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     profileUsernameSpacingFixEnabled: {
-                        label: 'Keep profile usernames spaced from the top',
+                        label: 'Keep Profile Usernames Readable',
                         description:
-                            "Prevents your username from being moved up to a place where it's harder to read because of extensions adding features.",
+                            [
+                            'Stops your username from getting pushed up and squeezed when extensions add things to profiles.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                     themeScrollbarFixEnabled: {
-                        label: 'Match the scrollbar to your theme',
+                        label: 'Match the Scrollbar to Your Theme',
                         description:
-                            'Fixes the page scrollbar showing up light on dark theme, or dark on light theme, and makes it blend in with the page.',
+                            [
+                            'Fixes the page scrollbar appearing light on dark theme (or dark on light theme), so it blends in.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
@@ -3000,26 +3167,27 @@ export const SETTINGS_CONFIG = {
             eastereggslinksEnabled: {
                 label: 'Easter Egg Links',
                 description: [
-                    "Adds Easter eggs to random links that otherwise wouldn't do anything.",
-                    'Some easter eggs redirect offsite.',
+                    'Adds Easter eggs to links around the site that normally don\'t do anything.',
+                    '**Good to know:** Some of them take you to other websites.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             useOldRofluxLogo: {
-                label: 'Use Old RoFlux Logo',
+                label: 'Use the Old RoFlux Logo',
                 description:
-                    'Brings back the old RoFlux logo across the extension.',
+                    [
+                    'Brings back the old RoFlux logo throughout the extension.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
             MemoryleakFixEnabled: {
-                label: 'Fix Roblox Memory Leak',
+                label: 'Fix Roblox Memory Leak (Not Recommended)',
                 description: [
-                    'This attempts to fix the memory leak caused by the Roblox website when reloading a page or navigating the site.',
-                    "This fix will redirect most URL changes to 'about:blank' and then to the intended URL, which fixes the memory leak, but may cause a slight flicker when navigating and issues with the back and forward arrows.",
-                    "If you don't know what a memory leak is or you don't feel like Roblox is using too much memory, you can leave this off.",
-                    "**This feature isn't recommended anymore; it seems like Roblox has fixed the memory leak.**",
+                    'Tries to stop the Roblox website from using more and more memory as you browse, by loading a blank page between page changes.',
+                    '**Good to know:** This can make pages flicker and confuse the back and forward buttons.',
+                    '**This isn\'t recommended anymore; Roblox seems to have fixed the memory leak.**',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -3028,35 +3196,37 @@ export const SETTINGS_CONFIG = {
                 requiredPermissions: ['webNavigation'],
             },
             firstAccountEnabled: {
-                label: 'First Account?',
+                label: 'Show If This Is Your First Account',
                 description:
-                    "This adds a section in Roblox's settings showing if Roblox considers your Roblox account the first Roblox account you created.",
+                    [
+                    'Adds a section to Roblox settings showing whether Roblox considers this the first account you made.',
+                ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_first_account_cache',
             },
             trustedCreatorEnabled: {
-                label: 'In Trusted Creator Program?',
+                label: 'Show If You\'re a Trusted Creator',
                 description:
-                    "This adds a section in Roblox's settings showing whether Roblox considers your account part of the Trusted Creator Program.",
+                    [
+                    'Adds a section to Roblox settings showing whether Roblox has your account in the Trusted Creator Program.',
+                ],
                 type: 'checkbox',
                 default: true,
                 storageKey: 'roflux_trusted_creator_cache',
             },
             revertLogo: {
-                label: 'Change the app launch icon',
+                label: 'Change the Icon Shown When Joining',
                 description: [
-                    'This changes the icon that shows when you join an experience.',
-                    'Old icon is the icon it had before they changed it to the new app client icon.',
-                    'And of course, a custom icon can be any image you want.',
+                    'Changes the icon you see while joining an experience. Use the old icon from before the new app, or any image you like.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     customLogoData: {
-                        label: 'Custom icon',
+                        label: 'Your Custom Icon',
                         description: [
-                            'Upload your custom image. Maximum file size is 1MB.',
+                            'Upload the image to use. Up to 1 MB.',
                         ],
                         type: 'file',
                         default: null,
@@ -3064,11 +3234,10 @@ export const SETTINGS_CONFIG = {
                         storageKey: 'customLogoData',
                     },
                     compressCustomLogo: {
-                        label: 'Compress Custom Icon',
+                        label: 'Shrink Your Custom Icon',
                         description: [
-                            'Compresses the image to reduce storage space (max 512px, JPEG 80% quality for photos, PNG for transparent images).',
-                            'Disable this to keep full quality and transparency, but it may use more storage space.',
-                            'Uncompressed images must still be under 1MB.',
+                            'Compresses the image to save space (up to 512px; JPEG for photos, PNG for transparent images).',
+                            '**Good to know:** Turn this off to keep full quality and transparency. The image still has to be under 1 MB.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -3076,16 +3245,18 @@ export const SETTINGS_CONFIG = {
                 },
             },
             settingChangeNote: {
-                label: 'Setting changes alerts',
+                label: 'Tell Me When Settings Change',
                 description: [
-                    'Shows you whenever certain settings were replaced or removed.',
+                    'Lets you know when an update replaces or removes one of your settings.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             FunStuffEnabled: {
-                label: 'Fun Stuff tab',
-                description: ['Shows the Fun Stuff tab in RoFlux settings.'],
+                label: 'Show the Fun Stuff Tab',
+                description: [
+                    'Shows the Fun Stuff tab in RoFlux settings, with trivia like every Roblox ban length and reason.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
@@ -3097,7 +3268,7 @@ export const SETTINGS_CONFIG = {
             streamermode: {
                 label: 'Streamer Mode',
                 description: [
-                    "This feature hides information that you most likely don't want to accidentally show on something like a live stream.",
+                    'Hides personal info you wouldn\'t want to show by accident, like on a livestream. Pick what to hide below.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -3105,27 +3276,26 @@ export const SETTINGS_CONFIG = {
                     "This may cause some issues since it tricks Roblox into thinking your private info is something it isn't.",
                 childSettings: {
                     settingsPageInfo: {
-                        label: 'Hide Private Information on the settings page',
+                        label: 'Hide Personal Info in Roblox Settings',
                         description: [
-                            "This visually replaces your Email, Phone Number, Sessions, and account location with 'RoFlux Streamer Mode Enabled'.",
-                            'And completely hides your Age Group, previous usernames in settings and Birthday.',
+                            'Replaces your email, phone number, sessions and account location with \'RoFlux Streamer Mode Enabled\', and completely hides your age group, previous usernames and birthday.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     hideRobux: {
-                        label: 'Hide Robux',
+                        label: 'Hide Your Robux Balance',
                         description: [
-                            "Simply hides your Robux by changing it to 'Hidden'.",
+                            'Shows \'Hidden\' instead of your Robux balance.',
                         ],
                         type: 'checkbox',
                         default: false,
                     },
                     hideRobuxRevealOnClick: {
-                        label: 'Reveal Robux on click',
+                        label: 'Click to Reveal Your Robux',
                         description: [
-                            'Lets you click your hidden Robux to show the real amount again, together with its fiat estimate.',
-                            'Clicking it again hides your Robux, and it also hides itself again whenever you reload or leave the page.',
+                            'Lets you click your hidden balance to show the real amount and its money estimate.',
+                            '**Good to know:** Click again to hide it. It also hides itself again when you reload or leave the page.',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -3138,10 +3308,10 @@ export const SETTINGS_CONFIG = {
                 },
             },
             bulkUnblockEnabled: {
-                label: 'Bulk Unblock',
+                label: 'Unblock Several People at Once',
                 description: [
-                    'Allows you to select and unblock multiple blocked users at once.',
-                    'You will be asked to confirm before any users are unblocked.',
+                    'Lets you select and unblock multiple blocked users at once.',
+                    '**Good to know:** You\'ll be asked to confirm before anyone is unblocked.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -3149,7 +3319,7 @@ export const SETTINGS_CONFIG = {
                     openBulkUnblockManager: {
                         label: 'Manage Blocked Users',
                         description: [
-                            'View your blocked users and select multiple users to unblock.',
+                            'See everyone you\'ve blocked and pick who to unblock.',
                         ],
                         type: 'button',
                         buttonText: 'Open Manager',
@@ -3158,12 +3328,10 @@ export const SETTINGS_CONFIG = {
                 },
             },
             spoofAsOffline: {
-                label: 'Spoof status as Offline',
+                label: 'Appear Offline (Friends Can Still Join)',
                 description: [
-                    'Makes you appear as offline to you and other people.',
-                    "This is useful if you want to appear offline while still allowing friends to join you in experiences, since Roblox's official offline status doesn't allow this.",
-                    'Joining an experience will overwrite this status.',
-                    'This may take a few minutes to actually change your status to offline after turning on the feature.',
+                    'Makes you look offline to everyone, while friends can still join you in experiences. Roblox\'s own offline status doesn\'t allow that.',
+                    '**Good to know:** Joining an experience replaces this status. It can take a few minutes to show as offline after turning it on.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -3174,11 +3342,10 @@ export const SETTINGS_CONFIG = {
                 ],
             },
             spoofAsStudio: {
-                label: 'Spoof status as In Studio',
+                label: 'Appear as In Studio',
                 description: [
-                    "Makes your online status appear as 'In Studio' to you and other users.",
-                    'Joining an experience will overwrite this status.',
-                    'The Spoofed Status will only show if RoFlux is enabled and a Roblox page is open.',
+                    'Makes your status show as \'In Studio\' to everyone.',
+                    '**Good to know:** Joining an experience replaces this status, and it only works while RoFlux is on and a Roblox page is open.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -3194,7 +3361,7 @@ export const SETTINGS_CONFIG = {
         title: 'Fun Stuff',
         settings: {
             iconElementUsageDescription: {
-                label: 'icon Element Usage',
+                label: 'How to Use Icons',
 
                 description: [
                     'You can use the `<icon>` element to put icons in places',
@@ -3207,7 +3374,7 @@ export const SETTINGS_CONFIG = {
                 ],
             },
             bandurationsEnabled: {
-                label: 'All possible ban durations',
+                label: 'Every Roblox Ban Length',
 
                 description: [
                     "**This doesn't include voice chat bans.**",
@@ -3240,7 +3407,7 @@ export const SETTINGS_CONFIG = {
             },
 
             BanReasons: {
-                label: 'All possible ban reasons on Roblox. Some ban reasons have been censored.',
+                label: 'Every Roblox Ban Reason (Some Censored)',
                 description: [
                     '**All ban reasons are 100% confirmed**',
                     '**Keep in mind these are ban reasons, which is basically categories each ban might fall into.**',
@@ -3343,7 +3510,7 @@ export const SETTINGS_CONFIG = {
                 default: null,
             },
             appealstuff: {
-                label: 'Appeals related stuff',
+                label: 'Roblox Appeal Messages',
                 description: [
                     '**Appeal Outcomes & Decisions**',
                     '- Appeal denied',
@@ -3367,7 +3534,7 @@ export const SETTINGS_CONFIG = {
                 default: null,
             },
             captcha: {
-                label: 'All the places where you can get a captcha on Roblox',
+                label: 'Everywhere Roblox Shows a Captcha',
                 description: [
                     "Roblox, I'm still mad that you denied my captcha bypass just to fix it a few weeks later 😡😡😡😡😡",
                     '- sign up',
@@ -3391,22 +3558,26 @@ export const SETTINGS_CONFIG = {
         title: 'Website Customization',
         settings: {
             CustomThemeBackgroundEnabled: {
-                label: 'Customizable Background Image',
+                label: 'Custom Background Image',
                 description:
-                    'Allows you to add a custom background image to the Roblox website.',
+                    [
+                    'Puts your own background image behind the Roblox website.',
+                ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     customBackgroundImage: {
-                        label: 'Background Image Configuration',
+                        label: 'Background Image',
                         type: 'backgroundImage',
                         default: DEFAULT_BACKGROUND_IMAGE,
                         hidden: true,
                     },
                     openCustomThemeBackground: {
-                        label: 'Customize Image Settings',
+                        label: 'Adjust Your Background',
                         description:
-                            "Adjust the image's opacity, blur, position, size, and more.",
+                            [
+                            'Change the image\'s opacity, blur, position, size and more.',
+                        ],
                         type: 'button',
                         buttonText: 'Edit',
                         event: 'roflux:openCustomThemeBackground',
@@ -3414,11 +3585,10 @@ export const SETTINGS_CONFIG = {
                 },
             },
             roblox2016ThemeEnabled: {
-                label: '2016 Roblox Theme',
+                label: '2016 Roblox Look',
                 description: [
-                    'Recreates the look of the 2016 Roblox website, based on the archived 2016 Roblox stylesheets.',
-                    '2016 had no dark mode, so this always uses the light look.',
-                    'This is made to be very similar to the 2016 UI but not 100% 1 to 1 in all places.',
+                    'Makes the website look like Roblox in 2016, based on Roblox\'s archived 2016 styles.',
+                    '**Good to know:** 2016 had no dark mode, so this always uses the light look. It\'s close to the original but not identical everywhere.',
                     '**YOU MAY ENCOUNTER BUGS**',
                 ],
                 type: 'checkbox',
@@ -3428,19 +3598,19 @@ export const SETTINGS_CONFIG = {
             CustomThemeVariablesEnabled: {
                 label: 'Custom Theme Colors',
                 description: [
-                    'Lets you use any Roblox theme, like Nebula Drift, and change the color variables Roblox uses for its themes.',
-                    'Picking a Roblox Plus theme applies it for free without requiring Roblox Plus. Any colors you change are layered on top of it, for both dark and light mode.',
+                    'Use any Roblox theme, like Nebula Drift, and change the colors Roblox uses for its themes.',
+                    '**Good to know:** Roblox Plus themes work for free, without a subscription. Any colors you change are added on top, in both dark and light mode.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     customThemeVariables: {
-                        label: 'Roblox Plus Themes',
+                        label: 'Themes',
                         type: 'themeVariables',
                         default: DEFAULT_THEME_VARIABLES,
                     },
                     customThemeVariableSaved: {
-                        label: 'Saved Themes',
+                        label: 'Your Saved Themes',
                         type: 'savedThemeVariables',
                         default: [],
                         hidden: true,
@@ -3448,12 +3618,10 @@ export const SETTINGS_CONFIG = {
                 },
             },
             customRobloxBannerEnabled: {
-                label: 'Roblox Logo Customization',
+                label: 'Replace the Roblox Logo',
                 description: [
-                    'Replaces the Roblox banner in the top-left navigation bar with an image loaded from a URL you provide.',
-                    'Also supports GIFs!',
-                    'Recommended image: square PNG or WebP with transparency, 256x256 pixels.',
-                    'You can use this link "https://www.roblox.com/images/roblox_logo.png" to get back the old Roblox Logo!',
+                    'Replaces the Roblox logo in the top-left of the top bar with an image from a link you provide. GIFs work too.',
+                    '**Good to know:** A square 256×256 PNG or WebP with transparency looks best. Use "https://www.roblox.com/images/roblox_logo.png" to get the old Roblox logo back!',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -3466,9 +3634,9 @@ export const SETTINGS_CONFIG = {
                 ],
                 childSettings: {
                     customRobloxBannerImageUrl: {
-                        label: 'Custom Roblox Banner URL',
+                        label: 'Logo Image Link',
                         description: [
-                            'Enter a direct image URL to use as your Roblox banner.',
+                            'A direct link to the image you want to use.',
                         ],
                         type: 'input',
                         inputType: 'url',
@@ -3480,11 +3648,11 @@ export const SETTINGS_CONFIG = {
                         default: null,
                     },
                     customRobloxBannerFitMode: {
-                        label: 'Display Mode',
+                        label: 'How the Image Fits',
                         description: [
-                            'Contain keeps the whole image visible.',
-                            'Cover fills the banner area while preserving aspect ratio.',
-                            'Stretch fills the full default Roblox banner area and may distort the image.',
+                            '**Contain** keeps the whole image visible.',
+                            '**Cover** fills the space and keeps the image\'s shape.',
+                            '**Stretch** fills Roblox\'s whole logo area and may squash the image.',
                         ],
                         type: 'select',
                         options: [
@@ -3497,7 +3665,7 @@ export const SETTINGS_CONFIG = {
                     customRobloxBannerPositionControls: {
                         label: 'Image Position',
                         description: [
-                            'Moves the image inside the banner area. This is most useful in Cover mode.',
+                            'Moves the image inside the logo area. Most useful in Cover mode.',
                         ],
                         type: 'buttonGroup',
                         buttons: [
@@ -3532,9 +3700,11 @@ export const SETTINGS_CONFIG = {
                         ],
                     },
                     customRobloxBannerPositionX: {
-                        label: 'Image Position X',
+                        label: 'Left / Right Position',
                         description:
-                            'Horizontal image position from left to right. 50 is centered.',
+                            [
+                            'Moves the image left or right. 50 is centered.',
+                        ],
                         type: 'number',
                         min: 0,
                         max: 100,
@@ -3543,9 +3713,11 @@ export const SETTINGS_CONFIG = {
                         hidden: true,
                     },
                     customRobloxBannerPositionY: {
-                        label: 'Image Position Y',
+                        label: 'Up / Down Position',
                         description:
-                            'Vertical image position from top to bottom. 50 is centered.',
+                            [
+                            'Moves the image up or down. 50 is centered.',
+                        ],
                         type: 'number',
                         min: 0,
                         max: 100,
@@ -3554,9 +3726,11 @@ export const SETTINGS_CONFIG = {
                         hidden: true,
                     },
                     customRobloxBannerZoom: {
-                        label: 'Image Zoom',
+                        label: 'Zoom',
                         description:
-                            'Image zoom percentage. 100 is the default size.',
+                            [
+                            'How much to zoom the image, in percent. 100 is normal size.',
+                        ],
                         type: 'number',
                         min: 25,
                         max: 300,
@@ -3567,16 +3741,19 @@ export const SETTINGS_CONFIG = {
                 },
             },
             cursorBuddyEnabled: {
-                label: 'Cursor Buddy (oneko)',
+                label: 'Cursor Buddy',
                 description: [
-                    'A cute little buddy follows your cursor around Roblox. Based off of oneko - https://github.com/adryd325/oneko.js',
+                    'A cute little cat follows your cursor around Roblox.',
+                    'Based on oneko - https://github.com/adryd325/oneko.js',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     cursorBuddySize: {
-                        label: 'Size',
-                        description: 'Choose how big your buddy looks.',
+                        label: 'Buddy Size',
+                        description: [
+                            'How big your buddy looks.',
+                        ],
                         type: 'input',
                         inputType: 'number',
                         min: 24,
@@ -3585,9 +3762,11 @@ export const SETTINGS_CONFIG = {
                         default: 32,
                     },
                     cursorBuddyFollowSpeed: {
-                        label: 'Follow Speed',
+                        label: 'Buddy Speed',
                         description:
-                            'Choose how quickly your buddy follows your cursor.',
+                            [
+                            'How quickly your buddy follows your cursor.',
+                        ],
                         type: 'input',
                         inputType: 'number',
                         min: 40,
@@ -3598,21 +3777,27 @@ export const SETTINGS_CONFIG = {
                 },
             },
             customScrollbarEnabled: {
-                label: 'Customize Scroll Bar',
-                description: ['Make Roblox scrollbars look the way you want.'],
+                label: 'Customize the Scrollbar',
+                description: [
+                    'Change how scrollbars look on Roblox.',
+                ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     customScrollbarHide: {
-                        label: 'Hide Scroll Bar',
-                        description: 'Hide the scrollbar entirely.',
+                        label: 'Hide the Scrollbar',
+                        description: [
+                            'Hides scrollbars completely. You can still scroll.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                     customScrollbarWidth: {
                         label: 'Width',
                         description:
-                            'Set the scrollbar width in pixels (1-24).',
+                            [
+                            'Scrollbar width in pixels (1–24).',
+                        ],
                         type: 'input',
                         inputType: 'number',
                         min: 1,
@@ -3620,9 +3805,11 @@ export const SETTINGS_CONFIG = {
                         default: 8,
                     },
                     customScrollbarRadius: {
-                        label: 'Border Radius',
+                        label: 'Corner Roundness',
                         description:
-                            'Set the scrollbar corner radius in pixels (0-24).',
+                            [
+                            'How rounded the scrollbar corners are, in pixels (0–24).',
+                        ],
                         type: 'input',
                         inputType: 'number',
                         min: 0,
@@ -3630,16 +3817,20 @@ export const SETTINGS_CONFIG = {
                         default: 8,
                     },
                     customScrollbarThumbColor: {
-                        label: 'Thumb Color',
+                        label: 'Handle Color',
                         description:
-                            'Set the color of the moving scrollbar thumb.',
+                            [
+                            'The color of the part you drag.',
+                        ],
                         type: 'color',
                         default: '#4f545c',
                     },
                     customScrollbarTrackColor: {
                         label: 'Track Color',
                         description:
-                            'Set the background color of the scrollbar.',
+                            [
+                            'The color behind the scrollbar.',
+                        ],
                         type: 'color',
                         default: '#202124',
                     },
@@ -3647,19 +3838,18 @@ export const SETTINGS_CONFIG = {
             },
 
             customFaviconEnabled: {
-                label: 'Favicon Customization',
+                label: 'Change the Tab Icon',
                 description: [
-                    'Replaces the current favicon (the logo next to your tab) with an image loaded from a URL you provide.',
-                    'Recommended image: square PNG or WebP, 256x256 pixels or SVG.',
-                    'You can use this link "https://static.wikia.nocookie.net/logopedia/images/b/b7/ROBLOX_2006-2009.svg" to get back the old Roblox favicon!', // The link is a wikipedia link
+                    'Replaces the little icon on your browser tab with an image from a link you provide.',
+                    '**Good to know:** A square 256×256 PNG, WebP or SVG works best. Use "https://static.wikia.nocookie.net/logopedia/images/b/b7/ROBLOX_2006-2009.svg" to get the old Roblox icon back!',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     customFaviconUrl: {
-                        label: 'Custom Favicon URL',
+                        label: 'Tab Icon Image Link',
                         description: [
-                            'Enter a direct image URL to use as your favicon.',
+                            'A direct link to the image you want to use.',
                         ],
                         type: 'input',
                         inputType: 'url',
@@ -3673,17 +3863,17 @@ export const SETTINGS_CONFIG = {
                 },
             },
             Customfont: {
-                label: 'Custom font',
+                label: 'Use a Custom Font',
                 description: [
-                    'This allows you to set a custom font for the Roblox website.',
+                    'Changes the font used across the Roblox website.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     Customfontlink: {
-                        label: 'Google Fonts link',
+                        label: 'Google Fonts Link',
                         description: [
-                            'You can find Fonts at https://fonts.google.com/',
+                            'Find fonts at https://fonts.google.com/',
                             'The link should look like "https://fonts.google.com/specimen/Comic+Neue"',
                         ],
                         type: 'input',
@@ -3698,36 +3888,38 @@ export const SETTINGS_CONFIG = {
         title: 'Roblox Website Client',
         settings: {
             webclientinfo: {
-                label: 'Web Client Info',
+                label: 'About the Roblox Web Client',
                 description: [
-                    'The Roblox web client is a client running inside the website.',
-                    'Currently this client is experimental and not fully rolled out.',
-                    "It is not made to be a replacement for the normal client but instead an alternative for platforms that can't use the normal client such as chromebooks",
+                    'The Roblox web client runs Roblox right inside the website.',
+                    'It\'s still experimental and not available to everyone yet.',
+                    '**Good to know:** It isn\'t meant to replace the normal Roblox app. It\'s an alternative for devices that can\'t run it, like Chromebooks.',
                 ],
             },
 
             serverLocationOverlayEnabled: {
                 usesRofluxApi: true,
-                label: 'Server Location Overlay',
+                label: 'Show Server Info in the Web Client',
                 description: [
                     'Shows a notification on play.roblox.com with the location, version and channel of the server you joined.',
-                    'Click the notification or press F3 to open an overlay with the same info.',
+                    '**Good to know:** Click the notification or press F3 to open an overlay with the same info.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             webClientSidebarLinkEnabled: {
-                label: 'Web Client sidebar link',
+                label: 'Add Web Client to the Sidebar',
                 description:
-                    'Adds a Web Client link below Communities in the Roblox sidebar that opens crossroads in the web client.',
+                    [
+                    'Adds a Web Client link under Communities in the Roblox sidebar that opens Crossroads in the web client.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
             cloudPlayEnabled: {
-                label: 'Cloud Play',
+                label: 'Play Through Roblox Cloud Gaming',
                 description: [
-                    "Adds a page at roblox.com/cloudplay that streams an experience from Roblox's cloud gaming servers straight into your browser, with the device type of your choice.",
-                    'Roblox cloud gaming is still being worked on, so keyboard controls are limited and you may run into bugs.',
+                    'Adds a page at roblox.com/cloudplay that streams an experience from Roblox\'s cloud gaming servers into your browser, as the device type you choose.',
+                    '**Good to know:** Roblox cloud gaming is still in development, so keyboard controls are limited and you may run into bugs.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -3735,9 +3927,9 @@ export const SETTINGS_CONFIG = {
                 experimental: 'Roblox cloud gaming is unfinished.',
                 childSettings: {
                     cloudPlaySidebarLinkEnabled: {
-                        label: 'Cloud Play sidebar link',
+                        label: 'Add Cloud Play to the Sidebar',
                         description: [
-                            'Adds a Cloud Play link below Communities in the Roblox sidebar.',
+                            'Adds a Cloud Play link under Communities in the Roblox sidebar.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -3750,9 +3942,10 @@ export const SETTINGS_CONFIG = {
         title: 'Developer',
         settings: {
             exportSettings: {
-                label: 'Export Settings',
+                label: 'Back Up Your RoFlux Settings',
                 description: [
-                    'Export or import your RoFlux settings as a JSON file.',
+                    'Export your RoFlux settings to a JSON file, or import them from one.',
+                    '**Good to know:** Handy before reinstalling or when moving to a new browser.',
                 ],
                 type: 'buttonGroup',
                 buttons: [
@@ -3767,10 +3960,9 @@ export const SETTINGS_CONFIG = {
                 ],
             },
             EnableRobloxApiDocsv2: {
-                label: 'Roblox API docs',
+                label: 'Roblox API Docs',
                 description: [
-                    'Adds OpenAPI documentation for Roblox and RoFlux APIs on https://www.roblox.com/docs.',
-                    'This documents undocumented Roblox APIs, which can be really useful for Developers.',
+                    'Adds documentation for Roblox and RoFlux APIs at https://www.roblox.com/docs, including Roblox APIs that aren\'t officially documented.',
                     'All Roblox APIs were documented by [Cam](https://www.roblox.com/users/4866259395/profile)',
                 ],
                 type: 'checkbox',
@@ -3779,34 +3971,36 @@ export const SETTINGS_CONFIG = {
                 isPermanent: false,
                 childSettings: {
                     apiDocsSidebarLinkEnabled: {
-                        label: 'API Docs sidebar link',
+                        label: 'Add API Docs to the Sidebar',
                         description:
-                            'Adds an API Docs link below Communities in the Roblox sidebar.',
+                            [
+                            'Adds an API Docs link under Communities in the Roblox sidebar.',
+                        ],
                         type: 'checkbox',
                         default: false,
                     },
                 },
             },
             serverControlsEnabled: {
-                label: 'Server Controls',
+                label: 'Manage Your Experience\'s Servers',
                 description: [
-                    'Adds server actions to the menu on experience pages you manage.',
+                    'Adds server actions to the menu on pages of experiences you manage.',
                 ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     serverControlsRestartEnabled: {
-                        label: 'Restart servers for updates',
+                        label: 'Restart Outdated Servers',
                         description: [
-                            'Closes servers running an old version and moves players to the latest version.',
+                            'Closes servers running an old version and moves players to the latest one.',
                         ],
                         type: 'checkbox',
                         default: true,
                     },
                     serverControlsShutdownEnabled: {
-                        label: 'Shut down all servers',
+                        label: 'Shut Down All Servers',
                         description: [
-                            'Closes every server of the experience, including servers on the latest version.',
+                            'Closes every server of the experience, including ones already on the latest version.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -3814,40 +4008,48 @@ export const SETTINGS_CONFIG = {
                 },
             },
             viewIdEnabled: {
-                label: 'View Bundled IDs',
+                label: 'Show Items Inside a Bundle and Their IDs',
                 description:
-                    'Allows you to view all bundles items and their IDs of any catalog item.',
+                    [
+                    'Lists every item inside a bundle, along with its ID.',
+                ],
                 type: 'checkbox',
                 default: false,
                 requiredPermissions: ['contextMenus'],
             },
             copyIdEnabled: {
-                label: "Allows you to quickly copy an ID of a thing you're right-clicking.",
+                label: 'Copy IDs from the Right-Click Menu',
                 description:
-                    "This adds a Copy ID button directly to the right-click context menu, so you don't have to open the link and copy the ID from it.",
+                    [
+                    'Adds Copy ID to the right-click menu on links, so you don\'t have to open them and copy the ID from the address.',
+                ],
                 type: 'checkbox',
                 default: false,
                 requiredPermissions: ['contextMenus'],
             },
             copyUniverseIdEnabled: {
-                label: 'Allows you to quickly copy a universe id',
+                label: 'Copy Universe IDs from the Right-Click Menu',
                 description:
-                    'This adds a copy universe id button directly into the right click context menu.',
+                    [
+                    'Adds Copy Universe ID to the right-click menu on experience links.',
+                ],
                 type: 'checkbox',
                 default: false,
                 requiredPermissions: ['contextMenus'],
             },
             DownloadCreateEnabled: {
-                label: 'Adds a download button to create.roblox.com',
+                label: 'Download Assets from the Creator Hub',
                 description:
-                    'This feature allows you to download assets like meshes, images, audios, etc from the create page.',
+                    [
+                    'Adds a download button to create.roblox.com for assets like meshes, images and audio.',
+                ],
                 type: 'checkbox',
                 default: true,
                 childSettings: {
                     downloadUseAssetNameEnabled: {
-                        label: 'Use asset name',
+                        label: 'Name Downloads After the Asset',
                         description: [
-                            'Use the asset name instead of asset ID for file name.',
+                            'Uses the asset\'s name for the file instead of its ID.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -3855,33 +4057,33 @@ export const SETTINGS_CONFIG = {
                 },
             },
             AnimatedImageGifPreviewEnabled: {
-                label: 'Load preview for animated images',
+                label: 'Preview Animated Images',
                 description: [
-                    'Animated Image pages show a blank preview by default. This loads the image as a GIF so you can see it on the page.',
+                    'Animated image pages normally show a blank preview. This loads the image as a GIF so you can see it.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             FavoriteAssetEnabled: {
-                label: 'Creator Store Favourite Button',
+                label: 'Favorite Assets in the Creator Store',
                 description: [
-                    'This feature adds a favourite button to assets on the creator store page allowing you to favourite assets like decals and models.',
+                    'Adds a Favorite button to Creator Store assets like decals and models.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             DownloadVersionHistoryEnabled: {
-                label: 'Place Version History Download Button',
+                label: 'Download Old Place Versions',
                 description: [
-                    'Adds a download button on the place version history page.',
+                    'Adds a download button to each entry on a place\'s version history page.',
                 ],
                 type: 'checkbox',
                 default: true,
             },
             offSaleCreatePageEnabled: {
-                label: 'Off-sale Creator Store pages',
+                label: 'View Off-Sale Creator Store Pages',
                 description: [
-                    'Lets you view Creator Store pages for assets that would normally show as not found such as off sale stuff.',
+                    'Lets you open Creator Store pages that would normally show as not found, like off-sale assets.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -3893,24 +4095,25 @@ export const SETTINGS_CONFIG = {
         title: 'RoFlux Developer',
         settings: {
             info: {
-                label: ['RoFlux Developer Settings'],
+                label: 'RoFlux Developer Settings',
                 description: [
-                    "These are features used mostly to develop RoFlux. If you don't know what you're doing, don't touch them.",
+                    'These are mostly for building and testing RoFlux. If you\'re not sure what something does, leave it alone.',
                 ],
                 type: 'yay',
             },
             homePlaytimeEnabled: {
                 usesRofluxApi: true,
-                label: 'Home Playtime Section',
+                label: 'Show Playtime on Home',
                 description: [
-                    'Adds the Playtime carousel and per-game playtime to the home page.',
+                    'Adds a Playtime row and per-experience playtime to Home.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             spoofAsGame: {
-                label: 'LARP MODE ACTIVATED!',
+                label: 'Pretend You\'re Playing an Experience',
                 description: [
+                    'Makes your status show you playing the experience you set below.',
                     'Roblox has been ghosting my report on this silly for MONTHS.......',
                 ],
                 type: 'checkbox',
@@ -3920,14 +4123,18 @@ export const SETTINGS_CONFIG = {
                 childSettings: {
                     spoofAsGamePlaceId: {
                         label: 'Place ID',
-                        description: [''],
+                        description: [
+                            'The place ID of the experience to show.',
+                        ],
                         type: 'input',
                         default: null,
                         placeholder: 'Enter Place ID here...',
                     },
                     spoofAsGameUniverseId: {
                         label: 'Universe ID',
-                        description: [''],
+                        description: [
+                            'The universe ID of the experience to show.',
+                        ],
                         type: 'input',
                         default: null,
                         placeholder: 'Enter Universe ID here...',
@@ -3935,35 +4142,36 @@ export const SETTINGS_CONFIG = {
                 },
             },
             alwaysShowDeveloperSettings: {
-                label: ['Always show RoFlux developer settings tab'],
+                label: 'Always Show the Developer Tab',
                 description: [
-                    "This makes the RoFlux developer settings tab always show, so you don't have to perform the Easter egg every time.",
+                    'Keeps the RoFlux Developer tab visible, so you don\'t have to do the Easter egg every time.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             overwriteRemoteSettingLocks: {
-                label: ['Override remotely disabled settings'],
+                label: 'Ignore Remotely Disabled Settings',
                 description: [
-                    "Allows RoFlux features to remain enabled even when they're disabled by the remote settings service. This is for testing and may expose unstable features.",
+                    'Keeps features on even when RoFlux turns them off remotely.',
+                    '**Good to know:** For testing only. This can turn on unstable features.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             channelOverlayEnabled: {
-                label: 'Channel Overlay',
+                label: 'Web Client Channel Overlay',
                 description: [
                     'Shows an overlay on play.roblox.com with your channel, which you can change.',
-                    'It opens automatically whenever you are on play.roblox.com. Press F2 to show or hide it.',
-                    "**CHANNEL SWITCHER IS USE AT YOUR OWN RISK** as I wasn't able to get a clear answer if this was 100% allowed or not from Roblox.",
+                    '**Good to know:** It opens automatically on play.roblox.com. Press F2 to show or hide it.',
+                    '**CHANNEL SWITCHER IS USE AT YOUR OWN RISK** as I wasn\'t able to get a clear answer if this was 100% allowed or not from Roblox.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             forceGuidelinesPopup: {
-                label: 'Force Guidelines Popup',
+                label: 'Always Show the Guidelines',
                 description: [
-                    'Shows the RoFlux Guidelines every time you try to use a feature that requires them, even after you previously agreed.',
+                    'Shows the RoFlux Guidelines every time you use a feature that needs them, even if you already agreed.',
                 ],
                 type: 'checkbox',
                 default: false,
@@ -3971,39 +4179,41 @@ export const SETTINGS_CONFIG = {
             debugOverlayEnabled: {
                 label: 'Debug Overlay',
                 description: [
-                    'Shows a debug overlay with performance, loading and graphics information.',
-                    'Press F3 to show or hide it.',
+                    'Shows an overlay with performance, loading and graphics info.',
+                    '**Good to know:** Press F3 to show or hide it.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             alwaysShowAccountStandingTab: {
-                label: ['Always show Account Standing tab'],
+                label: 'Always Show the Account Standing Tab',
                 description: [
-                    'This will make the Account Standing tab show even when your account has no current or previous RoFlux moderation action.',
+                    'Shows the Account Standing tab even when your account has never had a RoFlux moderation action.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             profileTestTabEnabled: {
-                label: ['Profile test tab'],
+                label: 'Add a Test Tab to Profiles',
                 description: [
-                    'Adds a test tab containing the text "test" to profiles.',
+                    'Adds a tab with the text "test" to profiles.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             EnablebannerTest: {
-                label: ['Banner test'],
-                description: ['This adds a test banner to experiences'],
+                label: 'Show a Test Banner',
+                description: [
+                    'Adds a test banner to experience pages.',
+                ],
                 type: 'checkbox',
                 default: false,
             },
             impersonateRobloxStaffSetting: {
-                label: ['Impersonate User Option On Profiles'],
+                label: 'Show Roblox\'s Impersonate User Option',
                 description: [
-                    "This enables the 'Impersonate User' option on people's profiles, used by Roblox internally.",
-                    "Pressing the 'Impersonate User' option does nothing other than produce an error unless you're authorized to use it.",
+                    'Shows the \'Impersonate User\' option Roblox uses internally on profiles.',
+                    '**Good to know:** Pressing it just shows an error unless you\'re authorized to use it.',
                 ],
                 deprecated: 'Roblox removed it with the new profile overhaul',
                 locked: 'This internal Roblox feature was removed during the profile page redesign.',
@@ -4012,96 +4222,98 @@ export const SETTINGS_CONFIG = {
                 default: false,
             },
             EarlyAccessProgram: {
-                label: ['Early Access Program Showcase'],
+                label: 'Show the Early Access Program Screen',
                 description: [
-                    "This tricks Roblox into thinking you're in an early access program, making Roblox add the early access program UI to your settings.",
-                    "This setting won't allow you to join any early access programs you weren't invited to.",
-                    'This will also overwrite any early access programs you might already be in.',
+                    'Makes Roblox think you\'re in an early access program, so its early access screen shows up in your settings.',
+                    '**Good to know:** This doesn\'t let you join programs you weren\'t invited to, and it replaces any early access programs you\'re already in.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             fakePreviousBetaProgramEnabled: {
-                label: ['Fake Previous Beta Program'],
+                label: 'Add a Fake Ended Beta Program',
                 description: [
-                    'Adds a fake previous beta program to the beta programs dropdown for testing.',
-                    'Requires previous beta programs to be enabled.',
+                    'Adds a fake ended beta program to the beta programs menu for testing.',
+                    '**Good to know:** Needs Show Ended Beta Programs turned on.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             showUserAgeEnabled: {
-                label: 'Show Friend Age Range',
+                label: 'Show Friends\' Age Ranges',
                 description:
-                    'This shows the account age range of anyone on your friends list.',
+                    [
+                    'Shows the age range of the accounts on your friends list.',
+                ],
                 type: 'checkbox',
                 default: false,
                 locked: "This was made when Roblox decided it was a good idea to leak everyone's age range. It was only made to shed light on the issue, which has now been resolved.",
                 isPermanent: true,
             },
             EnableVideoTest: {
-                label: ['Video test'],
+                label: 'Trailer Video Test Page',
                 description: [
-                    'This adds a video test for experience trailers not uploaded to YouTube at https://www.roblox.com/videotest.',
-                    'Since this feature is only supported on the client.',
+                    'Adds a test page for non-YouTube experience trailers at https://www.roblox.com/videotest, since that\'s normally only supported in the app.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             privateApiDocsEnabled: {
-                label: ['Private RoFlux API docs'],
+                label: 'Private RoFlux API Docs',
                 description: [
                     'Adds RoFlux API documentation at https://www.roblox.com/roflux-api-docs.',
-                    'The documentation is loaded from RoFlux and is only available to accounts with access to it.',
+                    '**Good to know:** The docs load from RoFlux and only work for accounts with access.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     privateApiDocsSidebarLinkEnabled: {
-                        label: 'RoFlux API sidebar link',
+                        label: 'Add RoFlux API to the Sidebar',
                         description:
-                            'Adds a RoFlux API link below Communities in the Roblox sidebar.',
+                            [
+                            'Adds a RoFlux API link under Communities in the Roblox sidebar.',
+                        ],
                         type: 'checkbox',
                         default: true,
                     },
                 },
             },
             onboardingShown: {
-                label: ['Show onboarding'],
+                label: 'Welcome Screen Already Shown',
                 description: [
-                    "This will show RoFlux's onboarding screen again when this setting is disabled.",
+                    'Turn this off to see RoFlux\'s welcome screen again.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             simulateRoFluxServerErrors: {
-                label: ['Simulate RoFlux Server Errors / downtime'],
+                label: 'Simulate RoFlux Server Errors',
                 description: [
-                    'This will simulate RoFlux Server errors / downtime, useful when testing how the extension handles stuff like that.',
+                    'Pretends RoFlux\'s servers are down, to test how the extension handles it.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             simulateRoFluxApiTimeout: {
-                label: ['Simulate RoFlux Region API Timeout'],
+                label: 'Simulate a Slow Region Search',
                 description: [
-                    'Makes the preferred region search wait the full 5 second RoFlux API limit without finding a server, then fall back to scanning locally. Useful for testing the fallback user experience.',
+                    'Makes the preferred region search wait the full 5 seconds without finding a server, then fall back to searching on your device. Useful for testing that fallback.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             simulateRobloxJoinErrors: {
-                label: ['Simulate Roblox Join Errors'],
+                label: 'Simulate Roblox Join Errors',
                 description: [
-                    'Simulates network errors for the Roblox Join API to test handling of critical join failures.',
+                    'Pretends the Roblox join service has network errors, to test how failed joins are handled.',
                 ],
                 type: 'checkbox',
                 default: false,
                 childSettings: {
                     simulateRobloxJoinHttpErrors: {
-                        label: ['Simulate Roblox Join 500 Errors'],
+                        label: 'Simulate Roblox Join Server Errors (500)',
                         description: [
-                            'Simulates HTTP 500 errors for the Roblox Join API to test handling of internal server errors.',
+                            'Pretends the Roblox join service returns server errors (HTTP 500).',
                         ],
                         type: 'checkbox',
                         default: false,
@@ -4109,92 +4321,94 @@ export const SETTINGS_CONFIG = {
                 },
             },
             forceReviewPopup: {
-                label: ['Force Review Popup'],
+                label: 'Always Show the Review Popup',
                 description: [
-                    "When enabled, shows the review popup every time it's triggered, ignoring all requirements. For testing purposes.",
+                    'Shows the review popup every time it\'s triggered, ignoring its usual requirements. For testing.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             forceRegionDonationPopup: {
-                label: ['Force Region Donation Popup'],
+                label: 'Always Show the Region Donation Popup',
                 description: [
-                    "When enabled, shows the region selector donation popup every time it's triggered, ignoring donor and cadence requirements. For testing purposes.",
+                    'Shows the region selector donation popup every time it\'s triggered, ignoring donor and timing rules. For testing.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             forceFeatureStatusPrompt: {
-                label: ['Force Feature Status Prompt'],
+                label: 'Always Show the Feature Status Notice',
                 description: [
-                    'When enabled, shows the feature status acknowledgement every time an off by default experimental, beta, or deprecated feature is enabled. For testing purposes.',
+                    'Shows the notice for experimental, beta or deprecated features every time you turn one on. For testing.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             importCustomFramePreview: {
-                label: 'Preview a custom frame',
+                label: 'Preview Your Own Profile Frame',
                 description: [
-                    'Pick a frame image to preview on your own profile. Frames are ~3:1 images with a thin transparent margin.',
-                    "It's only kept in memory, like previewing a frame from the store, so it goes away when you reload or leave the page. Only you can see it.",
+                    'Pick a frame image to preview on your own profile. Frames are about 3:1 images with a thin transparent edge.',
+                    '**Good to know:** The preview only lasts until you reload or leave the page, and only you can see it.',
                 ],
                 type: 'button',
                 buttonText: 'Import Frame',
                 event: 'roflux:importCustomFramePreview',
             },
             importCustomBorderPreview: {
-                label: 'Preview a custom border',
+                label: 'Preview Your Own Avatar Border',
                 description: [
                     'Pick a square border image to preview around your avatar on your own profile.',
-                    "It's only kept in memory, like previewing a frame from the store, so it goes away when you reload or leave the page. Only you can see it.",
+                    '**Good to know:** The preview only lasts until you reload or leave the page, and only you can see it.',
                 ],
                 type: 'button',
                 buttonText: 'Import Border',
                 event: 'roflux:importCustomBorderPreview',
             },
             rendererDeveloperToggles: {
-                label: '3D renderer Developer toggles',
+                label: '3D Viewer Developer Options',
                 type: 'checkbox',
                 default: false,
             },
             forceFallbackAuth: {
-                label: 'Force Fallback Authentication',
+                label: 'Use the Backup Sign-In Method',
                 description: [
-                    'Forces the use of the fallback verification system instead of OAuth.',
-                    "This auth is used in cases where OAuth doesn't work.",
+                    'Uses RoFlux\'s backup verification instead of OAuth.',
+                    '**Good to know:** The backup method is for when OAuth doesn\'t work.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             profile3DRenderBypassCheck: {
-                label: 'Bypass Graphics Check',
+                label: 'Skip the 3D Graphics Check',
                 description: [
-                    'Bypasses the compatibility check for the 3D Profile Renderer.',
-                    'Only enable this if the 3D renderer was disabled due to graphics issues but you want to try anyway.',
+                    'Turns on the 3D profile viewer even if your device failed the graphics check.',
+                    '**Good to know:** Only use this if 3D was turned off because of graphics issues and you want to try anyway.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             disablePrivateGameRedirection: {
-                label: 'Disable Private Game Redirection',
+                label: 'Stay on the Private Experience Viewer',
                 description: [
-                    'Disables the automatic redirection to the standard experience page when a public experience is detected in the private experience viewer.',
+                    'Stops RoFlux from sending you to the normal experience page when the experience you\'re viewing turns out to be public.',
                 ],
                 type: 'checkbox',
                 default: false,
             },
             localStorageUsage: {
-                label: 'Show Local Storage Usage',
+                label: 'Show How Much Storage RoFlux Uses',
                 description: [
-                    "Displays the total storage used by RoFlux in Chrome's local storage.",
+                    'Shows how much of your browser\'s local storage RoFlux is using.',
                 ],
                 type: 'button',
                 buttonText: 'Calculate Storage',
                 event: 'roflux:showLocalStorageUsage',
             },
             verboseDebug: {
-                label: 'Verbose Debugging',
-                description: ['Displays extended debugging information.'],
+                label: 'Detailed Debug Logs',
+                description: [
+                    'Logs extra debugging information to the console.',
+                ],
                 type: 'checkbox',
                 default: false,
                 experimental:

@@ -65,8 +65,8 @@
         "filterDisabledByRoblox": "This filter has been disabled on this experience due to Roblox."
     },
     "guidelines": {
-        "title": "RoFlux Guidelines",
-        "message": "By using RoFlux, you agree to follow our Terms of Use. Failure to follow these rules may result in the suspension of access to specific features, including status bubbles and pronouns.<br><br><b>Key Takeaways:</b><br>• You cannot direct users off-platform.<br>• You cannot do anything inappropriate.<br>• You must not violate the Roblox Terms of Service.",
+        "title": "RoFlux Community Guidelines",
+        "message": "Some RoFlux features, like <b>status bubbles</b> and <b>pronouns</b>, show what you write to other RoFlux users. To keep them safe and friendly, please follow these rules:<ul class=\"roflux-guidelines-list\"><li><b>Keep it on Roblox.</b> Don't send people to other sites, apps or social media.</li><li><b>Keep it appropriate.</b> No harassment, hate, sexual content or scams.</li><li><b>Follow Roblox's rules.</b> Anything against the Roblox Terms of Use isn't allowed here either.</li></ul><p class=\"roflux-guidelines-note\">By continuing, you agree to the RoFlux Terms of Use. Breaking these rules can get your access to these features suspended.</p>",
         "confirm": "I Understand"
     },
     "review": {
@@ -288,13 +288,77 @@
     },
     "onboarding": {
         "title": "Welcome to RoFlux!",
-        "thankYou": "Thank you for installing <strong>RoFlux</strong>!",
+        "thankYou": "Thanks for installing <strong>RoFlux</strong>! Here's a quick look at what you can change.",
         "exploreFeatures": "To change settings and explore all features, you can:",
-        "settingsInstruction": "Click the <strong>gear icon</strong> in the Roblox header, and then click on \"RoFlux Settings\".",
+        "settingsInstruction": "Open settings anytime from the <strong>gear icon</strong> in the Roblox top bar, then <strong>RoFlux Settings</strong>, or from the RoFlux button in your browser toolbar.",
         "imageAlt": "A guide showing where to find the RoFlux settings button on the Roblox website.",
+        "tourTitle": "What's in your settings",
+        "tour": {
+            "marketplace": {
+                "name": "Marketplace",
+                "text": "Price history, hidden items, 3D try-on and Robux back on purchases."
+            },
+            "experiences": {
+                "name": "Experiences",
+                "text": "Server region, uptime and filters, Quick Play, bookmarks and hidden badges."
+            },
+            "profile": {
+                "name": "Profile",
+                "text": "Mutual friends, notes, status bubbles, playtime and avatar borders."
+            },
+            "home": {
+                "name": "Home",
+                "text": "A greeting, pinned friends, a better Continue row and your own layout."
+            },
+            "communities": {
+                "name": "Communities",
+                "text": "Hidden experiences, funds, bot scanning and bulk leave."
+            },
+            "avatar": {
+                "name": "Avatar",
+                "text": "Search and filters, any body color, multi-equip and outfits per experience."
+            },
+            "transactions": {
+                "name": "Transactions",
+                "text": "Robux in real money, total spent and earned, and spending breakdowns."
+            },
+            "trading": {
+                "name": "Trading",
+                "text": "Item values, trade previews, risk ratings and quick filters."
+            },
+            "plus": {
+                "name": "Roblox Plus",
+                "text": "Send Robux on the website, transfer limits and fewer Plus ads."
+            },
+            "navigation": {
+                "name": "Navigation",
+                "text": "Privacy shortcuts, an account switcher and your own sidebar and top bar."
+            },
+            "privacy": {
+                "name": "Privacy",
+                "text": "Streamer mode, appear offline, and bulk unblock."
+            },
+            "customization": {
+                "name": "Website Customization",
+                "text": "Background images, theme colors, fonts and a custom logo."
+            },
+            "webClient": {
+                "name": "Roblox Website Client",
+                "text": "Tools for playing Roblox in your browser."
+            },
+            "developer": {
+                "name": "Developer",
+                "text": "API docs, asset downloads, server controls and settings backup."
+            },
+            "misc": {
+                "name": "Miscellaneous",
+                "text": "Notifications, site fixes and other handy extras."
+            }
+        },
         "description": "RoFlux is a forever free Roblox extension trying to provide quality of life to everyone!",
         "gotIt": "Got It!",
-        "agreement": "RoFlux is free and open-source software, licensed under GPL-3.0."
+        "agreement": "RoFlux is free and open-source software, licensed under GPL-3.0.",
+        "github": "RoFlux on GitHub"
     },
     "catalogDependencies": {
         "scan": "Scan Dependencies",

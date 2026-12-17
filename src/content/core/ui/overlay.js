@@ -10,7 +10,7 @@ export function createOverlay({
     bodyContent,
     actions = [],
     maxWidth = '550px',
-    maxHeight = 'calc(100vh - 60px)',
+    maxHeight = 'calc(100dvh - 32px)',
     showLogo = false,
     preventBackdropClose = false,
     onClose,
@@ -25,8 +25,11 @@ export function createOverlay({
         role="dialog"
     />);
 
-    content.style.maxWidth = maxWidth;
-    content.style.maxHeight = maxHeight;
+    // Never let a popup be bigger than the visible screen (the backdrop has
+    // padding, so 100% keeps a gap on phones too). Browsers without dvh
+    // support ignore this and fall back to the stylesheet's limits.
+    content.style.maxWidth = `min(${maxWidth}, 100%)`;
+    content.style.maxHeight = `min(${maxHeight}, calc(100dvh - 32px))`;
     content.style.display = 'flex';
     content.style.flexDirection = 'column';
 
