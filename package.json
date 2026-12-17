@@ -39,7 +39,7 @@
     "dompurify": "^3.5.1",
     "fflate": "^0.8.4",
     "fzstd": "^0.1.1",
-    "i18next": "27.2.11",
+    "i18next": "27.2.12",
     "marked": "^18.4.1",
     "preact": "^11.3.0",
     "roavatar-renderer": "^1.11.0",
