@@ -8,7 +8,7 @@ import {
 } from '../content/core/rofluxApiAccess.js';
 import './indexedDb.js';
 import './accountSwitcher.js';
-import { ROFLUX_API_ORIGIN, ROFLUX_API_HOST, rofluxApiUrl } from '../content/core/apiConfig.js';
+import { rofluxApiUrl } from '../content/core/apiConfig.js';
 
 // --- Constants & State ---
 

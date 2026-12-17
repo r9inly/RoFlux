@@ -14,7 +14,7 @@ import { Icon } from '../../core/ui/buildericon.js';
 import { showConfirmationPrompt } from '../../core/ui/confirmationPrompt.js';
 import { initSidebarLink } from '../../core/ui/sidebarLink.js';
 import { settings } from '../../core/settings/getSettings.js';
-import { ROFLUX_API_ORIGIN, ROFLUX_API_HOST, rofluxApiUrl } from '../../core/apiConfig.js';
+import { ROFLUX_API_ORIGIN } from '../../core/apiConfig.js';
 
 const PAGE_PATH = '/roflux-api-docs';
 const SPEC_ENDPOINT = '/private/openapi.json';

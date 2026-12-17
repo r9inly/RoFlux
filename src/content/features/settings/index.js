@@ -95,7 +95,7 @@ import { ChangeIcon, Icon } from '../../core/ui/buildericon.js';
 import { CUSTOM_ADDED_TAGS } from '../../core/utils/purifyCfg.js';
 import { OTHER_CONTRIBUTIONS } from '../../core/configs/otherContributions.js';
 import { getCatalogItemDetails } from '../../core/apis/catalog.js';
-import { ROFLUX_API_ORIGIN, ROFLUX_API_HOST, rofluxApiUrl } from '../../core/apiConfig.js';
+import { ROFLUX_API_HOST } from '../../core/apiConfig.js';
 
 const assets = getAssets();
 const ui = (key, options) => ts(`settings.ui.${key}`, options);
@@ -3020,7 +3020,7 @@ function renderAnonToggleArea(container, info) {
 }
 
 // Tabs not used by RoFlux.
-const ROFLUX_HIDDEN_TABS = new Set(['credits', 'donatorPerks', 'store', 'accountStanding']);
+const ROFLUX_HIDDEN_TABS = new Set(['credits', 'donatorPerks', 'store']);
 
 export const buttonData = [
     {

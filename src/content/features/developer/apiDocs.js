@@ -4,7 +4,7 @@ import { createDropdown } from '../../core/ui/dropdown.js';
 import { createStyledInput } from '../../core/ui/catalog/input.js';
 import { createOverlay } from '../../core/ui/overlay.js';
 import { settings } from '../../core/settings/getSettings.js';
-import { ROFLUX_API_ORIGIN, ROFLUX_API_HOST, rofluxApiUrl } from '../../core/apiConfig.js';
+import { ROFLUX_API_ORIGIN, ROFLUX_API_HOST } from '../../core/apiConfig.js';
 
 const DOCS_INDEX_ENDPOINT = '/v1/roblox-docs';
 const DOCS_BASE_URL = ROFLUX_API_ORIGIN;

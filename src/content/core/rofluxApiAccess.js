@@ -1,9 +1,6 @@
-// RoFlux API access switch. Requests to the RoFlux API (see apiConfig.js) are
-// switched off. Its terms don't allow other extensions to use it. Features that
-// depend on it fail gracefully with the "disabled" response below. To use your own
-// backend later, point the base URLs in api.js and background.js at it and
-// return true from isRofluxApiEnabled().
-export const ROFLUX_API_HARD_DISABLED = true;
+// RoFlux API access switch. Users can turn the API off in settings; setting
+// ROFLUX_API_HARD_DISABLED to true turns it off for everyone.
+export const ROFLUX_API_HARD_DISABLED = false;
 export const ROFLUX_API_ENABLED_KEY = 'rofluxApiEnabled';
 export const ROFLUX_API_DISABLED_MESSAGE =
     'The online API is not available in RoFlux.';

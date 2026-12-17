@@ -13,7 +13,7 @@ import {
     isRofluxApiEnabled,
     isRofluxApiRequest,
 } from './rofluxApiAccess.js';
-import { ROFLUX_API_ORIGIN, ROFLUX_API_HOST, rofluxApiUrl } from './apiConfig.js';
+import { ROFLUX_API_ORIGIN } from './apiConfig.js';
 const activeRequests = new Map();
 const responseCache = new Map();
 const USER_BADGES_CACHE_TTL_MS = 5 * 60 * 1000;

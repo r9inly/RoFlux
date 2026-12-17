@@ -12,7 +12,7 @@ import {
     getDevexRates,
     getRobuxFiatSettings,
 } from '../../core/transactions/fiat.js';
-import { ROFLUX_API_ORIGIN, ROFLUX_API_HOST, rofluxApiUrl } from '../../core/apiConfig.js';
+import { rofluxApiUrl } from '../../core/apiConfig.js';
 
 const PAGES = [
     {

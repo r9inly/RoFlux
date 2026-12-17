@@ -2903,7 +2903,7 @@ export const SETTINGS_CONFIG = {
                     'Pretty much nerdy experimental development stuff.',
                 ],
                 type: 'checkbox',
-                default: true,
+                default: false,
             },
             playtimeEnabled: {
                 usesRofluxApi: true,

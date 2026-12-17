@@ -816,7 +816,7 @@
         "info": {
             "title": "Informations sur RoFlux !",
             "desc1": "RoFlux is a free, open-source extension that adds quality-of-life features to Roblox.",
-            "desc2": "RoFlux runs entirely in your browser and doesn't use any external servers.",
+            "desc2": "Some features, like sign-in, server regions and playtime, use the RoFlux API.",
             "desc4": "RoFlux est un projet passion, et l'a toujours été.",
             "suggestions": "Have a feature suggestion? Open an issue on <a href=\"https://github.com/r9inly/RoFlux/issues\" target=\"_blank\">GitHub</a>.",
             "bugs": "Found a bug? Report it on <a href=\"https://github.com/r9inly/RoFlux/issues\" target=\"_blank\">GitHub</a>.",

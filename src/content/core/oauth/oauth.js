@@ -9,7 +9,7 @@ import { shouldUseFallback, getValidFallbackToken } from './fallback.js';
 import { getCurrentUserTierSync } from '../settings/handlesettings.js';
 import { isRofluxApiEnabled } from '../rofluxApiAccess.js';
 import * as cache from '../storage/cacheHandler.js';
-import { ROFLUX_API_ORIGIN, ROFLUX_API_HOST, rofluxApiUrl } from '../apiConfig.js';
+import { rofluxApiUrl, ROBLOX_OAUTH_CLIENT_ID } from '../apiConfig.js';
 
 let activeOAuthPromise = null;
 
@@ -105,6 +105,10 @@ export async function getValidAccessToken(
             'RoFlux: Non-donator lazy mode - skipping OAuth generation until explicitly needed.',
         );
         return null;
+    }
+
+    if (!ROBLOX_OAUTH_CLIENT_ID) {
+        return await getValidFallbackToken(forceRefresh);
     }
 
     if (!storedVerification || !storedVerification.accessToken) {
@@ -288,7 +292,7 @@ async function startOAuthFlow(silent = false) {
                     endpoint: '/oauth/v1/authorizations',
                     method: 'POST',
                     body: {
-                        clientId: '5835339573709822795',
+                        clientId: ROBLOX_OAUTH_CLIENT_ID,
                         responseTypes: ['Code'],
                         redirectUri:
                             rofluxApiUrl('/v1/auth/callback'),
@@ -407,7 +411,7 @@ async function resumeOAuthFlow(userId, progress) {
                 endpoint: '/oauth/v1/authorizations',
                 method: 'POST',
                 body: {
-                    clientId: '5835339573709822795',
+                    clientId: ROBLOX_OAUTH_CLIENT_ID,
                     responseTypes: ['Code'],
                     redirectUri: rofluxApiUrl('/v1/auth/callback'),
                     scopes: [

@@ -1,0 +1,26 @@
+name = "roflux-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Your Roblox user ID: gets full admin and moderator rights.
+OWNER_USER_ID = "6200924900"
+# "true" gives every signed-in user all perks (gradients, borders, statuses...).
+PERKS_FOR_EVERYONE = "true"
+# Roblox OAuth app client ID (the secret goes in a Worker secret, not here).
+ROBLOX_CLIENT_ID = ""
+# Comma-separated universe IDs of public games you own, used for backup sign-in.
+FALLBACK_UNIVERSE_IDS = ""
+GITHUB_REPO = "r9inly/RoFlux"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "roflux"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[triggers]
+crons = ["*/10 * * * *", "0 4 * * *"]
+
+[observability]
+enabled = true

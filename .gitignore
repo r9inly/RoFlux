@@ -18,3 +18,8 @@ yarn-error.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# API
+/api/node_modules
+/api/.wrangler
+/api/.dev.vars
