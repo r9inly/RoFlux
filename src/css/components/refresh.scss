@@ -1,0 +1,120 @@
+// RoFlux look for the shared building blocks every feature uses. Loaded last
+// so it sits on top of the original component styles.
+@use 'effects' as fx;
+
+$line: color-mix(in srgb, var(--roflux-main-text-color, #fff) 12%, transparent);
+$line-strong: color-mix(
+    in srgb,
+    var(--roflux-main-text-color, #fff) 22%,
+    transparent
+);
+$soft-glow: 0 0 16px
+    color-mix(in srgb, var(--roflux-main-text-color, #fff) 10%, transparent);
+
+// Tooltips: rounded card with a hairline border and soft shadow
+.roflux-tooltip-inner {
+    padding: 8px 10px;
+    border: 1px solid $line;
+    border-radius: 10px;
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.28),
+        $soft-glow;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+// Dropdown menus and select panels
+.roflux-dropdown-content-panel {
+    padding: 6px;
+    border: 1px solid $line;
+    border-radius: 12px;
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.3),
+        $soft-glow;
+}
+
+.roflux-dropdown-item {
+    border-radius: 8px;
+}
+
+.roflux-dropdown-item[data-selected='true'].highlight-enabled {
+    border-left: 0;
+    box-shadow: inset 2px 0 0 var(--roflux-accent);
+}
+
+// Floating panels (overlays you can drag around)
+.roflux-overlay {
+    border-color: $line;
+    border-radius: 14px;
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.38),
+        $soft-glow;
+}
+
+// Notice banners on experience, catalog and settings pages
+#roflux-game-notice-banner,
+#roflux-catalog-notice-banner,
+#roflux-compatibility-notice-banner {
+    border: 1px solid $line;
+    border-radius: 14px;
+}
+
+// Feature status pills: soft tints instead of solid blocks
+.roflux-pill {
+    padding: 3px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.roflux-pill.experimental {
+    border-color: rgba(74, 222, 128, 0.35);
+    background-color: rgba(74, 222, 128, 0.14);
+    color: #4ade80;
+}
+
+.roflux-pill.beta {
+    border-color: rgba(167, 139, 250, 0.38);
+    background-color: rgba(167, 139, 250, 0.15);
+    color: #b9a5ff;
+}
+
+.roflux-pill.deprecated {
+    border-color: rgba(248, 113, 113, 0.38);
+    background-color: rgba(248, 113, 113, 0.14);
+    color: #f87171;
+}
+
+:root.light-theme,
+body.light-theme {
+    .roflux-pill.experimental {
+        color: #15803d;
+    }
+
+    .roflux-pill.beta {
+        color: #6d28d9;
+    }
+
+    .roflux-pill.deprecated {
+        color: #b91c1c;
+    }
+}
+
+// Text inputs: rounded with a glow when focused
+.roflux-catalog-input-base {
+    border-radius: 10px;
+    transition: box-shadow 0.2s ease;
+
+    &:focus-within {
+        box-shadow:
+            0 0 0 1px var(--roflux-accent),
+            $soft-glow;
+    }
+}
+
+// RoFlux buttons: rounder corners to match everything else
+.roflux-ui-btn {
+    border-radius: 10px;
+}

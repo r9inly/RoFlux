@@ -242,7 +242,7 @@ a.game-tile-styles.game-card-link,
     padding: 0 8px 0 6px;
     border-radius: 999px;
     background: var(--roflux-playbutton-color);
-    color: #fff;
+    color: var(--roflux-accent-contrast);
     font-size: 11px;
     font-weight: 700;
     line-height: 1;
@@ -301,7 +301,7 @@ a.game-tile-styles.game-card-link,
 .private-servers-button {
     pointer-events: auto;
     background-color: $play-btn-bg;
-    color: white;
+    color: var(--roflux-accent-contrast);
     border: none;
     padding: 4px;
     line-height: 0;
@@ -406,7 +406,7 @@ a.game-tile-styles.game-card-link,
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--roflux-accent-contrast);
     position: relative;
     height: 28px;
     flex-shrink: 0;
@@ -556,4 +556,10 @@ a.game-tile-styles.game-card-link,
             border: none;
         }
     }
+}
+
+// Roblox's play sprite is white, so flip it on the light accent
+.play-game-button .icon-common-play,
+.private-server-join-btn .icon-common-play {
+    filter: var(--roflux-accent-icon-filter);
 }

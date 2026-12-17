@@ -94,12 +94,26 @@ icon {
         font-family: 'Builder Icons Filled' !important;
     }
 
+    // Material icons use Google's rounded symbols (they match RoFlux's own
+    // rounded line icons); the classic fonts stay as a fallback.
     &[material] {
-        font-family: 'Material Icons Outlined' !important;
+        font-family:
+            'Material Symbols Rounded', 'Material Icons Outlined' !important;
+        font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
 
         &[filled],
         &[fill] {
-            font-family: 'Material Icons' !important;
+            font-family:
+                'Material Symbols Rounded', 'Material Icons' !important;
+            font-variation-settings:
+                'FILL' 1,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24;
         }
     }
 

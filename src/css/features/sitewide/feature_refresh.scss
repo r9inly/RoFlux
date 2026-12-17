@@ -1,0 +1,124 @@
+// RoFlux look for individual feature sections: hairline borders, rounder
+// corners, hover glow. Additive only (no layout changes) and loaded last.
+@use '../../components/effects' as fx;
+
+$line: color-mix(in srgb, var(--roflux-main-text-color, #fff) 11%, transparent);
+$line-strong: color-mix(
+    in srgb,
+    var(--roflux-main-text-color, #fff) 22%,
+    transparent
+);
+$soft: color-mix(in srgb, var(--roflux-main-text-color, #fff) 4%, transparent);
+$glow: 0 0 18px
+    color-mix(in srgb, var(--roflux-main-text-color, #fff) 10%, transparent);
+
+@mixin card {
+    border: 1px solid $line;
+    border-radius: 14px;
+}
+
+@mixin hover-lift {
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+
+    &:hover {
+        border-color: $line-strong;
+        box-shadow: $glow;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// Transactions: Total Spent / Total Earned stats
+.roflux-stat-item {
+    @include card;
+    border-radius: 12px;
+    background: $soft;
+}
+
+// Home: layout editor rows
+.roflux-home-layout-item {
+    @include card;
+    border-radius: 12px;
+    @include hover-lift;
+}
+
+// Friend labels: tinted pill with a hairline ring
+.roflux-friend-label {
+    box-shadow: inset 0 0 0 1px $line;
+    font-weight: 700;
+}
+
+// Profile notes
+.roflux-profile-note-display,
+.roflux-profile-note-editor-host textarea {
+    border-radius: 10px !important;
+}
+
+// Hidden experiences on profiles and communities
+.roflux-filters-container,
+.roflux-filter-section {
+    border-radius: 12px;
+}
+
+.roflux-empty-state {
+    @include card;
+    padding: 24px;
+    border-style: dashed;
+    text-align: center;
+}
+
+// Showcase tab
+.roflux-showcase-decal-card {
+    @include card;
+    @include hover-lift;
+}
+
+// Private server filters panel
+.roflux-private-server-filters-panel {
+    @include card;
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.3),
+        $glow;
+}
+
+.roflux-private-server-filters-toggle {
+    border-radius: 999px !important;
+}
+
+// Bookmarks: the bookmark button on experience cards
+.roflux-bookmark-card {
+    @include hover-lift;
+}
+
+.roflux-bookmark-card[aria-pressed='true'] {
+    box-shadow:
+        0 0 0 1px var(--roflux-accent),
+        $glow;
+}
+
+// Community bot scan
+.roflux-action-progress-bar-container {
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.roflux-action-progress-bar {
+    background: var(--roflux-accent) !important;
+    box-shadow: 0 0 10px var(--roflux-accent);
+}
+
+.roflux-ban-warning {
+    @include card;
+    border-color: rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.08);
+}
+
+// Mutual friends avatars row
+.roflux-mutual-friends-content {
+    border-radius: 999px;
+}

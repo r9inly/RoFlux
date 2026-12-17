@@ -1,4 +1,8 @@
 @use 'donatorPerks' as donator;
+@use '../../components/effects' as fx;
+
+// RoFlux Store: hero header, filter pills, bordered cards with hover lift,
+// shine on equip / buy buttons. Works on /roflux-store and the Store tab.
 
 .roflux-store-page {
     max-width: 1200px;
@@ -8,7 +12,166 @@
     @include donator.donator-perks;
 }
 
-.roflux-store-page-title {
-    margin: 0 0 12px;
+.roflux-store-hero {
+    margin: 0 0 22px;
+    padding: 26px 28px;
+    border: 1px solid
+        color-mix(in srgb, var(--roflux-main-text-color) 12%, transparent);
+    border-radius: 18px;
+    background-color: color-mix(
+        in srgb,
+        var(--roflux-main-text-color) 4%,
+        transparent
+    );
     color: var(--roflux-main-text-color);
+
+    @media (max-width: 600px) {
+        padding: 18px;
+        border-radius: 14px;
+    }
+}
+
+.roflux-store-page-title {
+    margin: 0 0 6px;
+    color: var(--roflux-main-text-color);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.roflux-store-tagline {
+    max-width: 620px;
+    margin: 0;
+    color: var(--roflux-secondary-text-color);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+// Segmented pill toggles everywhere in RoFlux: ringed track, white selected
+// segment with a soft glow.
+.roflux-pill-toggle {
+    border: 1px solid
+        color-mix(in srgb, var(--roflux-main-text-color, #fff) 12%, transparent);
+    background-color: transparent !important;
+    padding: 4px !important;
+
+    > .content-default {
+        color: var(--roflux-container-background-color, #111) !important;
+
+        > div[role='presentation'] {
+            background-color: var(--roflux-main-text-color, #fff) !important;
+            box-shadow: 0 0 12px
+                color-mix(
+                    in srgb,
+                    var(--roflux-main-text-color, #fff) 30%,
+                    transparent
+                );
+        }
+    }
+}
+
+.rf-store-filter {
+    margin-bottom: 18px !important;
+}
+
+.rf-store-preview {
+    border: 1px solid
+        color-mix(in srgb, var(--roflux-main-text-color) 12%, transparent);
+    border-radius: 16px !important;
+    background-color: color-mix(
+        in srgb,
+        var(--roflux-main-text-color) 3%,
+        transparent
+    ) !important;
+}
+
+.rf-store-category {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 26px 0 12px !important;
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--roflux-secondary-text-color) !important;
+
+    &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: color-mix(
+            in srgb,
+            var(--roflux-main-text-color) 10%,
+            transparent
+        );
+    }
+}
+
+.rf-store-grid {
+    gap: 14px !important;
+}
+
+.rf-store-card {
+    position: relative;
+    padding: 14px !important;
+    border-radius: 16px !important;
+    background-color: color-mix(
+        in srgb,
+        var(--roflux-main-text-color) 3%,
+        var(--roflux-container-background-color)
+    ) !important;
+    // The border color is used to mark the equipped item, so the base ring is
+    // drawn with a shadow instead
+    box-shadow: inset 0 0 0 1px
+        color-mix(in srgb, var(--roflux-main-text-color) 10%, transparent);
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            inset 0 0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--roflux-main-text-color) 20%,
+                    transparent
+                ),
+            0 8px 24px rgba(0, 0, 0, 0.25),
+            0 0 18px
+                color-mix(
+                    in srgb,
+                    var(--roflux-main-text-color) 10%,
+                    transparent
+                );
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+.rf-store-card-title {
+    margin-top: 6px;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.rf-store-price {
+    font-size: 13px !important;
+}
+
+.rf-store-equip {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 32px;
+    border-radius: 999px !important;
+    @include fx.glow(false);
 }

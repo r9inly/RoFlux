@@ -67,6 +67,7 @@
         }
 
         .logo {
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
             width: 44px;
             height: 44px;
             flex-shrink: 0;
@@ -232,13 +233,41 @@
         .btn-primary {
             flex: 1;
             border-color: var(--text);
-            background: var(--text);
+            background-color: var(--text);
             color: var(--bg);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.22);
+        }
+
+        /* Animated shine: a light sweep every few seconds and on hover */
+        .shine {
+            background-image: linear-gradient(110deg, transparent 30%, rgba(0, 0, 0, 0.16) 46%, rgba(0, 0, 0, 0.08) 54%, transparent 70%);
+            background-size: 250% 100%;
+            background-repeat: no-repeat;
+            background-position: 160% 0;
+            animation: shine-idle 5s ease-in-out 1s infinite;
+        }
+
+        .shine:hover {
+            animation: shine-sweep 0.75s ease-out;
+            box-shadow: 0 0 22px rgba(255, 255, 255, 0.32);
+        }
+
+        @keyframes shine-sweep {
+            from { background-position: 160% 0; }
+            to { background-position: -60% 0; }
+        }
+
+        @keyframes shine-idle {
+            0% { background-position: 160% 0; }
+            28%, 100% { background-position: -60% 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .shine, .shine:hover { animation: none; }
         }
 
         .btn-primary:hover {
-            background: #ffffff;
-            opacity: 0.9;
+            background-color: #ffffff;
         }
 
         .page-status {
@@ -291,6 +320,11 @@
         .tile:hover {
             background: var(--panel-hover);
             border-color: var(--line-strong);
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.07);
+        }
+
+        .tile:hover .tile-icon {
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.18);
         }
 
         .tile:active {
@@ -387,7 +421,7 @@
             </div>
 
             <div class="update-actions" id="update-actions" hidden>
-                <a href="#" class="btn btn-primary" id="update-link">
+                <a href="#" class="btn btn-primary shine" id="update-link">
                     <svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
                     <span id="update-link-text">Update</span>
                 </a>

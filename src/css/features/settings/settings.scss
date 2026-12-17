@@ -384,7 +384,7 @@ body.roflux-settings-page {
         padding: 2px 7px;
         border-radius: 999px;
         background: var(--roflux-playbutton-color);
-        color: #fff;
+        color: var(--roflux-accent-contrast);
         font-size: 12px;
         font-weight: 800;
         line-height: 1;
@@ -633,7 +633,8 @@ body.roflux-settings-page {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #3c64fa;
+        background: var(--roflux-accent);
+        box-shadow: 0 0 6px var(--roflux-accent);
     }
 }
 
@@ -1226,4 +1227,172 @@ input.roflux-gradient-range {
             background: var(--roflux-main-text-color);
         }
     }
+}
+
+// Shine + glow accents on the settings page
+body.roflux-settings-page {
+    input:checked + .slider1,
+    input:checked + .slider {
+        box-shadow: 0 0 12px
+            color-mix(in srgb, var(--roflux-main-text-color) 35%, transparent);
+    }
+
+    .setting-section-button[data-active='true'] {
+        box-shadow: 0 0 14px
+            color-mix(in srgb, var(--roflux-main-text-color) 30%, transparent);
+    }
+
+    .roflux-sidebar .menu-option-content.active {
+        box-shadow: inset 2px 0 0 var(--roflux-main-text-color);
+    }
+}
+
+// Info tab: landing page for RoFlux settings
+.roflux-info {
+    --info-line: color-mix(in srgb, var(--roflux-main-text-color) 11%, transparent);
+    --info-soft: color-mix(in srgb, var(--roflux-main-text-color) 4%, transparent);
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.roflux-info-hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px;
+    border: 1px solid var(--info-line);
+    border-radius: 18px;
+    background-color: var(--info-soft);
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+}
+
+.roflux-info-logo {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    box-shadow: 0 0 24px
+        color-mix(in srgb, var(--roflux-main-text-color) 16%, transparent);
+}
+
+.roflux-info-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 4px;
+    color: var(--roflux-main-text-color) !important;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.roflux-info-version {
+    padding: 3px 10px;
+    border: 1px solid var(--info-line);
+    border-radius: 999px;
+    color: var(--roflux-secondary-text-color);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.roflux-info-tagline {
+    margin: 0;
+    color: var(--roflux-secondary-text-color);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.roflux-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    @media (max-width: 760px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.roflux-info-card {
+    padding: 16px;
+    border: 1px solid var(--info-line);
+    border-radius: 14px;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        border-color: color-mix(
+            in srgb,
+            var(--roflux-main-text-color) 22%,
+            transparent
+        );
+        box-shadow: 0 0 18px
+            color-mix(in srgb, var(--roflux-main-text-color) 8%, transparent);
+    }
+}
+
+.roflux-info-card-title {
+    margin-bottom: 6px;
+    color: var(--roflux-main-text-color);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.roflux-info-card-text {
+    margin: 0;
+    color: var(--roflux-secondary-text-color);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.roflux-info-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.roflux-info-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--info-line);
+    border-radius: 999px;
+    color: var(--roflux-main-text-color) !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+
+    &:hover {
+        border-color: color-mix(
+            in srgb,
+            var(--roflux-main-text-color) 24%,
+            transparent
+        );
+        background-color: var(--info-soft);
+    }
+
+    &.is-primary {
+        border-color: var(--roflux-accent);
+        background-color: var(--roflux-accent);
+        color: var(--roflux-accent-contrast) !important;
+    }
+}
+
+// The Info tab draws its own cards, so drop the generic card around it
+body.roflux-settings-page #info-credits-background-wrapper:has(> .roflux-info) {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
 }

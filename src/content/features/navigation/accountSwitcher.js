@@ -1,3 +1,4 @@
+import { NAV_ICONS } from '../../core/ui/navIcons.js';
 import { t } from '../../core/locale/i18n.js';
 import { settings } from '../../core/settings/getSettings.js';
 import { observeElement } from '../../core/observer.js';
@@ -601,8 +602,7 @@ async function addNavButton(placement) {
 
     navButton = await createNavbarButton({
         id: NAV_ID,
-        iconData:
-            '<icon size="x-large" style="color: var(--roflux-main-text-color)">person-with-smaller-person</icon>',
+        iconSvgData: NAV_ICONS.accounts,
         tooltipText: await t('accountSwitcher.title'),
         navbarSelector: placement.navbar,
         insertAfter: placement.anchor,

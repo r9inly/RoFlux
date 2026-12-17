@@ -89,7 +89,7 @@ function createSvgPath(d, size = 22, transform = '', transformOrigin = '') {
     svg.setAttribute('width', size);
     svg.setAttribute('height', size);
     svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'white');
+    svg.setAttribute('fill', 'currentColor');
     if (transform) {
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         g.setAttribute('transform', transform);

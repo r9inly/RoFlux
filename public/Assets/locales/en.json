@@ -637,7 +637,14 @@
         "publicFailed": "Couldn't update your playtime visibility. Try again later.",
         "sampleGame": "Experience {{number}}",
         "previewOwnTitle": "No playtime tracked yet",
-        "previewOwnText": "Play experiences with Playtime Tracking turned on in RoFlux settings and they'll show up here."
+        "previewOwnText": "Turn on Track How Long You Play in RoFlux settings, then play some experiences and they'll show up here.",
+        "previewButton": "Turn on Playtime Tracking",
+        "subtitle": "What's been played over the last year",
+        "statDays": "Days played",
+        "statAverage": "Average per day played",
+        "statTop": "Top experience",
+        "viewCalendar": "Calendar",
+        "viewTimeline": "Timeline"
     },
     "mutualFriends": {
         "pill_one": "{{count}} Mutual Friend",
@@ -1218,15 +1225,22 @@
             "store": "Store"
         },
         "info": {
-            "title": "RoFlux Information!",
+            "title": "Welcome to RoFlux",
             "desc1": "RoFlux is a free, open-source extension that adds quality-of-life features to Roblox.",
             "desc2": "Some features, like sign-in, server regions and playtime, use the RoFlux API.",
             "desc4": "RoFlux is a passion project and has always been one.",
             "suggestions": "Have a feature suggestion? Open an issue on <a href=\"https://github.com/r9inly/RoFlux/issues\" target=\"_blank\">GitHub</a>.",
             "bugs": "Found a bug? Report it on <a href=\"https://github.com/r9inly/RoFlux/issues\" target=\"_blank\">GitHub</a>.",
             "discord": "Discord Server",
-            "github": "Github Repository",
-            "support": "Support RoFlux"
+            "github": "GitHub",
+            "support": "Support RoFlux",
+            "cardOpenTitle": "Free and open source",
+            "cardOpenText": "Every feature is free, and anyone can read and improve the code on GitHub.",
+            "cardApiTitle": "Powered by the RoFlux API",
+            "cardPassionTitle": "Made with care",
+            "suggestButton": "Suggest a feature",
+            "bugButton": "Report a bug",
+            "storeButton": "RoFlux Store"
         },
         "credits": {
             "contributorsTitle": "Contributors",
@@ -1661,6 +1675,7 @@
         "apiDocs": "API Docs",
         "webClient": "Web Client",
         "rofluxStore": "RoFlux Store",
+        "rofluxStoreTagline": "Profile frames and avatar borders that other RoFlux users can see. Every purchase supports RoFlux and its artists.",
         "incidentLearnMore": "Click here to learn more.",
         "incidentHideNotice": "You can hide this notice here",
         "rofluxApi": "RoFlux API"

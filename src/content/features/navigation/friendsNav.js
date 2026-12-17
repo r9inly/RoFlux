@@ -1,3 +1,4 @@
+import { NAV_ICONS } from '../../core/ui/navIcons.js';
 import { callRobloxApiJson } from '../../core/api.js';
 import { t } from '../../core/locale/i18n.js';
 import { settings } from '../../core/settings/getSettings.js';
@@ -13,8 +14,7 @@ const NAV_ID = 'roflux-friends-navbtn';
 async function addNavBtn() {
     const button = await createNavbarButton({
         id: NAV_ID,
-        iconData:
-            '<icon size="x-large" style="color: var(--color-content-muted)">two-people</icon>',
+        iconSvgData: NAV_ICONS.friends,
         tooltipText: await t('friendsNav.tooltip'),
         onClick: () => {
             window.location.href =

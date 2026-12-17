@@ -9,7 +9,10 @@ body:where(.light-theme),
     --roflux-secondary-text-color: #494d5a;
     --roflux-tertiary-text-color: rgb(106, 111, 129);
     --roflux-container-background-color: var(--color-surface-300);
-    --roflux-playbutton-color: var(--color-system-emphasis);
+    --roflux-accent: #202227;
+    --roflux-accent-contrast: #ffffff;
+    --roflux-accent-icon-filter: none;
+    --roflux-playbutton-color: var(--roflux-accent);
     --roflux-main-background-color: var(--color-surface-0);
     --roflux-button-background-color: rgba(27, 37, 75, 0.12);
     --roflux-border-color: rgba(0, 0, 0, 0.2);
@@ -57,7 +60,10 @@ body:where(.dark-theme),
     --roflux-secondary-text-color: #d5d7dd;
     --roflux-tertiary-text-color: rgb(188, 190, 200);
     --roflux-container-background-color: var(--color-surface-300);
-    --roflux-playbutton-color: var(--color-system-emphasis);
+    --roflux-accent: #f7f7f8;
+    --roflux-accent-contrast: #121215;
+    --roflux-accent-icon-filter: invert(1);
+    --roflux-playbutton-color: var(--roflux-accent);
     --roflux-main-background-color: var(--color-surface-0);
     --roflux-button-background-color: rgba(208, 217, 251, 0.12);
     --roflux-border-color: rgba(255, 255, 255, 0.2);

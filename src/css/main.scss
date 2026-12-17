@@ -1,3 +1,4 @@
+@use 'components/effects.scss';
 @use 'components/buttons.scss';
 @use 'features/profile/avatar_border.scss';
 @use 'features/profile/profile_frame.scss';
@@ -109,3 +110,5 @@
 @use 'components/user_card_tooltip.scss';
 @use 'features/create/version_history_download.scss';
 @use 'features/games/altText.scss';
+@use 'components/refresh.scss';
+@use 'features/sitewide/feature_refresh.scss';

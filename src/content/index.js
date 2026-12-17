@@ -867,7 +867,7 @@ async function initializePage() {
     const googleIcons = document.createElement('link');
     googleIcons.rel = 'preload';
     googleIcons.href =
-        'https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons&display=swap';
+        'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&family=Material+Icons+Outlined&family=Material+Icons&display=block';
     googleIcons.rel = 'stylesheet';
     googleIcons.crossOrigin = 'anonymous';
 
