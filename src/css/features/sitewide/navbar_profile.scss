@@ -1,0 +1,50 @@
+// Top bar profile chip (avatar + username): a soft pill with a ringed avatar,
+// matching the RoFlux settings look. Styles the container so it works
+// whatever Roblox nests inside it.
+.rbx-navbar-icon-group > .age-bracket-label.text-header {
+    display: inline-flex !important;
+    align-items: center;
+    align-self: center;
+    gap: 8px;
+    height: 34px;
+    margin: 0 6px;
+    padding: 0 12px 0 3px !important;
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+
+    &:hover {
+        border-color: color-mix(in srgb, currentColor 26%, transparent);
+        background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: inherit;
+        text-decoration: none !important;
+    }
+
+    .avatar {
+        flex-shrink: 0;
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 22%, transparent);
+        overflow: hidden;
+    }
+
+    .age-bracket-label-username {
+        max-width: 140px;
+        overflow: hidden;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
