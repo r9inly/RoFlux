@@ -9,6 +9,7 @@ import {
 import './indexedDb.js';
 import './accountSwitcher.js';
 import { rofluxApiUrl } from '../content/core/apiConfig.js';
+import { initUpdateCheck, checkForUpdate } from './updateCheck.js';
 
 // --- Constants & State ---
 
@@ -1033,12 +1034,16 @@ chrome.runtime.onInstalled.addListener((details) => {
 
     initializeSettings(details.reason);
     setupContextMenuListener();
+    checkForUpdate();
 });
 
 chrome.runtime.onStartup.addListener(() => {
     initializeSettings('startup');
     setupContextMenuListener();
+    checkForUpdate();
 });
+
+initUpdateCheck();
 
 chrome.storage.onChanged.addListener((changes, namespace) => {
     if (namespace === 'local') {

@@ -1,0 +1,81 @@
+name: Release
+
+# Publishes a GitHub release with the Chrome and Firefox builds whenever the
+# version in manifest.json changes on main (or when run by hand).
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: version
+        run: echo "version=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if this version was already released
+        id: exists
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v${{ steps.version.outputs.version }}" >/dev/null; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "v${{ steps.version.outputs.version }} already exists, nothing to do."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v6
+        if: steps.exists.outputs.skip == 'false'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Build
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          npm ci
+          npm run build
+          (cd dist && zip -qr ../RoFlux-chrome.zip .)
+          (cd dist-firefox && zip -qr ../RoFlux-firefox.zip .)
+
+      - name: Write release notes
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          PREV=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          {
+            echo "## How to update"
+            echo
+            echo "**Chrome / Edge:** download \`RoFlux-chrome.zip\`, unzip it over your current RoFlux folder (replace all files), then open \`chrome://extensions\` and click the reload button on RoFlux. Your settings are kept."
+            echo
+            echo "**Firefox:** download \`RoFlux-firefox.zip\` and load it again from \`about:debugging\`."
+            echo
+            echo "## Changes"
+            echo
+            if [ -n "$PREV" ]; then
+              git log "$PREV..HEAD" --pretty='- %s' --no-merges
+            else
+              git log --pretty='- %s' --no-merges -n 30
+            fi
+          } > notes.md
+
+      - name: Publish release
+        if: steps.exists.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.version.outputs.version }}"
+          gh release create "v$V" RoFlux-chrome.zip RoFlux-firefox.zip \
+            --title "RoFlux v$V" --notes-file notes.md --target "$GITHUB_SHA"
