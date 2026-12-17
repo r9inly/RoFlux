@@ -1,0 +1,294 @@
+.game-badges-list {
+    .badge-stats-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        width: 100%;
+
+        > li {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+    }
+
+    .container-header {
+        .roflux-badge-layout-toggle {
+            margin-left: auto;
+        }
+    }
+
+    &:not(.roflux-badge-grid-view) {
+        > .roflux-badge-layout-list,
+        .roflux-badge-grid-load-more {
+            display: none !important;
+        }
+    }
+
+    .roflux-badge-earned-date {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &.roflux-badge-grid-view {
+        > .roflux-badge-native-list {
+            display: none !important;
+        }
+
+        > :is(
+            .roflux-badge-layout-list,
+            .roflux-hidden-badges-list,
+            .roflux-badge-sorted-list
+        ) {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 6px;
+            align-items: start;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 200px;
+            min-height: 225px;
+            padding: 8px;
+            gap: 6px;
+            text-align: center;
+            box-sizing: border-box;
+            margin-bottom: 0px;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .badge-image,
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .badge-image
+            a,
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .badge-image-container {
+            width: 150px;
+            height: 150px;
+            display: block;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .badge-image-container
+            img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .badge-content {
+            width: 100%;
+            min-height: 0;
+            padding: 0;
+            display: block;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .badge-data-container {
+            width: 100%;
+            min-width: 0;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .badge-name {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 18px;
+            max-width: 100%;
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .roflux-badge-grid-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-width: 0;
+            margin-top: 3px;
+            gap: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .roflux-badge-grid-stat {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 14px;
+            color: var(--roflux-secondary-text-color);
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .roflux-badge-grid-stat:first-child {
+            text-align: left;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .roflux-badge-grid-stat:last-child {
+            text-align: right;
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .roflux-badge-grid-stat-separator {
+            flex: 0 0 auto;
+            font-size: 11px;
+            line-height: 14px;
+            color: var(--roflux-secondary-text-color);
+        }
+
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .para-overflow,
+        > :is(
+                .roflux-badge-layout-list,
+                .roflux-hidden-badges-list,
+                .roflux-badge-sorted-list
+            )
+            > .stack-row.badge-row
+            .badge-stats-container {
+            display: none;
+        }
+
+        > .roflux-hidden-badges-list
+            > :is(.roflux-hidden-badges-notice, .roflux-hidden-badges-empty) {
+            grid-column: 1 / -1;
+        }
+
+        .roflux-badge-load-more-control,
+        .roflux-badge-grid-hidden {
+            display: none !important;
+        }
+    }
+
+    &.roflux-show-hidden-badges.roflux-badge-grid-view {
+        > .roflux-badge-grid-load-more:not(.hidden) {
+            display: block !important;
+        }
+    }
+
+    .roflux-badge-grid-shimmer {
+        .badge-image-container {
+            display: block;
+            border-radius: 8px;
+        }
+    }
+
+    .roflux-badge-grid-shimmer-title,
+    .roflux-badge-grid-shimmer-stat {
+        border-radius: 4px;
+    }
+
+    .roflux-badge-grid-shimmer-title {
+        width: 100%;
+        height: 18px;
+    }
+
+    .roflux-badge-grid-shimmer-stat {
+        width: 56px;
+        height: 12px;
+    }
+
+    .roflux-badge-grid-load-more {
+        margin: 12px auto 0;
+        display: block;
+        width: 100%;
+
+        &.hidden {
+            display: none !important;
+        }
+    }
+
+    &:not(.roflux-badge-grid-view) .roflux-badge-grid-stats {
+        display: none !important;
+    }
+
+    .roflux-badge-not-owned {
+        opacity: 0.45;
+        filter: grayscale(0.85) brightness(0.72);
+    }
+}

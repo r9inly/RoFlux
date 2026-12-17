@@ -1,0 +1,59 @@
+.roflux-trade-quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 12px 12px;
+
+    .roflux-trade-quick-controls {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .roflux-catalog-input-wrapper {
+            flex: 1;
+            min-width: 0;
+        }
+    }
+
+    .roflux-trade-quick-switch {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        margin: 0;
+        cursor: pointer;
+        white-space: nowrap;
+        color: var(--roflux-main-text-color);
+    }
+
+    .roflux-trade-quick-bulk {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--roflux-border-color, rgba(128, 128, 128, 0.25));
+    }
+
+    .roflux-trade-quick-bulk-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        color: var(--roflux-main-text-color);
+    }
+
+    .roflux-trade-quick-decline {
+        flex-shrink: 0;
+        width: auto;
+    }
+
+    .roflux-trade-quick-status {
+        color: var(--roflux-secondary-text-color);
+    }
+}
+
+.trade-row[data-roflux-quick-hidden],
+.trade-row[data-roflux-declined] {
+    display: none !important;
+}

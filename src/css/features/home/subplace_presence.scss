@@ -1,0 +1,76 @@
+
+
+.roflux-subplace-presence-card {
+    overflow: visible !important;
+}
+
+.roflux-subplace-presence-labels {
+    position: relative !important;
+    overflow: visible !important;
+    text-align: center !important;
+}
+
+.roflux-subplace-presence-labels .user-card-name,
+.roflux-subplace-presence-labels .user-card-name span {
+    width: 90px !important;
+    max-width: 90px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+}
+
+.roflux-subplace-presence-label {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 90px !important;
+    max-width: 90px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    pointer-events: auto !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+.roflux-subplace-presence-native-wrap {
+}
+
+.roflux-subplace-presence-native-source-label {
+}
+
+.roflux-subplace-presence-native-label {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important;
+}
+
+
+@keyframes rofluxSubplacePresenceFade {
+    0% {
+        opacity: 0.35;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.roflux-subplace-presence-animate {
+    animation: rofluxSubplacePresenceFade 0.28s ease;
+}
+
+
+.roflux-profile-subplace-presence-label {
+    animation: rofluxSubplacePresenceFade 0.28s ease;
+}

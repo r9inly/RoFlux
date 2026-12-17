@@ -1,0 +1,29 @@
+html[data-roflux-hide-friend-request-count='true'] {
+    .left-nav nav a[href*='/users/friends'] {
+        .foundation-web-badge,
+        .foundation-web-status-indicator,
+        .notification,
+        .nav-item-badge {
+            display: none !important;
+        }
+    }
+
+    .left-nav nav
+        :is(li, .roseal-left-nav-item):has(a[href*='/users/friends']) {
+        .foundation-web-badge,
+        .foundation-web-status-indicator,
+        .notification,
+        .nav-item-badge {
+            display: none !important;
+        }
+    }
+    // this is the legacy one sidebar
+    #nav-friends {
+        .foundation-web-badge,
+        .foundation-web-status-indicator,
+        .notification,
+        .nav-item-badge {
+            display: none !important;
+        }
+    }
+}

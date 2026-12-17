@@ -1,0 +1,381 @@
+.roflux-showcase-content {
+    padding: 20px 0;
+}
+
+.roflux-showcase-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+.roflux-showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6.5fr) minmax(0, 3.5fr);
+    gap: 12px;
+    align-items: stretch;
+}
+
+.roflux-showcase-grid > .roflux-showcase-decal-section {
+    grid-column: 1 / -1;
+}
+
+.roflux-showcase-decal-card {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px;
+    min-height: 0;
+    max-height: none !important;
+}
+
+.roflux-showcase-grid .roflux-showcase-decal-card {
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+}
+
+.roflux-showcase-loading-card {
+    min-height: 150px;
+}
+
+.roflux-showcase-loading-thumbnail {
+    width: 220px;
+    min-width: 220px;
+    height: 126px;
+    border-radius: 8px;
+}
+
+.roflux-showcase-loading-group {
+    width: 126px;
+    min-width: 126px;
+    height: 126px;
+    border-radius: 10px;
+}
+
+.roflux-showcase-loading-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+}
+
+.roflux-showcase-loading-line {
+    height: 14px;
+    max-width: 240px;
+    border-radius: 4px;
+}
+
+.roflux-showcase-loading-card.roflux-showcase-decal-card {
+    width: 100%;
+    height: 200px;
+    align-items: stretch;
+}
+
+.roflux-showcase-loading-image {
+    width: min(100%, 720px);
+    height: 100%;
+    border-radius: 8px;
+}
+
+@keyframes roflux-showcase-shimmer {
+    0% {
+        background-position: -400px 0;
+    }
+    100% {
+        background-position: 400px 0;
+    }
+}
+
+.roflux-showcase-content .shimmer {
+    background: linear-gradient(
+        90deg,
+        var(--color-common-shimmer) 25%,
+        rgba(255, 255, 255, 0.12) 50%,
+        var(--color-common-shimmer) 75%
+    );
+    background-size: 800px 100%;
+    animation: roflux-showcase-shimmer 1.4s infinite linear;
+}
+
+.roflux-showcase-decal-image-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    padding: 10px;
+    margin-inline: 0;
+    overflow: hidden;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+}
+
+.roflux-showcase-decal-thumbnail {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: min(720px, 100%) !important;
+    max-height: min(65vh, 405px) !important;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    background: var(--roflux-container-background-color);
+}
+
+.roflux-showcase-decal-input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.roflux-showcase-decal-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.roflux-showcase-grid > .roflux-showcase-section {
+    height: 100%;
+}
+
+.roflux-showcase-heading-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.roflux-showcase-heading-row h2 {
+    margin: 0;
+}
+
+.roflux-showcase-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.roflux-showcase-heading-logo {
+    flex: 0 0 24px;
+    object-fit: contain;
+}
+
+.roflux-showcase-menu-button {
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    display: grid !important;
+    place-items: center;
+    position: relative;
+    line-height: 0;
+}
+
+.roflux-showcase-more-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.roflux-showcase-more-icon span {
+    width: 3px;
+    height: 3px;
+    flex: 0 0 3px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.roflux-showcase-game {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--roflux-container-background-color);
+    overflow: hidden;
+}
+
+.roflux-showcase-grid .roflux-showcase-game {
+    height: 100%;
+    min-height: 150px;
+    max-height: 150px;
+    box-sizing: border-box;
+}
+
+.roflux-showcase-empty {
+    flex-direction: column;
+    min-height: 150px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.roflux-showcase-empty p {
+    margin: 0;
+}
+
+.roflux-showcase-empty .roflux-showcase-search {
+    width: min(320px, 100%);
+}
+
+.roflux-showcase-group-card {
+    min-height: 150px;
+}
+
+.roflux-showcase-group-card .roflux-showcase-game-details {
+    gap: 0;
+}
+
+.roflux-showcase-group-icon {
+    width: 126px !important;
+    height: 126px !important;
+    flex: 0 0 126px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.roflux-showcase-group-icon-link {
+    display: block;
+    flex: 0 0 126px;
+    align-self: stretch;
+}
+
+.roflux-showcase-group-card .verified-badge-icon-experience-creator {
+    width: 18px;
+    height: 18px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.roflux-showcase-owner {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.roflux-showcase-owner .text-name {
+    max-width: 180px;
+}
+
+.roflux-showcase-owner .verified-badge-icon-experience-creator {
+    margin-left: 0;
+}
+
+.roflux-showcase-game-thumbnail {
+    flex: 0 0 220px;
+    height: 100% !important;
+    min-height: 124px;
+    object-fit: contain;
+    background: var(--roflux-container-background-color);
+    border-radius: 8px;
+}
+
+.roflux-showcase-thumbnail-link {
+    display: flex;
+    flex: 0 0 220px;
+    align-self: stretch;
+}
+
+.roflux-showcase-game-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.roflux-showcase-creator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.roflux-showcase-creator .text-name {
+    max-width: 240px;
+}
+
+.roflux-showcase-creator .verified-badge-icon-experience-creator {
+    width: 18px !important;
+    height: 18px !important;
+    object-fit: contain;
+}
+
+.roflux-showcase-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.roflux-showcase-title-link:hover {
+    text-decoration: underline;
+}
+
+.roflux-showcase-game-details .play-game-button {
+    align-self: stretch;
+    width: 100%;
+    height: 40px;
+    margin-top: 0;
+}
+
+.roflux-showcase-game-details h3 {
+    margin: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.roflux-showcase-maturity {
+    margin: -1px 0 0;
+    color: var(--roflux-secondary-text-color) !important;
+}
+
+.roflux-showcase-search {
+    width: 320px;
+    max-width: 100%;
+}
+
+.roflux-showcase-options-dropdown {
+    min-width: 344px !important;
+}
+
+@media (max-width: 600px) {
+    .roflux-showcase-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .roflux-showcase-grid > .roflux-showcase-decal-section {
+        grid-column: auto;
+    }
+
+    .roflux-showcase-decal-image-frame {
+        width: 100%;
+    }
+
+    .roflux-showcase-game {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .roflux-showcase-game-thumbnail {
+        flex-basis: auto;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+    }
+}

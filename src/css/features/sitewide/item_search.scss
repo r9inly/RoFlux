@@ -1,0 +1,62 @@
+.roflux-item-search-thumb {
+    display: block;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+.roflux-item-search-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.roflux-item-search-name {
+    overflow: hidden;
+    color: var(--roflux-main-text-color);
+    font-size: 16px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.roflux-item-search-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: var(--roflux-secondary-text-color);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.roflux-item-search-acronym {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background-color: var(--roflux-container-background-color);
+    color: var(--roflux-main-text-color);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.roflux-item-search-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.roflux-item-search-amount {
+    color: var(--roflux-main-text-color);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}

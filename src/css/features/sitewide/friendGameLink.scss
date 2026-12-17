@@ -1,0 +1,19 @@
+.roflux-friend-game-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.roflux-friend-game-thumbnail-link {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.roflux-friend-game-name-link {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}

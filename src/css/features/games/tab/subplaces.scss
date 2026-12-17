@@ -1,0 +1,84 @@
+.roflux-subplaces-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.roflux-subplace-card {
+    justify-self: center;
+    width: 150px;
+    height: 240px !important;
+
+    .game-card-link {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        text-decoration: none;
+    }
+
+    .game-card-thumb-container {
+        width: 150px;
+        height: 150px;
+        border-radius: 8px;
+        margin-bottom: 5px;
+        background-color: var(--roflux-secondary-text-color);
+    }
+
+    .game-card-thumb {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+    }
+
+    .game-card-name {
+        font-weight: 500;
+        font-size: 16px;
+        width: 150px;
+        color: var(--roflux-main-text-color);
+        white-space: normal;
+        word-wrap: break-word;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    p {
+        color: var(--roflux-main-text-color);
+    }
+
+    .root-place-label {
+        font-size: 13px;
+        color: var(--roflux-secondary-text-color);
+        margin-top: 4px;
+    }
+}
+
+.roflux-load-more-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.roflux-load-more-btn {
+    display: none;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 768px;
+    background-color: var(--roflux-container-background-color);
+    color: var(--roflux-main-text-color);
+}
+
+.roflux-subplaces-search-wrapper {
+    margin-bottom: 16px;
+}
+
+#subplaces-content-pane .roflux-filters-container {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#subplaces-content-pane .roflux-filter-section,
+#subplaces-content-pane .roflux-filter-section .roflux-dropdown-container {
+    width: 100%;
+}

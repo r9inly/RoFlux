@@ -1,0 +1,309 @@
+.roflux-themes-page {
+    min-height: calc(100vh - 40px);
+    box-sizing: border-box;
+    padding: 28px;
+    background: var(--roflux-main-background-color);
+    color: var(--roflux-main-text-color);
+}
+
+.roflux-themes-header {
+    max-width: 1120px;
+    margin: 0 auto 22px;
+
+    h1 {
+        margin: 0 0 6px;
+        color: var(--roflux-main-text-color);
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.15;
+    }
+
+    p {
+        max-width: 620px;
+        margin: 0;
+        color: var(--roflux-secondary-text-color);
+        font-size: 14px;
+        line-height: 1.45;
+    }
+}
+
+.roflux-themes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    gap: 16px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.roflux-themes-grid[hidden] {
+    display: none;
+}
+
+.roflux-themes-tabs {
+    display: flex;
+    justify-content: flex-start;
+    max-width: 1120px;
+    margin: 0 auto 16px;
+}
+
+.roflux-themes-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--roflux-border-color);
+    border-radius: 8px;
+    color: var(--roflux-secondary-text-color);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.roflux-theme-card {
+    display: grid;
+    grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--roflux-border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--roflux-main-text-color);
+}
+
+.roflux-theme-card-selected {
+    border-color: var(--roflux-playbutton-color);
+    box-shadow: 0 0 0 1px var(--roflux-playbutton-color);
+}
+
+.roflux-themes-preview {
+    overflow: hidden;
+    border: 1px solid var(--roflux-theme-preview-borderColor);
+    border-radius: 7px;
+    background: var(--roflux-theme-preview-surface0);
+    color: var(--roflux-theme-preview-mainText);
+    aspect-ratio: 16 / 11;
+}
+
+.roflux-themes-preview-topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--roflux-theme-preview-surface100);
+    border-bottom: 1px solid var(--roflux-theme-preview-borderColor);
+}
+
+.roflux-themes-preview-dots {
+    display: flex;
+    gap: 4px;
+
+    span {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--roflux-theme-preview-surface300);
+    }
+}
+
+.roflux-themes-preview-title {
+    min-width: 0;
+    color: var(--roflux-theme-preview-secondaryText);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.roflux-themes-preview-body {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    min-height: calc(100% - 24px);
+}
+
+.roflux-themes-preview-sidebar {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    padding: 10px 8px;
+    background: var(--roflux-theme-preview-surface100);
+    border-right: 1px solid var(--roflux-theme-preview-borderColor);
+}
+
+.roflux-themes-preview-nav-item {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--roflux-theme-preview-surface300);
+}
+
+.roflux-themes-preview-content {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    background: var(--roflux-theme-preview-surface0);
+}
+
+.roflux-themes-preview-hero {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--roflux-theme-preview-surface200);
+}
+
+.roflux-themes-preview-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--roflux-theme-preview-surface300);
+}
+
+.roflux-themes-preview-hero-text {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+
+    span {
+        height: 7px;
+        border-radius: 999px;
+        background: var(--roflux-theme-preview-mainText);
+    }
+
+    span:last-child {
+        width: 68%;
+        background: var(--roflux-theme-preview-secondaryText);
+    }
+}
+
+.roflux-themes-preview-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--roflux-theme-preview-playButton);
+    color: #fff;
+    line-height: 0;
+}
+
+.roflux-themes-preview-play .icon-common-play {
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 2px;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 11px solid currentColor;
+}
+
+.roflux-themes-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.roflux-themes-preview-tile {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 1;
+    padding: 6px;
+    border-radius: 5px;
+    background: var(--roflux-theme-preview-surface200);
+
+    span {
+        display: block;
+        width: 72%;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--roflux-theme-preview-secondaryText);
+    }
+}
+
+.roflux-theme-card-details {
+    display: grid;
+    gap: 12px;
+}
+
+.roflux-theme-card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.roflux-theme-card-title-group {
+    min-width: 0;
+
+    h2 {
+        margin: 0 0 3px;
+        color: var(--roflux-main-text-color);
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    p {
+        margin: 0;
+        color: var(--roflux-secondary-text-color);
+        font-size: 12px;
+        line-height: 1.3;
+    }
+}
+
+.roflux-theme-card-action {
+    flex-shrink: 0;
+    border-color: var(--roflux-playbutton-color) !important;
+    background-color: var(--roflux-playbutton-color) !important;
+    color: var(--roflux-main-text-color) !important;
+}
+
+.roflux-theme-card-action:hover,
+.roflux-theme-card-action:focus {
+    border-color: var(--roflux-playbutton-color) !important;
+    background-color: var(--roflux-playbutton-color) !important;
+    color: var(--roflux-main-text-color) !important;
+}
+
+.roflux-theme-card-edit-action {
+    justify-self: start;
+}
+
+.roflux-themes-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.roflux-themes-swatch {
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgb(127 127 127 / 35%);
+    border-radius: 5px;
+}
+
+@media (max-width: 640px) {
+    .roflux-themes-page {
+        padding: 18px 12px;
+    }
+
+    .roflux-themes-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .roflux-theme-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .roflux-theme-card-title-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .roflux-theme-card-action {
+        width: 100%;
+    }
+}

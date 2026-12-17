@@ -1,0 +1,71 @@
+.roflux-dropdown-container {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0;
+}
+.roflux-dropdown-trigger .roflux-dropdown-chevron {
+    transition: transform 0.2s ease !important;
+}
+.roflux-dropdown-trigger[data-state='open'] .roflux-dropdown-chevron {
+    transform: rotate(180deg);
+}
+.roflux-dropdown-panel {
+    cursor: default;
+}
+
+.roflux-no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.roflux-no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.roflux-dropdown-item[data-selected='true'].highlight-enabled {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-left: 3px solid var(--roflux-play-button-color);
+}
+
+
+
+.roflux-dropdown-item:enabled:hover > [role='presentation'] {
+    background-color: var(--color-surface-300) !important;
+}
+.roflux-dropdown-item > [role='presentation'] {
+    z-index: 0;
+    pointer-events: none;
+}
+.roflux-dropdown-item > :not([role='presentation']) {
+    position: relative;
+    z-index: 1;
+}
+.roflux-dropdown-item:enabled:hover,
+.roflux-dropdown-item:enabled:hover *:not([role='presentation']),
+.roflux-dropdown-item:enabled:hover .content-emphasis,
+.roflux-dropdown-item:enabled:hover .foundation-web-menu-item-title {
+    color: var(--color-content-emphasis) !important;
+}
+
+.roflux-dropdown-item:hover .content-secondary {
+    color: var(--color-content-secondary) !important;
+}
+
+.roflux-dropdown-item:disabled, .roflux-dropdown-item:disabled:hover {
+    & > div > span.content-emphasis {
+        color: var(--color-content-muted) !important;
+    }
+    cursor: not-allowed;
+    color: var(--color-content-muted) !important;
+    background-color: var(--color-none) !important;
+
+}
+
+.roflux-text-clamp-2 {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal !important;
+    word-break: break-word;
+}
