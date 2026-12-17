@@ -108,16 +108,18 @@ const CREDITS_USER_IDS = [
 ];
 let REGIONS = {};
 
-const DONATOR_PERKS_UNIVERSE_ID = '9452973012';
+const DONATOR_PERKS_UNIVERSE_ID = '6636123928';
 const DONATOR_PERKS_GAME_URL =
     'https://www.roblox.com/games/store-section/' + DONATOR_PERKS_UNIVERSE_ID;
 const DONATOR_PERKS_FALLBACK_ONSALE_URL =
     'https://github.com/r9inly/RoFlux';
 const CUSTOM_PROFILE_BADGE_ITEM_URL =
-    'https://www.roblox.com/catalog/82011134345292/4000';
+    'https://www.roblox.com/game-pass/2128964370/Custom-Profile';
 const GITHUB_SPONSORS_URL = 'https://github.com/r9inly/RoFlux';
-const GITHUB_SPONSOR_BADGE_IMAGE_URL =
-    '';
+// RoFlux's own GitHub Sponsor badge: pink-to-violet tile with a white heart.
+const GITHUB_SPONSOR_BADGE_IMAGE_URL = `data:image/svg+xml,${encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fb5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g)"/><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#s)"/><rect x="4.75" y="4.75" width="54.5" height="54.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M32 46.5 19.6 34.4a8.2 8.2 0 0 1 11.6-11.6l.8.8.8-.8a8.2 8.2 0 0 1 11.6 11.6Z" fill="#fff"/></svg>',
+)}`;
 const GITHUB_SPONSOR_TRANSPARENT_PIXEL =
     'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
 const CUSTOM_PROFILE_BADGE_CONFIRMATION_COOLDOWN_SECONDS = 5;
@@ -1653,11 +1655,11 @@ function getDonatorPerksComparisonHtml(themeColors) {
                 ${[1, 2, 3]
                     .map(
                         (tier) => `
-                            <div id="donator-tier-${tier}-header" class="roflux-donator-tier-heading">
+                            <div id="donator-tier-${tier}-header" class="roflux-donator-tier-heading" data-tier="${tier}">
                                 <img ${getBadgeAssetAttribute(`donator_${tier}`)} src="${BADGE_CONFIG[`donator_${tier}`].icon}" alt="" style="${getBadgeStyle(`donator_${tier}`)}" />
                                 <div class="roflux-donator-tier-copy">
                                     <h4>${ts(`settings.donatorPerks.tier${tier}`)}</h4>
-                                    <span class="roflux-donator-tier-price" data-tier="${tier}" style="display: block; margin-top: 4px; color: var(--roflux-main-text-color); font-size: 12px; font-weight: 600;">${ts(
+                                    <span class="roflux-donator-tier-price" data-tier="${tier}">${ts(
                                         `settings.donatorPerks.tier${tier}Desc`,
                                     )
                                         .replace(/<[^>]*>/g, '')
@@ -1689,66 +1691,53 @@ function getDonatorPerksHtml() {
     const themeColors = THEME_CONFIG[theme] || THEME_CONFIG.dark;
 
     return `
-    <div style="padding: 8px;">
-        <h2 style="margin-bottom: 10px; color: var(--roflux-main-text-color) !important;">${ts('settings.donatorPerks.title')}</h2>
-        <p>${ts('settings.donatorPerks.subtitle')}</p>
-
-        <div style="margin-top: 15px; font-size: 13px; color: var(--roflux-secondary-text-color);">
-            ${parseMarkdown(ts('settings.donatorPerks.note'), themeColors)}
-        </div>
-
-        <div style="margin-top: 15px; padding: 15px; background-color: var(--roflux-container-background-color, rgba(0,0,0,0.1)); border-radius: 8px; border: 1px solid var(--roflux-border-color, rgba(128,128,128,0.2)); display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap;">
-            <div style="min-width: 220px; flex: 1; display: flex; align-items: center; gap: 14px;">
-                <img data-roflux-asset="rofluxIcon" src="${assets.rofluxIcon}" alt="" style="width: 52px; height: 52px; flex-shrink: 0;" />
-                <div>
-                    <h3 style="color: var(--roflux-main-text-color); margin: 0 0 5px 0; font-size: 18px;">${ui('donation.supportTitle')}</h3>
-                    <p style="color: var(--roflux-secondary-text-color); margin: 0; font-size: 14px;">${ui('donation.supportDescription')}</p>
-                </div>
-            </div>
-            <div style="flex-shrink: 0;">
-                <div id="roflux-donator-perks-donation-button-holder"></div>
+    <div class="roflux-perks">
+        <div class="roflux-perks-hero roflux-shine-idle">
+            <h2 class="roflux-perks-title">${ts('settings.donatorPerks.title')}</h2>
+            <p class="roflux-perks-subtitle">${ts('settings.donatorPerks.subtitle')}</p>
+            <div class="roflux-perks-note">
+                ${parseMarkdown(ts('settings.donatorPerks.note'), themeColors)}
             </div>
         </div>
 
-        <div style="margin-top: 10px; padding: 15px; background-color: var(--roflux-container-background-color, rgba(0,0,0,0.1)); border-radius: 8px; border: 1px solid var(--roflux-border-color, rgba(128,128,128,0.2)); display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap;">
-            <div style="min-width: 220px; flex: 1; display: flex; align-items: center; gap: 14px;">
-                <div id="roflux-custom-profile-badge-icon-holder" aria-label="${ui('profileBadge.iconLabel')}"></div>
-                <div>
-                    <h3 style="color: var(--roflux-main-text-color); margin: 0 0 5px 0; font-size: 18px;">${ui('profileBadge.title')}</h3>
-                    <p style="color: var(--roflux-secondary-text-color); margin: 0; font-size: 14px;">${ui('profileBadge.description')}</p>
-                </div>
+        <div class="roflux-perks-actions">
+            <div class="roflux-perks-action">
+                <img class="roflux-perks-action-icon" data-roflux-asset="rofluxIcon" src="${assets.rofluxIcon}" alt="" />
+                <h3 class="roflux-perks-action-title">${ui('donation.supportTitle')}</h3>
+                <p class="roflux-perks-action-text">${ui('donation.supportDescription')}</p>
+                <div class="roflux-perks-action-button" id="roflux-donator-perks-donation-button-holder"></div>
             </div>
-            <div style="flex-shrink: 0;">
-                <div id="roflux-custom-profile-badge-button-holder"></div>
+            <div class="roflux-perks-action">
+                <div class="roflux-perks-action-icon" id="roflux-custom-profile-badge-icon-holder" aria-label="${ui('profileBadge.iconLabel')}"></div>
+                <h3 class="roflux-perks-action-title">${ui('profileBadge.title')}</h3>
+                <p class="roflux-perks-action-text">${ui('profileBadge.description')}</p>
+                <div class="roflux-perks-action-button" id="roflux-custom-profile-badge-button-holder"></div>
             </div>
-        </div>
-
-        <div style="margin-top: 10px; padding: 15px; background-color: var(--roflux-container-background-color, rgba(0,0,0,0.1)); border-radius: 8px; border: 1px solid var(--roflux-border-color, rgba(128,128,128,0.2)); display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap;">
-            <div style="min-width: 220px; flex: 1; display: flex; align-items: center; gap: 14px;">
-                <img src="${GITHUB_SPONSOR_BADGE_IMAGE_URL}" alt="${ui('githubSponsorBadge.title')}" style="width: 52px; height: 52px; object-fit: contain; flex-shrink: 0;" />
-                <div>
-                    <h3 style="color: var(--roflux-main-text-color); margin: 0 0 5px 0; font-size: 18px;">${ui('githubSponsorBadge.title')}</h3>
-                    <p style="color: var(--roflux-secondary-text-color); margin: 0; font-size: 14px;">${ui('githubSponsorBadge.description')}</p>
-                </div>
+            <div class="roflux-perks-action">
+                <img class="roflux-perks-action-icon" src="${GITHUB_SPONSOR_BADGE_IMAGE_URL}" alt="${ui('githubSponsorBadge.title')}" />
+                <h3 class="roflux-perks-action-title">${ui('githubSponsorBadge.title')}</h3>
+                <p class="roflux-perks-action-text">${ui('githubSponsorBadge.description')}</p>
             </div>
         </div>
 
-        <div style="margin-top: 10px;">
-            <h3 style="color: var(--roflux-main-text-color); margin-bottom: 10px; font-size: 18px;">${ts('settings.donatorPerks.perkTiers')}</h3>
+        <div class="roflux-perks-section">
+            <h3 class="roflux-perks-section-title">${ts('settings.donatorPerks.perkTiers')}</h3>
             ${getDonatorPerksComparisonHtml(themeColors)}
         </div>
 
-        <div style="margin-top: 25px;">
+        <div class="roflux-perks-section roflux-perks-card">
             <div class="roflux-github-sponsors-section">
                 <h3 class="roflux-donator-section-heading roflux-github-sponsors-heading">
                     <a class="roflux-github-sponsors-link" href="${GITHUB_SPONSORS_URL}" target="_blank" rel="noopener noreferrer">${ui('donation.githubSponsors')}</a>
                     <img class="roflux-github-sponsors-blush" src="${assets.blush}" alt="" aria-hidden="true" />
-
                 </h3>
                 <div id="roflux-github-sponsors" aria-label="${ui('donation.githubSponsors')}"></div>
             </div>
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-                <h3 style="color: var(--roflux-main-text-color); margin: 0; font-size: 18px;">${ui('donation.topDonators')}</h3>
+        </div>
+
+        <div class="roflux-perks-section roflux-perks-card">
+            <div class="roflux-perks-section-header">
+                <h3 class="roflux-perks-section-title">${ui('donation.topDonators')}</h3>
                 <div id="roflux-anon-toggle-container"></div>
             </div>
             <div id="roflux-top-donators"></div>

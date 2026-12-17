@@ -66,13 +66,20 @@ export async function handleAdmin(request, env, path) {
         const userId = positiveInt(body.user_id);
         const badge = String(body.badge || '').slice(0, 40);
         if (!userId || !/^[a-z0-9_]+$/.test(badge)) return fail('user_id and badge are required.');
+        // Optional https image for the badge (custom badges), shown on profiles
+        const image = body.image ? String(body.image).slice(0, 400) : '';
+        if (image && !/^https:\/\/[^\s"'<>]+$/.test(image)) return fail('image must be an https URL.');
         if (body.grant === false)
             await env.DB.prepare('DELETE FROM user_badges WHERE user_id = ?1 AND badge = ?2').bind(userId, badge).run();
         else
             await env.DB.prepare('INSERT OR IGNORE INTO user_badges (user_id, badge, visible) VALUES (?1, ?2, 1)')
                 .bind(userId, badge)
                 .run();
-        return ok({ user_id: userId, badge, granted: body.grant !== false });
+        if (image)
+            await env.DB.prepare('INSERT INTO badge_images (badge, image) VALUES (?1, ?2) ON CONFLICT(badge) DO UPDATE SET image = excluded.image')
+                .bind(badge, image)
+                .run();
+        return ok({ user_id: userId, badge, granted: body.grant !== false, image: image || null });
     }
 
     if (method === 'POST' && path === '/v1/admin/items') {

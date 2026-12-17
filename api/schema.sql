@@ -45,6 +45,12 @@ CREATE TABLE IF NOT EXISTS user_badges (
     PRIMARY KEY (user_id, badge)
 );
 
+-- Image shown for a badge on profiles (custom badges; donator badges have defaults).
+CREATE TABLE IF NOT EXISTS badge_images (
+    badge TEXT PRIMARY KEY,
+    image TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS owned_items (
     user_id INTEGER NOT NULL,
     kind    TEXT NOT NULL,              -- 'border' | 'bert' | 'gamepass'

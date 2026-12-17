@@ -288,7 +288,7 @@ export const BADGE_CONFIG = {
         iconAssetName: 'donatorTier1Icon',
         tooltip:
             "Donated any amount of Robux to help Support RoFlux's development.",
-        url: 'https://www.roblox.com/games/store-section/9452973012',
+        url: 'https://www.roblox.com/games/store-section/6636123928',
         oldLogoStyleName: 'donator_1',
     },
     donator_2: {
@@ -297,7 +297,7 @@ export const BADGE_CONFIG = {
         iconAssetName: 'donatorTier2Icon',
         tooltip:
             "Donated 200 or more Robux to help Support RoFlux's development.",
-        url: 'https://www.roblox.com/games/store-section/9452973012',
+        url: 'https://www.roblox.com/games/store-section/6636123928',
         oldLogoStyleName: 'donator_2',
     },
     donator_3: {
@@ -306,7 +306,7 @@ export const BADGE_CONFIG = {
         iconAssetName: 'donatorTier3Icon',
         tooltip:
             "Donated 500 or more Robux to help Support RoFlux's development.",
-        url: 'https://www.roblox.com/games/store-section/9452973012',
+        url: 'https://www.roblox.com/games/store-section/6636123928',
         oldLogoStyleName: 'donator_3',
     },
 };

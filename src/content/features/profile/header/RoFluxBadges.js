@@ -298,7 +298,7 @@ function addFloatingSparkles(iconContainer) {
             height: config.size,
             background: 'currentColor',
             border: '1px solid color-mix(in srgb, currentColor 55%, white)',
-            boxShadow: '0 0 5px currentColor',
+            boxShadow: '0 0 6px currentColor, 0 0 12px currentColor',
             pointerEvents: 'none',
             zIndex: '3',
             animation: `roflux-badge-sparkle-float 2.2s ease-in-out ${config.delay} infinite`,
@@ -469,20 +469,6 @@ function createTextHeaderBadge(parentContainer, badgeName) {
     badgeElement.textContent = badgeName.replace(/_/g, ' ');
     badgeElement.className = 'roflux-text-badge';
 
-    Object.assign(badgeElement.style, {
-        backgroundColor: 'var(--surface-neutral-tertiary)',
-        color: 'var(--text-default)',
-        padding: '2px 8px',
-        borderRadius: '12px',
-        fontSize: '12px',
-        fontWeight: '500',
-        marginLeft: '8px',
-        verticalAlign: 'middle',
-        cursor: 'default',
-        textTransform: 'capitalize',
-        opacity: '1',
-        border: 'none',
-    });
 
     parentContainer.appendChild(badgeElement);
 }

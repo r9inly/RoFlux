@@ -1391,7 +1391,8 @@ body.roflux-settings-page {
 }
 
 // The Info tab draws its own cards, so drop the generic card around it
-body.roflux-settings-page #info-credits-background-wrapper:has(> .roflux-info) {
+body.roflux-settings-page #info-credits-background-wrapper:has(> .roflux-info),
+body.roflux-settings-page #info-credits-background-wrapper:has(> .roflux-perks) {
     padding: 0 !important;
     border: 0 !important;
     background: transparent !important;

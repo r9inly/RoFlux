@@ -309,7 +309,7 @@ export const syncDonatorTier = async ({ force = false } = {}) => {
     const now = Date.now();
     const currentHref = window.location.href;
     const currentPath = window.location.pathname;
-    const storePageUrl = 'store-section/9452973012';
+    const storePageUrl = 'store-section/6636123928';
     const currentUserId = await getAuthenticatedUserId();
 
     if (!currentUserId) {

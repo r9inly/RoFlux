@@ -262,4 +262,334 @@
             min-width: 560px;
         }
     }
+
+    // ---- RoFlux layout -------------------------------------------------
+    --perks-line: color-mix(
+        in srgb,
+        var(--roflux-main-text-color) 11%,
+        transparent
+    );
+    --perks-line-strong: color-mix(
+        in srgb,
+        var(--roflux-main-text-color) 22%,
+        transparent
+    );
+    --perks-soft: color-mix(
+        in srgb,
+        var(--roflux-main-text-color) 4%,
+        transparent
+    );
+
+    .roflux-perks {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 8px 0;
+        color: var(--roflux-main-text-color);
+    }
+
+    .roflux-perks-hero {
+        padding: 22px 24px;
+        border: 1px solid var(--perks-line);
+        border-radius: 18px;
+        background-color: var(--perks-soft);
+    }
+
+    .roflux-perks-title {
+        margin: 0 0 6px;
+        color: var(--roflux-main-text-color) !important;
+        font-size: 26px;
+        font-weight: 800;
+    }
+
+    .roflux-perks-subtitle {
+        margin: 0;
+        color: var(--roflux-secondary-text-color);
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .roflux-perks-note {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--perks-line);
+        color: var(--roflux-secondary-text-color);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .roflux-perks-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+
+        @media (max-width: 860px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .roflux-perks-action {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 18px;
+        border: 1px solid var(--perks-line);
+        border-radius: 16px;
+        transition:
+            border-color 0.15s ease,
+            box-shadow 0.2s ease,
+            transform 0.15s ease;
+
+        &:hover {
+            border-color: var(--perks-line-strong);
+            box-shadow: 0 0 20px
+                color-mix(
+                    in srgb,
+                    var(--roflux-main-text-color) 9%,
+                    transparent
+                );
+            transform: translateY(-2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &:hover {
+                transform: none;
+            }
+        }
+    }
+
+    .roflux-perks-action-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        object-fit: contain;
+        filter: drop-shadow(
+            0 0 10px
+                color-mix(
+                    in srgb,
+                    var(--roflux-main-text-color) 18%,
+                    transparent
+                )
+        );
+    }
+
+    .roflux-perks-action-title {
+        margin: 4px 0 0;
+        color: var(--roflux-main-text-color);
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .roflux-perks-action-text {
+        flex: 1;
+        margin: 0;
+        color: var(--roflux-secondary-text-color);
+        font-size: 13.5px;
+        line-height: 1.5;
+    }
+
+    .roflux-perks-action-button:not(:empty) {
+        margin-top: 6px;
+    }
+
+    .roflux-perks-section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .roflux-perks-card {
+        padding: 18px;
+        border: 1px solid var(--perks-line);
+        border-radius: 16px;
+
+        .roflux-github-sponsors-section {
+            margin-bottom: 0;
+        }
+    }
+
+    .roflux-perks-section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .roflux-perks-section-title,
+    .roflux-donator-section-heading {
+        margin: 0;
+        color: var(--roflux-main-text-color);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    // Tier cards
+    .roflux-donator-tier-summary {
+        gap: 12px;
+    }
+
+    .roflux-donator-tier-heading {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 22px 16px 18px;
+        border: 1px solid var(--perks-line);
+        border-radius: 16px;
+        background-color: var(--perks-soft);
+        text-align: center;
+        transition:
+            box-shadow 0.2s ease,
+            transform 0.15s ease;
+
+        img {
+            width: 56px;
+            height: 56px;
+            filter: drop-shadow(
+                0 0 12px
+                    color-mix(
+                        in srgb,
+                        var(--roflux-main-text-color) 25%,
+                        transparent
+                    )
+            );
+        }
+
+        h4 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 22px
+                color-mix(
+                    in srgb,
+                    var(--roflux-main-text-color) 10%,
+                    transparent
+                );
+        }
+
+        &[data-tier='3'] {
+            border-color: var(--roflux-accent);
+            box-shadow:
+                0 0 0 1px var(--roflux-accent),
+                0 0 26px
+                    color-mix(
+                        in srgb,
+                        var(--roflux-main-text-color) 16%,
+                        transparent
+                    );
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &:hover {
+                transform: none;
+            }
+        }
+    }
+
+    .roflux-donator-tier-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .roflux-donator-tier-price {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 4px 12px;
+        border: 1px solid var(--perks-line);
+        border-radius: 999px;
+        color: var(--roflux-main-text-color);
+        font-size: 12.5px;
+        font-weight: 700;
+    }
+
+    .roflux-donator-current-tier-pill {
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        background-color: var(--roflux-accent);
+        color: var(--roflux-accent-contrast);
+        box-shadow: 0 0 14px
+            color-mix(in srgb, var(--roflux-main-text-color) 30%, transparent);
+    }
+
+    // Perks table
+    .roflux-donator-perks-table-wrap {
+        border: 1px solid var(--perks-line);
+        border-radius: 16px;
+        background-color: transparent;
+    }
+
+    .roflux-donator-perks-table thead th {
+        background-color: var(--roflux-container-background-color);
+        border-bottom: 1px solid var(--perks-line-strong);
+        font-size: 13px;
+    }
+
+    .roflux-donator-perks-table th,
+    .roflux-donator-perks-table td {
+        padding: 13px 14px;
+        border-bottom-color: var(--perks-line);
+    }
+
+    .roflux-donator-perks-table tbody tr:nth-child(even) {
+        background-color: var(--perks-soft);
+    }
+
+    .roflux-donator-perks-table tbody tr:hover {
+        background-color: color-mix(
+            in srgb,
+            var(--roflux-main-text-color) 7%,
+            transparent
+        );
+    }
+
+    .roflux-donator-perk-status-icon-included {
+        color: var(--roflux-accent);
+        filter: drop-shadow(
+            0 0 6px
+                color-mix(
+                    in srgb,
+                    var(--roflux-main-text-color) 35%,
+                    transparent
+                )
+        );
+    }
+
+    .roflux-donator-perk-status-icon-not-included {
+        color: var(--roflux-secondary-text-color);
+        opacity: 0.45;
+    }
+
+    // Sponsors grid
+    .roflux-github-sponsor-avatar {
+        box-shadow: 0 0 0 1px var(--perks-line);
+        transition:
+            box-shadow 0.2s ease,
+            transform 0.15s ease;
+    }
+
+    .roflux-github-sponsor-link:hover .roflux-github-sponsor-avatar {
+        transform: scale(1.06);
+        box-shadow:
+            0 0 0 1px var(--perks-line-strong),
+            0 0 14px
+                color-mix(
+                    in srgb,
+                    var(--roflux-main-text-color) 18%,
+                    transparent
+                );
+    }
 }

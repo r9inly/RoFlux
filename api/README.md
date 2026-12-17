@@ -65,6 +65,10 @@ curl -X POST $API/v1/admin/moderators -H "X-Admin-Key: $KEY" -H "Content-Type: a
 # Give someone a badge (donator_1, donator_2, donator_3, legacy_donator)
 curl -X POST $API/v1/admin/badges -H "X-Admin-Key: $KEY" -H "Content-Type: application/json" -d '{"user_id":123,"badge":"donator_3"}'
 
+# Custom profile badge (sold as the 4,000 Robux "Custom Profile" pass): pick a
+# name (lowercase, underscores) and an https image link; it shows on their profile
+curl -X POST $API/v1/admin/badges -H "X-Admin-Key: $KEY" -H "Content-Type: application/json" -d '{"user_id":123,"badge":"custom_name","image":"https://example.com/badge.webp"}'
+
 # Replace a config document: borders, berts, settings_locks, underrated_games, filter_words, status_page
 curl -X PUT $API/v1/admin/config/filter_words -H "X-Admin-Key: $KEY" -H "Content-Type: application/json" -d '{"value":["word1","word2"]}'
 

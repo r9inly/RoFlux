@@ -57,6 +57,15 @@ const BADGE_KEYS = ['donator_1', 'donator_2', 'donator_3', 'legacy_donator'];
 const perksForEveryone = (env) =>
     String(env.PERKS_FOR_EVERYONE ?? 'true').toLowerCase() === 'true';
 
+// Default artwork for donator badges (served from the repo through jsDelivr).
+const BADGE_ASSETS = 'https://cdn.jsdelivr.net/gh/r9inly/RoFlux@main/public/Assets/DonatorTiers';
+const DEFAULT_BADGE_IMAGES = {
+    donator_1: `${BADGE_ASSETS}/Bronze.png`,
+    donator_2: `${BADGE_ASSETS}/Silver.png`,
+    donator_3: `${BADGE_ASSETS}/Gold.png`,
+    legacy_donator: `${BADGE_ASSETS}/Diamond.png`,
+};
+
 async function readSettings(env, userIds) {
     if (!userIds.length) return new Map();
     const placeholders = userIds.map((_, i) => `?${i + 1}`).join(',');
@@ -67,6 +76,21 @@ async function readSettings(env, userIds) {
         .all();
     const map = new Map(userIds.map((id) => [id, {}]));
     for (const row of results) map.get(row.user_id)[row.key] = row.value;
+
+    // Visible badges with their images, so other RoFlux users see them on profiles
+    const { results: badgeRows } = await env.DB.prepare(
+        `SELECT b.user_id, b.badge, i.image FROM user_badges b
+         LEFT JOIN badge_images i ON i.badge = b.badge
+         WHERE b.visible = 1 AND b.user_id IN (${placeholders})`,
+    )
+        .bind(...userIds)
+        .all();
+    for (const row of badgeRows) {
+        const image = row.image || DEFAULT_BADGE_IMAGES[row.badge];
+        if (!image) continue;
+        const settings = map.get(row.user_id);
+        settings.__badges = { ...(settings.__badges || {}), [row.badge]: image };
+    }
     return map;
 }
 
@@ -77,6 +101,7 @@ function publicView(settings) {
     }
     if (out.environment !== undefined) out.environment = Number(out.environment) || 1;
     if (out.hide_views !== undefined) out.hide_views = out.hide_views === 'true';
+    if (settings.__badges) out.badges = settings.__badges;
     return out;
 }
 
@@ -84,7 +109,9 @@ function publicView(settings) {
 export async function getOwnSettings(env, user) {
     const map = await readSettings(env, [user.userId]);
     const settings = map.get(user.userId);
-    const out = { ...settings, environment: Number(settings.environment) || 1 };
+    const { __badges, ...rest } = settings;
+    const out = { ...rest, environment: Number(settings.environment) || 1 };
+    if (__badges) out.badges = __badges;
     for (const key of ['hide_views', 'anonymous_leaderboard', 'public_playtime']) {
         if (out[key] !== undefined) out[key] = out[key] === 'true';
     }
