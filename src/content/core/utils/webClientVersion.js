@@ -1,5 +1,3 @@
-import { callRobloxApiJson } from '../api.js';
-
 const STORAGE_KEY = 'roflux_webClientVersion';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const VERSION_REGEX = /^version-[0-9a-f]{16}$/;
@@ -7,12 +5,15 @@ const VERSION_REGEX = /^version-[0-9a-f]{16}$/;
 let pendingVersion = null;
 
 async function fetchWebClientVersion() {
-    const data = await callRobloxApiJson({
-        subdomain: 'clientsettingscdn',
-        endpoint: '/v2/client-version/WebClientApp',
-        method: 'GET',
-        credentials: 'omit',
-    });
+    // Plain fetch on purpose: callRobloxApi adds Roblox auth headers
+    // (x-bound-auth-token) when signed in, which this public CDN endpoint
+    // rejects, so the version lookup (and every Builder Icon) broke.
+    const response = await fetch(
+        'https://clientsettingscdn.roblox.com/v2/client-version/WebClientApp',
+        { credentials: 'omit' },
+    ); // Verified
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
     const version = data?.clientVersionUpload;
     if (!VERSION_REGEX.test(version)) {
         throw new Error(`Unexpected web client version: ${version}`);
