@@ -5,3 +5,4 @@
 *.rbxm binary
 
 package-lock.json linguist-generated=true
+*.webp binary
