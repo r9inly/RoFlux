@@ -1,0 +1,325 @@
+.roflux-api-docs-shell .swagger-ui,
+.roflux-api-docs-shell .swagger-ui * {
+    color: var(--roflux-main-text-color);
+}
+
+.roflux-api-docs-shell .swagger-ui,
+.roflux-api-docs-shell .swagger-ui .scheme-container,
+.roflux-api-docs-shell .swagger-ui .opblock,
+.roflux-api-docs-shell .swagger-ui .opblock .opblock-section-header,
+.roflux-api-docs-shell .swagger-ui .responses-inner,
+.roflux-api-docs-shell .swagger-ui .model-box,
+.roflux-api-docs-shell .swagger-ui .model,
+.roflux-api-docs-shell .swagger-ui section.models,
+.roflux-api-docs-shell .swagger-ui textarea,
+.roflux-api-docs-shell .swagger-ui input,
+.roflux-api-docs-shell .swagger-ui select {
+    background: var(--roflux-container-background-color);
+}
+
+.roflux-api-docs-shell .swagger-ui .info .title,
+.roflux-api-docs-shell .swagger-ui .info h1,
+.roflux-api-docs-shell .swagger-ui .info h2,
+.roflux-api-docs-shell .swagger-ui .info h3,
+.roflux-api-docs-shell .swagger-ui .info h4,
+.roflux-api-docs-shell .swagger-ui .info h5,
+.roflux-api-docs-shell .swagger-ui .info .base-url,
+.roflux-api-docs-shell .swagger-ui .info p,
+.roflux-api-docs-shell .swagger-ui .info li,
+.roflux-api-docs-shell .swagger-ui .opblock-tag,
+.roflux-api-docs-shell .swagger-ui .opblock-summary-path,
+.roflux-api-docs-shell .swagger-ui .opblock-summary-description,
+.roflux-api-docs-shell .swagger-ui .opblock-description-wrapper p,
+.roflux-api-docs-shell .swagger-ui .opblock-external-docs-wrapper p,
+.roflux-api-docs-shell .swagger-ui .opblock-title_normal p,
+.roflux-api-docs-shell .swagger-ui .markdown p,
+.roflux-api-docs-shell .swagger-ui .markdown li,
+.roflux-api-docs-shell .swagger-ui .renderedMarkdown p,
+.roflux-api-docs-shell .swagger-ui .renderedMarkdown li,
+.roflux-api-docs-shell .swagger-ui .parameter__name,
+.roflux-api-docs-shell .swagger-ui .parameter__type,
+.roflux-api-docs-shell .swagger-ui .parameter__deprecated,
+.roflux-api-docs-shell .swagger-ui .parameter__in,
+.roflux-api-docs-shell .swagger-ui table thead tr td,
+.roflux-api-docs-shell .swagger-ui table thead tr th,
+.roflux-api-docs-shell .swagger-ui table tbody tr td,
+.roflux-api-docs-shell .swagger-ui .response-col_status,
+.roflux-api-docs-shell .swagger-ui .response-col_description,
+.roflux-api-docs-shell .swagger-ui .response-col_links,
+.roflux-api-docs-shell .swagger-ui .responses-header td,
+.roflux-api-docs-shell .swagger-ui .responses-inner h4,
+.roflux-api-docs-shell .swagger-ui .responses-inner h5,
+.roflux-api-docs-shell .swagger-ui .opblock-section-header h4,
+.roflux-api-docs-shell .swagger-ui .servers-title,
+.roflux-api-docs-shell .swagger-ui .schemes-title,
+.roflux-api-docs-shell .swagger-ui .schemes label,
+.roflux-api-docs-shell .swagger-ui label,
+.roflux-api-docs-shell .swagger-ui .model-title,
+.roflux-api-docs-shell .swagger-ui .model .property,
+.roflux-api-docs-shell .swagger-ui .model .prop,
+.roflux-api-docs-shell .swagger-ui .model .prop-name,
+.roflux-api-docs-shell .swagger-ui .model .prop-type,
+.roflux-api-docs-shell .swagger-ui .model-toggle,
+.roflux-api-docs-shell .swagger-ui .tab li,
+.roflux-api-docs-shell .swagger-ui .btn,
+.roflux-api-docs-shell .swagger-ui .btn-group label,
+.roflux-api-docs-shell .swagger-ui textarea,
+.roflux-api-docs-shell .swagger-ui input,
+.roflux-api-docs-shell .swagger-ui select {
+    color: var(--roflux-main-text-color);
+}
+
+.roflux-api-docs-shell .swagger-ui .info small,
+.roflux-api-docs-shell .swagger-ui .opblock-summary-method + span,
+.roflux-api-docs-shell .swagger-ui .parameter__extension,
+.roflux-api-docs-shell .swagger-ui .model .prop-format,
+.roflux-api-docs-shell .swagger-ui .model .prop-enum,
+.roflux-api-docs-shell .swagger-ui .model .property.primitive,
+.roflux-api-docs-shell .swagger-ui .response-col_description__inner div,
+.roflux-api-docs-shell .swagger-ui .response-col_description__inner p {
+    color: var(--roflux-secondary-text-color);
+}
+
+.roflux-api-docs-shell .swagger-ui svg,
+.roflux-api-docs-shell .swagger-ui svg path,
+.roflux-api-docs-shell .swagger-ui .arrow {
+    fill: var(--roflux-main-text-color);
+}
+
+.roflux-api-docs-shell .swagger-ui a,
+.roflux-api-docs-shell .swagger-ui .link {
+    color: var(--roflux-playbutton-color);
+}
+
+.roflux-api-docs-shell .swagger-ui .opblock .opblock-summary-path__deprecated {
+    color: var(--roflux-secondary-text-color);
+}
+
+.roflux-api-docs-shell .swagger-ui .copy-to-clipboard {
+    background-color: var(--roflux-button-background-color);
+}
+
+.roflux-api-docs-shell .swagger-ui .info .title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.roflux-api-docs-shell .swagger-ui .info .title small {
+    display: inline-flex;
+    align-items: center;
+    min-height: 18px;
+    margin: 0;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: #7d8492;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.roflux-api-docs-shell .swagger-ui .info .title small.version-stamp {
+    background: #89bf04;
+    color: #fff;
+}
+
+.roflux-api-docs-shell .swagger-ui .info .title small + small {
+    margin-left: 4px;
+}
+
+.roflux-api-docs-shell .swagger-ui .info .title small pre {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.roflux-api-docs-shell .swagger-ui .info,
+.roflux-api-docs-shell .swagger-ui .scheme-container {
+    margin: 0 0 20px;
+}
+
+.roflux-api-docs-shell .swagger-ui .wrapper {
+    max-width: none;
+    padding: 0;
+}
+
+.roflux-api-docs-shell .swagger-ui .models {
+    border-color: var(--roflux-border-color);
+}
+
+.roflux-api-docs-shell .swagger-ui .opblock-tag {
+    border-bottom-color: var(--roflux-border-color);
+}
+
+.roflux-api-docs-shell .swagger-ui .scheme-container .schemes,
+.roflux-api-docs-shell .swagger-ui .scheme-container .schemes-server-container,
+.roflux-api-docs-shell .swagger-ui .response-control-media-type,
+.roflux-api-docs-shell .swagger-ui .response-control-media-type__accept {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.roflux-api-docs-shell .swagger-ui .servers-title,
+.roflux-api-docs-shell
+    .swagger-ui
+    .scheme-container
+    .schemes
+    > label:first-child {
+    display: none;
+}
+
+.roflux-api-docs-shell .roflux-swagger-dropdown {
+    min-width: 220px;
+}
+
+.roflux-api-docs-shell .roflux-swagger-dropdown .roflux-dropdown-trigger {
+    background: transparent;
+    color: var(--roflux-main-text-color);
+}
+
+.roflux-api-docs-body {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.roflux-api-docs-sidebar {
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 96px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--roflux-border-color);
+    border-radius: 8px;
+    background: var(--roflux-container-background-color);
+}
+
+.roflux-api-docs-search {
+    flex: 0 0 auto;
+}
+
+.roflux-api-docs-list {
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 2px;
+}
+
+.roflux-api-docs-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.roflux-api-docs-group-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 36px;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--roflux-main-text-color);
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.roflux-api-docs-group-header:hover {
+    background-color: var(--roflux-button-background-color);
+}
+
+.roflux-api-docs-group-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.roflux-api-docs-group-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--roflux-button-background-color);
+    color: var(--roflux-secondary-text-color);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.roflux-api-docs-group-arrow {
+    width: 14px;
+    color: var(--roflux-secondary-text-color);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.roflux-api-docs-group-children {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 10px;
+}
+
+.roflux-api-docs-sidebar .roflux-api-docs-nav-item {
+    width: 100%;
+    min-height: 38px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.roflux-api-docs-sidebar .roflux-api-docs-nav-item:hover {
+    background-color: var(--roflux-button-background-color);
+}
+
+.roflux-api-docs-sidebar
+    .roflux-api-docs-nav-item[data-selected='true'].highlight-enabled {
+    background-color: var(--roflux-button-background-color);
+    font-weight: 600;
+}
+
+.roflux-api-docs-sidebar .roflux-api-docs-nav-item .content-emphasis {
+    color: var(--roflux-main-text-color);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.roflux-api-docs-empty {
+    padding: 12px 4px;
+    color: var(--roflux-secondary-text-color);
+    text-align: center;
+}
+
+.roflux-api-docs-swagger {
+    min-width: 0;
+}
+
+@media (max-width: 800px) {
+    .roflux-api-docs-body {
+        grid-template-columns: 1fr;
+    }
+
+    .roflux-api-docs-sidebar {
+        position: static;
+        max-height: 320px;
+    }
+}

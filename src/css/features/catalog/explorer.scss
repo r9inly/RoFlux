@@ -1,0 +1,721 @@
+.roflux-explorer {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    width: 100%;
+    height: 75vh;
+    max-height: 75vh;
+    min-height: 400px;
+    font-family: 'Builder Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: var(--roflux-main-text-color);
+}
+
+.roflux-explorer-tree,
+.roflux-explorer-props,
+.roflux-explorer-preview {
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    background: var(--roflux-main-background-color);
+    color: var(--roflux-main-text-color);
+    border: 1px solid var(--roflux-border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.roflux-explorer-tree,
+.roflux-explorer-props {
+    user-select: none;
+}
+
+.roflux-explorer-tree {
+    flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
+}
+
+.roflux-explorer-props {
+    flex: 1 1 300px;
+    overflow-y: auto;
+}
+
+.roflux-explorer-preview {
+    flex: 2 1 50%;
+    flex-direction: column;
+    min-width: 300px;
+}
+
+.roflux-explorer-tree-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.roflux-explorer-search-container {
+    flex-shrink: 0;
+    padding: 12px;
+    border-bottom: 1px solid var(--roflux-border-color);
+}
+
+.roflux-explorer-search-input {
+    width: 100%;
+}
+
+.roflux-explorer-search-empty,
+.roflux-explorer-props-empty {
+    padding: 16px;
+    color: var(--roflux-gray-text-color);
+    text-align: center;
+}
+
+.roflux-explorer-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+    padding-right: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+        background: var(--roflux-button-background-color);
+    }
+
+    &.selected {
+        background: var(--roflux-container-background-color);
+        color: var(--roflux-main-text-color);
+    }
+
+    &.expanded > .roflux-explorer-toggle {
+        transform: rotate(90deg);
+    }
+}
+
+.roflux-explorer-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--roflux-gray-text-color);
+    transition: transform 0.15s ease;
+}
+
+.roflux-explorer-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.roflux-explorer-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.roflux-explorer-label-match {
+    color: var(--roflux-playbutton-color);
+    font-weight: 600;
+}
+
+.roflux-explorer-count {
+    margin-left: 6px;
+    font-size: 12px;
+    color: var(--roflux-gray-text-color);
+}
+
+.roflux-explorer-vis-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--roflux-gray-text-color);
+    cursor: pointer;
+
+    &:hover {
+        background: var(--roflux-button-background-color);
+        color: var(--roflux-main-text-color);
+    }
+
+    &.hidden-in-preview {
+        opacity: 0.5;
+    }
+}
+
+.roflux-ui-btn.roflux-explorer-action-btn {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.roflux-explorer-props-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--roflux-main-background-color);
+}
+
+.roflux-explorer-props-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--roflux-main-text-color);
+    border-bottom: 1px solid var(--roflux-border-color);
+    word-break: break-word;
+}
+
+.roflux-explorer-props-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.roflux-explorer-prop-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    font-weight: 600;
+    color: var(--roflux-main-text-color);
+    background: var(--roflux-button-background-color);
+    border-bottom: 1px solid var(--roflux-border-color);
+    cursor: pointer;
+
+    &:hover {
+        background: var(--roflux-container-background-color);
+    }
+
+    &.open > .roflux-explorer-prop-group-arrow {
+        transform: rotate(90deg);
+    }
+}
+
+.roflux-explorer-prop-group-arrow {
+    flex-shrink: 0;
+    color: var(--roflux-gray-text-color);
+    transition: transform 0.15s ease;
+}
+
+.roflux-explorer-prop-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 2px 12px 2px 32px;
+    border-bottom: 1px solid var(--roflux-border-color);
+
+    &:hover {
+        background: var(--roflux-button-background-color);
+    }
+}
+
+.roflux-explorer-prop-name {
+    flex: 0 0 42%;
+    color: var(--roflux-gray-text-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.roflux-explorer-prop-value {
+    flex: 1 1 58%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+
+    span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.roflux-explorer-copyable {
+    cursor: text;
+    border-radius: 4px;
+    user-select: text;
+}
+
+.roflux-explorer-color-swatch {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1px solid var(--roflux-border-color);
+}
+
+.roflux-explorer-sequence {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.roflux-explorer-sequence-bar {
+    flex: 1;
+    min-width: 80px;
+    max-width: 150px;
+    height: 18px;
+    border: 1px solid var(--roflux-border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.roflux-explorer-sequence-bar-number {
+    background: var(--roflux-container-background-color);
+}
+
+.roflux-explorer-sequence-count {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--roflux-gray-text-color);
+    white-space: nowrap;
+}
+
+.roflux-explorer-asset-link,
+.roflux-explorer-asset-preview {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: var(--roflux-gray-text-color);
+    cursor: pointer;
+
+    &:hover {
+        background: var(--roflux-button-background-color);
+        color: var(--roflux-main-text-color);
+    }
+}
+
+.roflux-explorer-asset-link-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-color: currentColor;
+}
+
+.roflux-explorer-loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--roflux-gray-text-color);
+}
+
+.roflux-explorer-loading {
+    width: 100%;
+    height: 60vh;
+    min-height: 340px;
+    box-sizing: border-box;
+    padding: 32px;
+    text-align: center;
+}
+
+.roflux-explorer-gui-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px;
+    background: var(--roflux-main-background-color);
+    border-bottom: 1px solid var(--roflux-border-color);
+}
+
+.roflux-explorer-toolbar-spacer {
+    flex: 1;
+}
+
+.roflux-explorer-toolbar-dropdown {
+    max-width: 260px;
+
+    .roflux-dropdown-trigger {
+        min-height: 32px !important;
+        height: 32px;
+    }
+}
+
+.roflux-explorer-mesh-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--roflux-main-text-color);
+}
+
+.roflux-explorer-mesh-area,
+.roflux-explorer-gui-preview-area {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background: #111214;
+}
+
+.roflux-explorer-mesh-area canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.roflux-explorer-mesh-status {
+    position: absolute;
+    inset: 0;
+    color: #cdd0d6;
+    pointer-events: none;
+}
+
+.roflux-explorer-image-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    background-image:
+        linear-gradient(45deg, #1c1d20 25%, transparent 25%),
+        linear-gradient(-45deg, #1c1d20 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c1d20 75%),
+        linear-gradient(-45deg, transparent 75%, #1c1d20 75%);
+    background-size: 20px 20px;
+    background-position:
+        0 0,
+        0 10px,
+        10px -10px,
+        -10px 0;
+}
+
+.roflux-explorer-image-preview {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.roflux-explorer-gui-preview-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 10px;
+
+    > .roflux-explorer-loading-state {
+        position: absolute;
+        inset: 0;
+        color: #cdd0d6;
+    }
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 4px;
+    }
+}
+
+.roflux-explorer-gui-viewport-wrapper {
+    margin: auto;
+    position: relative;
+    transform-origin: center center;
+}
+
+.roflux-explorer-gui-viewport {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #3b3d42;
+    border: 2px solid #2c2e33;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transform-origin: top left;
+}
+
+.roflux-explorer-scrolling-frame {
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 4px;
+    }
+}
+
+.roflux-no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.roflux-explorer-source {
+    display: flex;
+    align-items: flex-start;
+    max-height: 72vh;
+    overflow: auto;
+    background: #1e1f22;
+    color: #cdd0d6;
+    border-radius: 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    tab-size: 4;
+    user-select: text;
+}
+
+.roflux-explorer-source-gutter {
+    flex-shrink: 0;
+    position: sticky;
+    left: 0;
+    padding: 12px 10px;
+    text-align: right;
+    white-space: pre;
+    color: #6a6f78;
+    background: #1a1b1e;
+    border-right: 1px solid #2c2e33;
+    user-select: none;
+}
+
+.roflux-explorer-code {
+    display: block;
+    padding: 12px;
+    white-space: pre;
+
+    .tok-comment {
+        color: #7f848e;
+        font-style: italic;
+    }
+    .tok-string {
+        color: #98c379;
+    }
+    .tok-number {
+        color: #d19a66;
+    }
+    .tok-keyword {
+        color: #c678dd;
+    }
+    .tok-op {
+        color: #56b6c2;
+    }
+}
+
+.roflux-explorer-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding-top: 12px;
+}
+
+.roflux-explorer-header-btn {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    box-sizing: border-box;
+    padding: 0 !important;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    line-height: 0 !important;
+    overflow: hidden;
+
+    &:hover {
+        background: var(--roflux-button-background-color);
+    }
+}
+
+.roflux-explorer-header-icon {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    transform: translate(-50%, -50%);
+    background-color: currentColor;
+}
+
+.roflux-explorer-create-btn {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-right: 10px;
+    color: inherit;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: inherit;
+
+    &:hover span:last-child {
+        text-decoration: underline;
+    }
+}
+
+.roflux-explorer-create-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 4px;
+    flex-shrink: 0;
+    background-color: currentColor;
+}
+
+.roflux-explorer-game-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    box-sizing: border-box;
+    padding: 5px !important;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    line-height: 0 !important;
+}
+
+.roflux-explorer-game-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: currentColor;
+}
+
+.roflux-explorer-search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.roflux-explorer-rig-row {
+    display: flex;
+    align-items: center;
+}
+
+.roflux-explorer-host {
+    width: 100%;
+}
+
+.roflux-explorer-accessory-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+
+    &:active {
+        cursor: grabbing;
+    }
+}
+
+.roflux-explorer-show-more {
+    display: block;
+    margin: 2px 0;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--roflux-playbutton-color);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--roflux-button-background-color);
+    }
+}
+
+.roflux-explorer-has-copy {
+    position: relative;
+
+    > .roflux-explorer-copy-btn {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-50%);
+        background: var(--roflux-main-background-color);
+        box-shadow: 0 0 0 1px var(--roflux-border-color);
+        transition: opacity 0.1s ease;
+    }
+
+    &:hover > .roflux-explorer-copy-btn,
+    > .roflux-explorer-copy-btn:focus-visible,
+    > .roflux-explorer-copy-btn.copied {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.roflux-explorer-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--roflux-gray-text-color);
+    cursor: pointer;
+
+    &:hover {
+        background: var(--roflux-button-background-color);
+        color: var(--roflux-main-text-color);
+    }
+
+    &.copied {
+        color: var(--roflux-playbutton-color);
+    }
+}

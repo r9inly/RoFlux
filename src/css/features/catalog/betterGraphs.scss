@@ -1,0 +1,228 @@
+.roflux-better-graph-active {
+    > .price-chart-range-dropdown,
+    > .price-chart-legend,
+    > [id^='line_chart_'],
+    > [id^='vertical_bar_chart_'] {
+        display: none !important;
+    }
+}
+
+.roflux-better-graph {
+    --roflux-graph-price: #00b06f;
+    --roflux-graph-volume: color-mix(in srgb, currentColor 45%, transparent);
+    --roflux-graph-muted: color-mix(in srgb, currentColor 60%, transparent);
+    --roflux-graph-grid: color-mix(in srgb, currentColor 14%, transparent);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.roflux-better-graph-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.roflux-better-graph-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.roflux-better-graph-summary-label {
+    font-size: 13px;
+    color: var(--roflux-graph-muted);
+}
+
+.roflux-better-graph-summary-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.roflux-better-graph-summary-value {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.roflux-better-graph-change {
+    margin-left: 4px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: var(--roflux-graph-price);
+    font-size: 12px;
+    font-weight: 600;
+
+    &.is-down {
+        color: #e2231a;
+    }
+}
+
+.roflux-dropdown-container.roflux-better-graph-range {
+    width: 160px;
+}
+
+.roflux-better-graph-plot {
+    position: relative;
+}
+
+.roflux-better-graph-svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    touch-action: none;
+    user-select: none;
+}
+
+.roflux-better-graph-grid {
+    stroke: var(--roflux-graph-grid);
+    stroke-dasharray: 3 3;
+}
+
+.roflux-better-graph-axis {
+    fill: var(--roflux-graph-muted);
+    font-size: 12px;
+}
+
+.roflux-better-graph-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    &.roflux-series-price {
+        stroke: var(--roflux-graph-price);
+    }
+}
+
+.roflux-better-graph-bar {
+    fill: var(--roflux-graph-volume);
+
+    &.is-active {
+        fill: currentColor;
+    }
+}
+
+.roflux-better-graph-cursor {
+    stroke: var(--roflux-graph-muted);
+    stroke-dasharray: 3 3;
+}
+
+.roflux-better-graph-point {
+    stroke: #fff;
+    stroke-width: 2;
+
+    &.roflux-series-price {
+        fill: var(--roflux-graph-price);
+    }
+}
+
+.roflux-better-graph-tooltip {
+    position: absolute;
+    top: 8px;
+    z-index: 2;
+    min-width: 180px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--roflux-container-background-color, #fff);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    font-size: 12px;
+    pointer-events: none;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.roflux-better-graph-tooltip-title {
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.roflux-better-graph-tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    strong {
+        margin-left: auto;
+    }
+}
+
+.roflux-better-graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.roflux-better-graph-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--roflux-graph-muted);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+
+    &:hover {
+        color: inherit;
+    }
+
+    &.is-hidden {
+        opacity: 0.4;
+        text-decoration: line-through;
+    }
+}
+
+.roflux-better-graph-marker {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 8px;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 0;
+        width: 16px;
+        height: 2px;
+        background: currentColor;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+}
+
+.roflux-series-price .roflux-better-graph-marker {
+    color: var(--roflux-graph-price);
+}
+
+.roflux-series-volume .roflux-better-graph-marker {
+    color: var(--roflux-graph-volume);
+
+    &::before {
+        display: none;
+    }
+
+    &::after {
+        border-radius: 1px;
+    }
+}

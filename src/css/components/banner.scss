@@ -1,0 +1,96 @@
+#roflux-game-notice-banner,
+#roflux-catalog-notice-banner,
+#roflux-compatibility-notice-banner {
+    background-color: var(--roflux-container-background-color);
+    width: 100%;
+    padding: 10px 15px;
+    display: none;
+    flex-direction: column;
+
+    &#roflux-game-notice-banner,
+    &#roflux-catalog-notice-banner {
+        margin-bottom: 10px;
+    }
+
+    &.roflux-banner-compact {
+        padding: 6px 15px;
+
+        .roflux-game-notice-entry,
+        .roflux-catalog-notice-entry {
+            padding: 3px 0;
+        }
+
+        .roflux-game-notice-description,
+        .roflux-catalog-notice-description {
+            margin-top: 1px;
+        }
+    }
+
+    .roflux-game-notice-entry,
+    .roflux-catalog-notice-entry {
+        display: flex;
+        position: relative;
+        align-items: center;
+        gap: 15px;
+        padding: 5px 0;
+        color: var(--roflux-main-text-color);
+    }
+
+    .roflux-game-notice-icon,
+    .roflux-catalog-notice-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--roflux-main-text-color);
+
+        > svg,
+        > img {
+            width: 48px;
+            height: 48px;
+        }
+
+        > img {
+            opacity: 0.85;
+        }
+    }
+
+    .roflux-game-notice-text-container,
+    .roflux-catalog-notice-text-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .roflux-game-notice-title,
+    .roflux-catalog-notice-title {
+        line-height: 1.2;
+        color: var(--roflux-main-text-color);
+
+        .roflux-markdown {
+            display: contents;
+        }
+    }
+
+    .roflux-catalog-notice-title {
+        font-size: 16px !important;
+    }
+
+    .roflux-game-notice-description,
+    .roflux-catalog-notice-description {
+        font-size: 14px;
+        margin-top: 4px;
+        color: var(--roflux-secondary-text-color);
+
+        .roflux-markdown {
+            display: contents;
+        }
+    }
+
+    &#roflux-compatibility-notice-banner {
+        display: flex;
+        margin-bottom: 0px;
+        width: calc(100% - 5px);
+        box-sizing: border-box;
+    }
+}

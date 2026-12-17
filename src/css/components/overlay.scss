@@ -1,0 +1,298 @@
+.roflux-global-overlay {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    pointer-events: auto;
+    z-index: 10000 !important;
+    transform: none;
+
+    // Theme variables
+    --roflux-overlay-bg: var(--color-surface-100, #ffffff);
+    --roflux-overlay-text: var(--color-content-emphasis, #191b1d);
+    --roflux-overlay-border: var(--color-surface-100, #d9dadb);
+    --roflux-overlay-shadow: rgba(0, 0, 0, 0.15);
+
+    body.dark-theme & {
+        --roflux-overlay-shadow: rgba(0, 0, 0, 0.5);
+    }
+}
+
+.roflux-overlay-content {
+    position: relative;
+    border-radius: 12px;
+    background-color: var(--roflux-overlay-bg);
+    color: var(--roflux-overlay-text);
+    border: 1px solid var(--roflux-overlay-border);
+    box-shadow: 0 8px 16px var(--roflux-overlay-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: 90vh;
+    max-width: 90vw;
+    width: 90%;
+    pointer-events: auto;
+}
+
+.roflux-overlay-body {
+    padding: 0 24px 24px 24px;
+    display: block;
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+}
+
+.roflux-overlay-body .setting-controls {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.roflux-overlay-body .setting-controls > label {
+    flex: 0 0 150px;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.roflux-overlay-body .roflux-profile-badges-editor {
+    padding: 8px 0 16px;
+}
+
+.roflux-overlay-body .roflux-profile-badge-setting .setting-controls {
+    position: relative;
+    width: 100%;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: center;
+    min-height: 42px;
+    padding: 6px 0;
+}
+
+.roflux-overlay-body .roflux-profile-badge-setting .setting-controls > label {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 0 56px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.roflux-overlay-body
+    .roflux-profile-badge-setting
+    .setting-controls
+    > .btn-toggle {
+    position: absolute;
+    right: 0;
+}
+
+.roflux-overlay-body
+    .roflux-profile-badges-master-setting
+    .setting-controls
+    > label {
+    padding-left: 0;
+    text-align: left;
+}
+
+.roflux-overlay-body .roflux-profile-badges-master-setting {
+    margin: 0 0 12px;
+    padding: 4px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+
+    .setting-controls > label {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .setting-controls > .btn-toggle {
+        right: 0;
+    }
+}
+
+.roflux-overlay-body .roflux-profile-badges-list {
+    padding: 4px 16px;
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 12px;
+
+    .roflux-profile-badge-setting + .roflux-profile-badge-setting {
+        border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+    }
+
+    .roflux-profile-badge-setting {
+        margin: 0;
+    }
+
+    .setting-controls {
+        justify-content: flex-start;
+    }
+
+    .setting-controls > label {
+        margin: 0;
+        padding: 0 56px 0 0;
+        text-align: left;
+        font-weight: 500;
+    }
+
+    .setting-controls > .btn-toggle {
+        right: 0;
+    }
+}
+
+.roflux-overlay-body .roflux-profile-badge-preview {
+    flex-shrink: 0;
+    margin-right: 12px;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.roflux-overlay-body
+    .roflux-profile-pronouns-editor
+    .setting-controls
+    > label {
+    align-self: center;
+    font-weight: 700;
+}
+
+.roflux-overlay-body .setting-description {
+    max-width: 100%;
+    margin: 12px 0;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+.roflux-overlay-header {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1.3;
+    padding: 24px 48px 16px 24px;
+}
+
+.roflux-overlay-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 16px 24px 24px;
+}
+
+.roflux-overlay-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+}
+
+.roflux-user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.roflux-user-list-row {
+    padding: 2px 0;
+}
+
+.roflux-user-list-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.roflux-user-list-profile-link .thumbnail-2d-container {
+    width: 56px !important;
+    height: 56px !important;
+}
+
+.roflux-user-list-thumbnail {
+    width: 56px !important;
+    height: 56px !important;
+    flex-shrink: 0;
+    background-color: var(--roflux-container-background-color);
+    border-radius: 50%;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+.roflux-user-list-names {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.roflux-user-list-name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.roflux-user-list-display-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.roflux-user-list-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.roflux-user-list-badge {
+    flex-shrink: 0;
+}
+
+.roflux-user-list-handle {
+    color: var(--roflux-secondary-text-color);
+    font-size: 13px;
+}
+
+.roflux-user-list-detail {
+    min-height: 0;
+    color: var(--roflux-secondary-text-color);
+    font-size: 12px;
+}
+
+.roflux-friend-ownership-copies {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-content-default);
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    .roflux-menu-btn {
+        margin-left: 2px;
+        transform-origin: center;
+        scale: 0.85;
+    }
+}

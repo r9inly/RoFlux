@@ -1,0 +1,37 @@
+.roflux-custom-scrollbar {
+    &, * {
+        scrollbar-color: auto !important;
+        scrollbar-width: auto !important;
+    }
+
+    &::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+        width: var(--roflux-scrollbar-width) !important;
+        height: var(--roflux-scrollbar-width) !important;
+    }
+
+    &::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-track {
+        background: var(--roflux-scrollbar-track) !important;
+    }
+
+    &::-webkit-scrollbar-thumb,
+    *::-webkit-scrollbar-thumb {
+        background: var(--roflux-scrollbar-thumb) !important;
+        border-radius: var(--roflux-scrollbar-radius) !important;
+    }
+
+}
+
+.roflux-custom-scrollbar-hidden {
+    &,
+    * {
+        scrollbar-width: none !important;
+    }
+
+    &::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+        width: 0 !important;
+        height: 0 !important;
+    }
+}

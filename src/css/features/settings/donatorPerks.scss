@@ -1,0 +1,265 @@
+@mixin donator-perks {
+    .roflux-donator-verified-badge {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        margin-left: 3px;
+        vertical-align: -2px;
+    }
+
+    .roflux-github-sponsors-section {
+        margin-bottom: 25px;
+    }
+
+    .roflux-donator-section-heading {
+        color: var(--roflux-main-text-color);
+        margin: 0 0 10px;
+        font-size: 18px;
+    }
+
+    .roflux-github-sponsors-heading {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .roflux-github-sponsors-link {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .roflux-github-sponsors-link:hover {
+        text-decoration: underline;
+    }
+
+    .roflux-github-sponsors-blush {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .roflux-github-sponsors-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 56px);
+        gap: 5px;
+        align-items: center;
+    }
+
+    .roflux-github-sponsor-link {
+        display: block;
+        width: 56px;
+        height: 56px;
+    }
+
+    .roflux-github-sponsor-avatar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        overflow: hidden;
+        background-color: var(--roflux-container-background-color);
+    }
+
+    #roflux-donator-perks-donation-button {
+        & > span > svg {
+            position: absolute;
+            top: 20%;
+            left: 35%;
+            transition: opacity 250ms;
+            opacity: 0;
+            pointer-events: none;
+        }
+        & > span > span {
+            transition: opacity 250ms;
+        }
+
+        &[data-roflux-donator-perks-donation-button-loading='true'] > span {
+            & > svg {
+                opacity: 1;
+            }
+            & > span {
+                opacity: 0;
+            }
+        }
+    }
+
+    .roflux-donator-currency-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 12px;
+        color: var(--roflux-secondary-text-color);
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .roflux-donator-perks-compare {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .roflux-donator-tier-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .roflux-donator-tier-heading {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        padding: 12px;
+        background-color: var(
+            --roflux-container-background-color,
+            rgba(0, 0, 0, 0.1)
+        );
+        border: 1px solid var(--roflux-border-color, rgba(128, 128, 128, 0.2));
+        border-radius: 8px;
+        color: var(--roflux-main-text-color);
+    }
+
+    .roflux-donator-current-tier-pill {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        background-color: #fff;
+        color: #000;
+        white-space: nowrap;
+    }
+
+    .roflux-donator-tier-heading img {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+    }
+
+    .roflux-donator-tier-heading h4 {
+        margin: 0;
+        color: var(--roflux-main-text-color);
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    .roflux-donator-tier-heading p {
+        margin: 3px 0 0 0;
+        color: var(--roflux-secondary-text-color);
+        font-size: 12px;
+        line-height: 1.35;
+    }
+
+    .roflux-donator-perks-table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--roflux-border-color, rgba(128, 128, 128, 0.2));
+        border-radius: 8px;
+        background-color: var(
+            --roflux-container-background-color,
+            rgba(0, 0, 0, 0.1)
+        );
+    }
+
+    .roflux-donator-perks-table {
+        width: 100%;
+        min-width: 620px;
+        border-collapse: collapse;
+        color: var(--roflux-main-text-color);
+    }
+
+    .roflux-donator-perks-table th,
+    .roflux-donator-perks-table td {
+        padding: 11px 12px;
+        border-bottom: 1px solid
+            var(--roflux-border-color, rgba(128, 128, 128, 0.2));
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    .roflux-donator-perks-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: var(
+            --roflux-container-background-color,
+            rgba(0, 0, 0, 0.1)
+        );
+        color: var(--roflux-main-text-color);
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .roflux-donator-perks-table thead th:first-child,
+    .roflux-donator-perks-table tbody th {
+        text-align: left;
+    }
+
+    .roflux-donator-tier-table-heading {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+    }
+
+    .roflux-donator-tier-table-heading img {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .roflux-donator-perks-table tbody th {
+        width: 46%;
+        color: var(--roflux-secondary-text-color);
+        font-weight: 500;
+    }
+
+    .roflux-donator-discord-role-perk {
+        display: inline-block;
+    }
+
+    .roflux-donator-perks-table tbody tr:last-child th,
+    .roflux-donator-perks-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .roflux-donator-perk-status-cell {
+        width: 18%;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .roflux-donator-perk-status-icon {
+        display: inline-flex;
+        width: var(--icon-size-small, 16px);
+        height: var(--icon-size-small, 16px);
+        flex: 0 0 auto;
+        vertical-align: middle;
+    }
+
+    .roflux-donator-perk-status-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+    }
+
+    .roflux-donator-perk-status-icon-not-included {
+        color: #909090;
+    }
+
+    @media (max-width: 768px) {
+        .roflux-donator-tier-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .roflux-donator-perks-table {
+            min-width: 560px;
+        }
+    }
+}
