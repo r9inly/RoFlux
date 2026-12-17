@@ -1596,6 +1596,7 @@ export const SETTINGS_CONFIG = {
                             'Choose the three colors used on your display name gradient.',
                         type: 'gradient',
                         colorCount: 3,
+                        previewText: 'Display Name',
                         donatorTier: 3,
                         donatorReason:
                             'Donator Tier 3 is required to customize your display name gradient.',
@@ -2063,6 +2064,7 @@ export const SETTINGS_CONFIG = {
                             'Customize the gradient used for the fiat estimate text.',
                         ],
                         type: 'gradient',
+                        previewText: '≈ $4.99 USD',
                         default: ROBUX_FIAT_ESTIMATE_DEFAULT_GRADIENT,
                     },
                     robuxFiatEstimateBold: {

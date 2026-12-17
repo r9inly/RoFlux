@@ -1311,6 +1311,8 @@
                 "clearStorage": "Clear Storage",
                 "preview": "Preview",
                 "fadeStrength": "Fade Strength",
+                "colors": "Colors",
+                "angle": "Angle",
                 "clickMe": "Click Me",
                 "enterValue": "Enter value",
                 "remove": "Remove",
