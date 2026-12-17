@@ -2,6 +2,7 @@ name = "roflux-api"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+preview_urls = false
 
 [vars]
 # Your Roblox user ID: gets full admin and moderator rights.

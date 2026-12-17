@@ -40,13 +40,13 @@ npx wrangler secret put ROBLOX_CLIENT_SECRET
 npm run deploy
 ```
 
-The API is then live at `https://roflux-api.<your-subdomain>.workers.dev`. Put that address in `src/content/core/apiConfig.js` (`ROFLUX_API_ORIGIN`) and rebuild the extension.
+The API is then live at `https://roflux-api.darkwintersupport.workers.dev`. Put that address in `src/content/core/apiConfig.js` (`ROFLUX_API_ORIGIN`) and rebuild the extension.
 
 ### Roblox OAuth app
 
 In the Roblox Creator Dashboard, go to **OAuth 2.0 Apps** and create an app:
 
-- Redirect URL: `https://roflux-api.<your-subdomain>.workers.dev/v1/auth/callback`
+- Redirect URL: `https://roflux-api.darkwintersupport.workers.dev/v1/auth/callback`
 - Scopes: `openid` and `profile`
 
 Copy the client ID into `wrangler.toml` and `apiConfig.js`, and store the secret as `ROBLOX_CLIENT_SECRET`. Without an OAuth app, users sign in with the backup method.
@@ -56,7 +56,7 @@ Copy the client ID into `wrangler.toml` and `apiConfig.js`, and store the secret
 Send your key in the `X-Admin-Key` header.
 
 ```bash
-API=https://roflux-api.<your-subdomain>.workers.dev
+API=https://roflux-api.darkwintersupport.workers.dev
 KEY=your-admin-key
 
 # Make someone a moderator (tier 1 = reports and appeals, 2 = bans, 3 = ban reasons, 4 = filter scan; 0 removes)
