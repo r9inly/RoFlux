@@ -19,6 +19,25 @@ Every design has a still `.webp` and a looping `-animated.webp`.
 - Frames are 1836×576 (3:1) with a thin transparent margin, stretched over the
   profile banner.
 
+## Cozy drop (free)
+
+| Borders | Frames |
+| --- | --- |
+| Black Cat Ears, Ginger Cat Ears, White Cat Ears | Peeking Black Cat, Peeking Ginger Cat, Peeking White Cat |
+| Rain Cloud | Rainy Day |
+
+Snowfall (border) and Snowy Night (frame) were redrawn in the same style. They keep
+their file names, so anyone who already has them gets the new look automatically.
+
+`source/cozy.py` draws the Cozy drop and the new snow designs at 2x, with fur
+strokes, soft shading and light from the top left. `source/cozy-preview.png` shows
+them on a profile header.
+
+```sh
+python3 cosmetics/source/cozy.py cosmetics                      # all of them
+python3 cosmetics/source/cozy.py cosmetics border-cat-ginger    # just one
+```
+
 ## Adding them to the store
 
 The store reads its catalog from your RoFlux API. Run once (Node 18+):

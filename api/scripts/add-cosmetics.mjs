@@ -1,4 +1,4 @@
-// Adds the RoFlux Winter + Neon cosmetics drop to your API's store catalog.
+// Adds the RoFlux Winter + Neon + Cozy cosmetics drops to your API's store catalog.
 // Merges with what is already there (matching entries are updated, nothing is
 // removed), so it's safe to run more than once.
 //
@@ -21,25 +21,34 @@ const img = (name) => `${CDN}/${name}.webp`;
 // [slug, name, theme, description, tags]
 const BORDERS = [
     ['frostbite', 'Frostbite', 'winter', 'Faceted ice ring with crystal shards and twinkling frost.', ['Winter', 'Ice']],
-    ['snowfall', 'Snowfall', 'winter', 'Snow-capped ring with falling flakes and a snowflake charm.', ['Winter', 'Topper']],
+    ['snowfall', 'Snowfall', 'winter', 'Frosted ice ring under a soft, sparkling snow drift, with snow falling at three depths.', ['Winter', 'Topper']],
     ['holiday-lights', 'Holiday Lights', 'winter', 'Pine garland wrapped in chasing lights, with a bow and holly.', ['Winter', 'Topper']],
     ['neon-pulse', 'Neon Pulse', 'neon', 'Twin glass neon tubes with a heartbeat pulse and HUD ticks.', ['Neon', 'Glow']],
     ['neon-orbit', 'Neon Orbit', 'neon', 'Glowing ring with two orbiting comets and a tiny planet.', ['Neon', 'Space']],
     ['aurora', 'Aurora', 'neon', 'Northern-lights ribbons on a starry ring, with a crescent moon.', ['Neon', 'Night']],
+    ['cat-midnight', 'Black Cat Ears', 'cozy', 'Soft black fur ring with pointed cat ears, pink inner ears and a little gold bell. The ears twitch.', ['Cozy', 'Cat']],
+    ['cat-ginger', 'Ginger Cat Ears', 'cozy', 'Orange tabby fur ring with striped cat ears and a gold bell on a teal bow. The ears twitch.', ['Cozy', 'Cat']],
+    ['cat-snow', 'White Cat Ears', 'cozy', 'Fluffy white fur ring with pink-lined cat ears and a gold bell on a blue bow. The ears twitch.', ['Cozy', 'Cat']],
+    ['rain-cloud', 'Rain Cloud', 'cozy', 'Glassy ring beaded with raindrops under two soft clouds, with falling rain, ripples and a flash of light.', ['Cozy', 'Weather']],
 ];
 
 const FRAMES = [
     ['frosted-edges', 'Frosted Edges', 'Winter', 'Icy band with hanging icicles and frost growing from the corners.', ['Winter', 'Ice']],
-    ['snowy-night', 'Snowy Night', 'Winter', 'Starry night band with snow drifts, falling snow and pine trees.', ['Winter', 'Night']],
+    ['snowy-night', 'Snowy Night', 'Winter', 'Frosted ice band with soft snow drifts on top and bottom and snow falling around the edges.', ['Winter', 'Snow']],
     ['string-lights', 'String Lights', 'Winter', 'Pine garland with swags of chasing lights and holly corners.', ['Winter', 'Lights']],
     ['neon-outline', 'Neon Outline', 'Neon', 'Double neon tubes with corner brackets and a racing light pulse.', ['Neon', 'Glow']],
     ['neon-circuit', 'Neon Circuit', 'Neon', 'Circuit-board edges with chips, blinking LEDs and data packets.', ['Neon', 'Tech']],
     ['aurora-glow', 'Aurora Glow', 'Neon', 'Waving aurora ribbons, soft light curtains and a shooting star.', ['Neon', 'Night']],
+    ['rainy-day', 'Rainy Day', 'Cozy', 'Glassy band beaded with raindrops, with clouds in the corners, falling rain and ripples along the bottom.', ['Cozy', 'Weather']],
+    ['cat-midnight', 'Peeking Black Cat', 'Cozy', 'Black fur band with a cat peeking over the bottom edge, paws on the frame. It blinks and twitches its ears.', ['Cozy', 'Cat']],
+    ['cat-ginger', 'Peeking Ginger Cat', 'Cozy', 'Orange tabby fur band with a cat peeking over the bottom edge, paws on the frame. It blinks and twitches its ears.', ['Cozy', 'Cat']],
+    ['cat-snow', 'Peeking White Cat', 'Cozy', 'White fur band with a blue-eyed cat peeking over the bottom edge, paws on the frame. It blinks and twitches its ears.', ['Cozy', 'Cat']],
 ];
 
 const borderCategories = [
     { value: 'winter-2026', label: 'Winter', new: true, theme: 'winter' },
     { value: 'neon-2026', label: 'Neon', new: true, theme: 'neon' },
+    { value: 'cozy-2026', label: 'Cozy', new: true, theme: 'cozy' },
 ].map(({ theme, ...category }) => ({
     ...category,
     variants: BORDERS.filter(([, , t]) => t === theme).map(([slug, label, , description, tags]) => ({
