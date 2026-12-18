@@ -179,6 +179,200 @@ export const BUILT_IN_THEMES = [
     },
 ];
 
+// RoFlux look presets: complete recolours of Roblox, used by the
+// "Look Preset" setting and listed as built-in themes in the editor.
+// Each palette is applied to both Roblox's dark and light mode.
+function lookPalette(p) {
+    const c = (hex) => `${hex}ff`;
+    const values = {
+        'surface-0': c(p.bg),
+        'surface-100': c(p.s1),
+        'surface-200': c(p.s2),
+        'surface-300': c(p.s3),
+        'common-navigation-bar': c(p.nav),
+        'content-emphasis': c(p.text),
+        'content-default': c(p.body),
+        'content-muted': c(p.muted),
+        'content-link': c(p.link),
+        'stroke-default': c(p.stroke),
+        'stroke-muted': c(p.stroke),
+        'stroke-emphasis': c(p.muted),
+        'common-heavy-divider': c(p.stroke),
+        'action-emphasis-background': c(p.accent),
+        'action-emphasis-foreground': c(p.onAccent),
+        'action-standard-background': c(p.s3),
+        'action-standard-foreground': c(p.text),
+    };
+    return getThemeLook({ dark: values, light: values });
+}
+
+export const LOOK_PRESETS = [
+    {
+        id: 'frost',
+        name: 'Frost',
+        tone: 'dark',
+        palette: {
+            bg: '#0d1322',
+            s1: '#141c31',
+            s2: '#1b2540',
+            s3: '#243050',
+            nav: '#10182b',
+            text: '#eaf1ff',
+            body: '#c9d3ea',
+            muted: '#8e9aba',
+            link: '#8fd3ff',
+            stroke: '#2a3556',
+            accent: '#6cf0c2',
+            onAccent: '#07101f',
+        },
+    },
+    {
+        id: 'midnight',
+        name: 'Midnight',
+        tone: 'dark',
+        palette: {
+            bg: '#000000',
+            s1: '#0a0a0b',
+            s2: '#141416',
+            s3: '#1e1e21',
+            nav: '#000000',
+            text: '#ffffff',
+            body: '#d6d6da',
+            muted: '#8d8d95',
+            link: '#9ecbff',
+            stroke: '#232327',
+            accent: '#ffffff',
+            onAccent: '#000000',
+        },
+    },
+    {
+        id: 'aurora',
+        name: 'Aurora',
+        tone: 'dark',
+        palette: {
+            bg: '#0b1416',
+            s1: '#102024',
+            s2: '#16302f',
+            s3: '#1e3d3b',
+            nav: '#0a1214',
+            text: '#e8fff7',
+            body: '#bfe3d8',
+            muted: '#7fa89b',
+            link: '#6cf0c2',
+            stroke: '#24433f',
+            accent: '#6cf0c2',
+            onAccent: '#04140f',
+        },
+    },
+    {
+        id: 'neon-night',
+        name: 'Neon Night',
+        tone: 'dark',
+        palette: {
+            bg: '#0d0816',
+            s1: '#160f24',
+            s2: '#1f1533',
+            s3: '#2a1d45',
+            nav: '#0b0613',
+            text: '#fdf0ff',
+            body: '#e0c9f0',
+            muted: '#a58bbd',
+            link: '#ff6be6',
+            stroke: '#3a2858',
+            accent: '#ff3fd8',
+            onAccent: '#14001a',
+        },
+    },
+    {
+        id: 'ember',
+        name: 'Ember',
+        tone: 'dark',
+        palette: {
+            bg: '#15100e',
+            s1: '#1f1714',
+            s2: '#2a1f1a',
+            s3: '#362821',
+            nav: '#120d0b',
+            text: '#fff3ea',
+            body: '#ead3c4',
+            muted: '#b0968a',
+            link: '#ffb36b',
+            stroke: '#3d2d25',
+            accent: '#ff8a3d',
+            onAccent: '#1a0a00',
+        },
+    },
+    {
+        id: 'forest',
+        name: 'Forest',
+        tone: 'dark',
+        palette: {
+            bg: '#0d1410',
+            s1: '#132019',
+            s2: '#1a2b21',
+            s3: '#22372a',
+            nav: '#0b110d',
+            text: '#effbef',
+            body: '#cde3cf',
+            muted: '#8eaa93',
+            link: '#8be59a',
+            stroke: '#2a3f30',
+            accent: '#5fd68a',
+            onAccent: '#04140a',
+        },
+    },
+    {
+        id: 'cloud',
+        name: 'Cloud',
+        tone: 'light',
+        palette: {
+            bg: '#f4f7fc',
+            s1: '#ffffff',
+            s2: '#eef2f9',
+            s3: '#e3e9f4',
+            nav: '#ffffff',
+            text: '#0f1726',
+            body: '#2b3445',
+            muted: '#5d6a82',
+            link: '#2563eb',
+            stroke: '#d5dceb',
+            accent: '#2563eb',
+            onAccent: '#ffffff',
+        },
+    },
+    {
+        id: 'sakura',
+        name: 'Sakura',
+        tone: 'light',
+        palette: {
+            bg: '#fff5f8',
+            s1: '#ffffff',
+            s2: '#ffeef3',
+            s3: '#ffe0ea',
+            nav: '#ffffff',
+            text: '#2b1420',
+            body: '#4a2b38',
+            muted: '#8a6574',
+            link: '#d6336c',
+            stroke: '#f5cfdc',
+            accent: '#e64980',
+            onAccent: '#ffffff',
+        },
+    },
+].map((preset) => ({ ...preset, theme: lookPalette(preset.palette) }));
+
+export function getLookPreset(id) {
+    return LOOK_PRESETS.find((preset) => preset.id === id) || null;
+}
+
+BUILT_IN_THEMES.push(
+    ...LOOK_PRESETS.map((preset) => ({
+        id: `builtin-${preset.id}`,
+        name: preset.name,
+        theme: preset.theme,
+    })),
+);
+
 export function hexaToRgba(hexa) {
     const r = parseInt(hexa.slice(1, 3), 16);
     const g = parseInt(hexa.slice(3, 5), 16);

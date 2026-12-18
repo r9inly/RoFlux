@@ -1395,7 +1395,7 @@
                 "suspended": "Suspended"
             },
             "search": {
-                "placeholder": "Search Settings...",
+                "placeholder": "Search",
                 "filters": "Filters",
                 "status": "Show",
                 "contributor": "Contributor",
@@ -1483,11 +1483,21 @@
                 "github": "GitHub",
                 "chrome": "Chrome",
                 "untitledRelease": "Untitled release",
-                "current": "Your Version",
+                "current": "Your version",
                 "noNotes": "No changelog notes were provided for this release.",
                 "loading": "Loading changelogs...",
                 "empty": "No changelogs are available right now.",
-                "loadFailed": "Failed to load changelogs. Please try again later."
+                "loadFailed": "Couldn't load changelogs. Check your connection and try again.",
+                "latest": "Latest",
+                "newer": "New",
+                "download": "Download update",
+                "viewOnGithub": "View on GitHub",
+                "allReleases": "All releases",
+                "upToDate": "You're on the latest version",
+                "updateAvailable": "Update available: v{{version}}",
+                "behindBy": "You have v{{version}} · {{count}} newer release(s) below",
+                "onVersion": "v{{version}} · {{count}} releases so far",
+                "showOlder": "Show older releases ({{count}})"
             },
             "parentRequest": {
                 "sendingTitle": "Sending Request",

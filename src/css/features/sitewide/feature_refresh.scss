@@ -460,3 +460,43 @@ $glow: 0 0 18px
         animation: none;
     }
 }
+
+// Header badge tooltip card (icon + name + detail)
+.roflux-badge-tip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 2px 2px 0;
+    text-align: left;
+
+    .roflux-badge-tip-icon {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        border-radius: 22%;
+        background: center / contain no-repeat;
+        box-shadow: 0 0 14px color-mix(in srgb, var(--roflux-accent, #f7f7f8) 25%, transparent);
+    }
+
+    div {
+        display: grid;
+        gap: 1px;
+    }
+
+    b {
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    span {
+        font-size: 11.5px;
+        opacity: 0.72;
+    }
+}
+
+// Header badge icons keep their real shape whatever Roblox's image rules say.
+.roflux-header-badge img {
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+}

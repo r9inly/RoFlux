@@ -1719,6 +1719,16 @@ export const SETTINGS_CONFIG = {
     Home: {
         title: 'Home',
         settings: {
+            homePlaytimeEnabled: {
+                usesRofluxApi: true,
+                label: 'Show Your Playtime on Home',
+                description: [
+                    'Adds a Playtime row to Home with your most-played experiences, and shows how long you\'ve played on each experience card.',
+                    '**Good to know:** Switch between this week, this month and all time. It needs \'Track How Long You Play\' (in Miscellaneous) turned on, and only counts time from when you installed RoFlux.',
+                ],
+                type: 'checkbox',
+                default: true,
+            },
             homeGreetingEnabled: {
                 label: 'Greet Me on the Home Page',
                 description: [
@@ -3073,7 +3083,7 @@ export const SETTINGS_CONFIG = {
                 label: 'Track How Long You Play',
                 description: [
                     'Lets RoFlux record how long you play each experience, so you can see your total playtime.',
-                    '**Good to know:** This is stored on RoFlux\'s servers. It\'s experimental and won\'t show anywhere yet until a future update.',
+                    '**Good to know:** Your playtime is stored on RoFlux\'s servers and shows on Home when \'Show Your Playtime on Home\' is on. Only you can see it unless you make it public.',
                 ],
                 type: 'checkbox',
                 default: true,
@@ -3557,6 +3567,52 @@ export const SETTINGS_CONFIG = {
     WebsiteCustomization: {
         title: 'Website Customization',
         settings: {
+            robloxLookPreset: {
+                label: 'Look Preset',
+                description: [
+                    'Recolors all of Roblox in one click: backgrounds, cards, text, links and buttons.',
+                    '**Good to know:** Works in both Roblox dark and light mode. Colors you set in Custom Theme Colors are added on top, and every preset is also listed there to tweak.',
+                ],
+                type: 'select',
+                options: [
+                    { label: 'Off', value: 'off' },
+                    { label: 'Frost (night blue)', value: 'frost' },
+                    { label: 'Midnight (true black)', value: 'midnight' },
+                    { label: 'Aurora (deep teal)', value: 'aurora' },
+                    { label: 'Neon Night (purple)', value: 'neon-night' },
+                    { label: 'Ember (warm dark)', value: 'ember' },
+                    { label: 'Forest (green dark)', value: 'forest' },
+                    { label: 'Cloud (clean light)', value: 'cloud' },
+                    { label: 'Sakura (soft pink light)', value: 'sakura' },
+                ],
+                default: 'off',
+            },
+            robloxGameCardSize: {
+                label: 'Game Card Size',
+                description: [
+                    'Makes experience cards smaller, so you see more at once, or larger, so thumbnails are easier to see.',
+                ],
+                type: 'select',
+                options: [
+                    { label: 'Default', value: 'default' },
+                    { label: 'Small', value: 'small' },
+                    { label: 'Large', value: 'large' },
+                ],
+                default: 'default',
+            },
+            robloxCornerStyle: {
+                label: 'Corner Style',
+                description: [
+                    'Rounds the corners of thumbnails, cards and buttons across Roblox.',
+                ],
+                type: 'select',
+                options: [
+                    { label: 'Default', value: 'default' },
+                    { label: 'Soft', value: 'soft' },
+                    { label: 'Round', value: 'round' },
+                ],
+                default: 'default',
+            },
             CustomThemeBackgroundEnabled: {
                 label: 'Custom Background Image',
                 description:
@@ -4100,15 +4156,6 @@ export const SETTINGS_CONFIG = {
                     'These are mostly for building and testing RoFlux. If you\'re not sure what something does, leave it alone.',
                 ],
                 type: 'yay',
-            },
-            homePlaytimeEnabled: {
-                usesRofluxApi: true,
-                label: 'Show Playtime on Home',
-                description: [
-                    'Adds a Playtime row and per-experience playtime to Home.',
-                ],
-                type: 'checkbox',
-                default: false,
             },
             spoofAsGame: {
                 label: 'Pretend You\'re Playing an Experience',

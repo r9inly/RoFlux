@@ -4,6 +4,8 @@
     left: -12%;
     width: 124%;
     height: 124%;
+    max-width: none !important;
+    max-height: none !important;
     object-fit: contain;
     pointer-events: none;
     z-index: 2;

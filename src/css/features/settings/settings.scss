@@ -1703,3 +1703,228 @@ body.roflux-settings-page {
 .roflux-theme-vars-preset-dropdown {
     width: 220px;
 }
+
+// ---------------------------------------------------------------- Changelogs
+#roflux-changelogs-container {
+    display: grid;
+    gap: 12px;
+
+    .roflux-changelog-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--roflux-border-color, rgba(255, 255, 255, 0.1));
+        background:
+            radial-gradient(
+                120% 140% at 0% 0%,
+                color-mix(in srgb, var(--roflux-accent, #f7f7f8) 8%, transparent),
+                transparent 60%
+            ),
+            color-mix(in srgb, var(--roflux-main-text-color, #fff) 3%, transparent);
+    }
+
+    .roflux-changelog-summary-dot {
+        width: 10px;
+        height: 10px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #5fd68a;
+        box-shadow: 0 0 10px rgba(95, 214, 138, 0.7);
+    }
+
+    .roflux-changelog-summary[data-state='behind'] .roflux-changelog-summary-dot {
+        background: #ffc14d;
+        box-shadow: 0 0 10px rgba(255, 193, 77, 0.7);
+    }
+
+    .roflux-changelog-summary-text {
+        display: grid;
+        gap: 2px;
+        min-width: 0;
+        margin-right: auto;
+
+        strong {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--roflux-main-text-color);
+        }
+
+        span {
+            font-size: 12.5px;
+            color: var(--roflux-secondary-text-color);
+        }
+    }
+
+    .roflux-changelog-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .roflux-changelog-card {
+        position: relative;
+        gap: 12px;
+        margin: 0;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--roflux-main-text-color, #fff) 2.5%, transparent);
+        transition:
+            border-color 0.2s,
+            transform 0.2s;
+
+        &:hover {
+            transform: translateY(-1px);
+            border-color: color-mix(in srgb, var(--roflux-accent, #f7f7f8) 28%, transparent);
+        }
+
+        &[data-current='true'] {
+            border-color: color-mix(in srgb, var(--roflux-accent, #f7f7f8) 45%, transparent);
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--roflux-accent, #f7f7f8) 18%, transparent),
+                0 8px 30px -12px color-mix(in srgb, var(--roflux-accent, #f7f7f8) 35%, transparent);
+        }
+
+        &[data-newer='true'] {
+            border-color: rgba(255, 193, 77, 0.45);
+        }
+    }
+
+    .roflux-changelog-header {
+        align-items: center;
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+    .roflux-changelog-version {
+        display: grid;
+        place-items: center;
+        min-width: 64px;
+        height: 40px;
+        padding: 0 10px;
+        flex-shrink: 0;
+        border-radius: 11px;
+        border: 1px solid var(--roflux-border-color, rgba(255, 255, 255, 0.12));
+        background: color-mix(in srgb, var(--roflux-main-text-color, #fff) 6%, transparent);
+        color: var(--roflux-main-text-color);
+        font-size: 14px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .roflux-changelog-title {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .roflux-changelog-dates {
+        align-items: center;
+    }
+
+    .roflux-changelog-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--roflux-main-text-color);
+        background: color-mix(in srgb, var(--roflux-main-text-color, #fff) 10%, transparent);
+
+        &[data-kind='current'] {
+            color: var(--roflux-accent-contrast, #0b0b0c);
+            background: var(--roflux-accent, #f7f7f8);
+        }
+
+        &[data-kind='newer'] {
+            color: #ffc14d;
+            background: rgba(255, 193, 77, 0.14);
+        }
+
+        &[data-kind='latest'] {
+            color: #5fd68a;
+            background: rgba(95, 214, 138, 0.13);
+        }
+    }
+
+    .roflux-changelog-body {
+        padding-left: 78px;
+
+        ul {
+            margin: 0;
+            padding-left: 18px;
+            display: grid;
+            gap: 4px;
+        }
+
+        li::marker {
+            color: color-mix(in srgb, var(--roflux-accent, #f7f7f8) 70%, transparent);
+        }
+
+        strong {
+            color: var(--roflux-main-text-color);
+        }
+    }
+
+    .roflux-changelog-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-left: 78px;
+    }
+
+    .roflux-changelog-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--roflux-border-color, rgba(255, 255, 255, 0.14));
+        color: var(--roflux-main-text-color);
+        font-size: 12.5px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.15s;
+
+        &:hover {
+            text-decoration: none;
+            background-color: color-mix(in srgb, var(--roflux-main-text-color, #fff) 8%, transparent);
+        }
+    }
+
+    .roflux-changelog-link-primary {
+        border-color: transparent;
+        background-color: var(--roflux-accent, #f7f7f8);
+        color: var(--roflux-accent-contrast, #0b0b0c);
+
+        &:hover {
+            background-color: color-mix(in srgb, var(--roflux-accent, #f7f7f8) 88%, #000);
+        }
+    }
+
+    .roflux-changelog-more {
+        justify-self: center;
+        min-height: 36px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid var(--roflux-border-color, rgba(255, 255, 255, 0.14));
+        background: transparent;
+        color: var(--roflux-main-text-color);
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover {
+            background: color-mix(in srgb, var(--roflux-main-text-color, #fff) 8%, transparent);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .roflux-changelog-body,
+        .roflux-changelog-footer {
+            padding-left: 0;
+        }
+    }
+}

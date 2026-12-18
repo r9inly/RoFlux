@@ -11,11 +11,6 @@ import {
 const assets = getAssets();
 const ROFLUX_LOGO_ASSET_NAME = 'rofluxIcon';
 
-// RoFlux creator badge: a gold crown on a dark coin.
-const CREATOR_BADGE_ICON = `data:image/svg+xml,${encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d5"/><stop offset=".55" stop-color="#ffd166"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#111214"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="url(#r)"/><circle cx="32" cy="32" r="28" fill="none" stroke="url(#g)" stroke-width="3"/><path d="M17 41.5 14.5 23l10 7.5L32 17l7.5 13.5 10-7.5L47 41.5Z" fill="url(#g)" stroke="#fff3c4" stroke-width="1.2" stroke-linejoin="round"/><rect x="17" y="44" width="30" height="5" rx="2.5" fill="url(#g)"/><circle cx="32" cy="17" r="2.6" fill="#fff"/><circle cx="14.5" cy="23" r="2.2" fill="#fff"/><circle cx="49.5" cy="23" r="2.2" fill="#fff"/></svg>',
-)}`;
-
 const DONATOR_BADGE_STYLES = {
     contributor: {
         filter: 'sepia(80%) saturate(300%) brightness(90%) hue-rotate(-20deg)',
@@ -75,10 +70,11 @@ export const BADGE_CONFIG = {
     creator: {
         type: 'header',
         userIds: [CREATOR_USER_ID],
-        icon: CREATOR_BADGE_ICON,
+        iconAssetName: ROFLUX_LOGO_ASSET_NAME,
         tooltip: 'Creator of RoFlux',
+        tooltipDetail: 'Built and runs RoFlux',
         confettiAssetName: ROFLUX_LOGO_ASSET_NAME,
-        style: {},
+        style: { borderRadius: '22%' },
         alwaysShow: true,
         shiny: true,
     },
@@ -201,7 +197,7 @@ export const BADGE_CONFIG = {
     gilbert: {
         type: 'badge',
         userIds: [CREATOR_USER_ID],
-        icon: CREATOR_BADGE_ICON,
+        iconAssetName: ROFLUX_LOGO_ASSET_NAME,
         name: 'RoFlux Creator',
         tooltip: 'Creator of RoFlux',
         confettiAssetName: ROFLUX_LOGO_ASSET_NAME,

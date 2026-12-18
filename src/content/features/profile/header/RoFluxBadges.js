@@ -217,6 +217,20 @@ function rerenderCurrentProfileBadges() {
         });
 }
 
+function escapeTooltipText(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+// Tooltip card for header badges: icon, name and an optional detail line.
+function getBadgeTooltip(badge) {
+    if (!badge.tooltipDetail || !badge.icon) return badge.tooltip;
+    return `<div class="roflux-badge-tip"><span class="roflux-badge-tip-icon" style="background-image: url(&quot;${escapeTooltipText(badge.icon)}&quot;)"></span><div><b>${escapeTooltipText(badge.tooltip)}</b><span>${escapeTooltipText(badge.tooltipDetail)}</span></div></div>`;
+}
+
 function applyBadgeIconStyle(icon, badge) {
     icon.style.filter = '';
     Object.assign(icon.style, badge.style || {});
@@ -363,7 +377,9 @@ function createHeaderBadge(parentContainer, badge) {
             });
         }
         if (badge.tooltip) {
-            addTooltip(iconContainer, badge.tooltip, { position: 'bottom' });
+            addTooltip(iconContainer, getBadgeTooltip(badge), {
+                position: 'bottom',
+            });
         }
         iconContainer.appendChild(builderIcon);
         parentContainer.appendChild(iconContainer);
@@ -395,6 +411,8 @@ function createHeaderBadge(parentContainer, badge) {
     Object.assign(icon.style, {
         width: badge.size || 'var(--icon-size-large)',
         height: badge.size || 'var(--icon-size-large)',
+        objectFit: 'contain',
+        flexShrink: '0',
         cursor: 'pointer',
     });
     applyBadgeIconStyle(icon, badge);
@@ -413,7 +431,9 @@ function createHeaderBadge(parentContainer, badge) {
     }
 
     if (badge.tooltip) {
-        addTooltip(iconContainer, badge.tooltip, { position: 'bottom' });
+        addTooltip(iconContainer, getBadgeTooltip(badge), {
+            position: 'bottom',
+        });
     }
 
     if (badge.shiny) {
@@ -468,7 +488,6 @@ function createTextHeaderBadge(parentContainer, badgeName) {
     const badgeElement = document.createElement('span');
     badgeElement.textContent = badgeName.replace(/_/g, ' ');
     badgeElement.className = 'roflux-text-badge';
-
 
     parentContainer.appendChild(badgeElement);
 }

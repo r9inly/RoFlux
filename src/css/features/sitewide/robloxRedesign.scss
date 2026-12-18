@@ -1,0 +1,87 @@
+// Roblox redesign: game card size + corner style (set on <html> by robloxRedesign.js).
+
+$card-selector: ':is(.game-cards .game-card, li.game-tile)';
+
+@mixin card-size($width) {
+    #{$card-selector} {
+        width: $width !important;
+        height: auto !important;
+        flex-shrink: 0 !important;
+    }
+    .game-card-thumb-container,
+    .game-card-thumb {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1;
+    }
+    .game-grid {
+        grid-template-columns: repeat(auto-fill, minmax($width, 1fr)) !important;
+    }
+}
+
+html[data-roflux-card-size='small'] {
+    @include card-size(128px);
+
+    #{$card-selector} .game-card-name {
+        font-size: 13px;
+    }
+}
+
+html[data-roflux-card-size='large'] {
+    @include card-size(212px);
+
+    #{$card-selector} .game-card-name {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 543px) {
+    html[data-roflux-card-size='small'] {
+        @include card-size(88px);
+    }
+    html[data-roflux-card-size='large'] {
+        @include card-size(132px);
+    }
+}
+
+// Corner style
+@mixin corners($thumb, $card, $button) {
+    .game-card-thumb-container,
+    .game-card-thumb,
+    .thumbnail-2d-container:not(.avatar-card-image):not([class*='headshot']),
+    .sdui-tile-image-container,
+    .item-card-thumb-container {
+        border-radius: $thumb !important;
+        overflow: hidden;
+    }
+    .section-content,
+    .container-list,
+    .rbx-tabs-horizontal,
+    .game-carousel,
+    .dropdown-menu,
+    .modal-content {
+        border-radius: $card !important;
+    }
+    .btn-primary-md,
+    .btn-secondary-md,
+    .btn-control-md,
+    .btn-growth-md,
+    .btn-common-play-game-lg,
+    .btn-primary-lg,
+    .btn-secondary-lg,
+    .btn-control-sm,
+    .btn-primary-sm,
+    .btn-secondary-sm,
+    .input-field,
+    .form-control {
+        border-radius: $button !important;
+    }
+}
+
+html[data-roflux-corners='soft'] {
+    @include corners(12px, 14px, 10px);
+}
+
+html[data-roflux-corners='round'] {
+    @include corners(20px, 22px, 999px);
+}

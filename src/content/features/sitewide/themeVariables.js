@@ -9,6 +9,7 @@ import {
     THEME_VARIABLES_ENABLED_SETTING,
     THEME_VARIABLES_MODES,
     THEME_VARIABLES_SETTING,
+    getLookPreset,
     getPresetClasses,
     hexaToRgba,
     sanitizeThemeVariables,
@@ -204,6 +205,8 @@ export function withoutThemeVariables(callback) {
     }
 }
 
+const LOOK_PRESET_SETTING = 'robloxLookPreset';
+
 async function applyStoredThemeVariables(changes = null) {
     const isEnabled = changes?.[THEME_VARIABLES_ENABLED_SETTING]
         ? changes[THEME_VARIABLES_ENABLED_SETTING].newValue === true
@@ -211,7 +214,23 @@ async function applyStoredThemeVariables(changes = null) {
     const config = changes?.[THEME_VARIABLES_SETTING]
         ? changes[THEME_VARIABLES_SETTING].newValue
         : await settings[THEME_VARIABLES_SETTING];
-    applyThemeVariables(config || DEFAULT_THEME_VARIABLES, isEnabled);
+    const lookId = changes?.[LOOK_PRESET_SETTING]
+        ? changes[LOOK_PRESET_SETTING].newValue
+        : await settings[LOOK_PRESET_SETTING];
+    const look = getLookPreset(lookId);
+
+    // A look preset sits underneath the user's own colours.
+    const own = sanitizeThemeVariables(config || DEFAULT_THEME_VARIABLES);
+    const merged = look
+        ? {
+              preset: isEnabled ? own.preset : '',
+              themeId: isEnabled ? own.themeId : '',
+              dark: { ...look.theme.dark, ...(isEnabled ? own.dark : {}) },
+              light: { ...look.theme.light, ...(isEnabled ? own.light : {}) },
+          }
+        : own;
+    document.documentElement.dataset.rofluxLook = look ? look.id : '';
+    applyThemeVariables(merged, isEnabled || Boolean(look));
 }
 
 let initialized = false;
@@ -222,7 +241,8 @@ export function init() {
         if (areaName !== 'local') return;
         if (
             changes[THEME_VARIABLES_SETTING] ||
-            changes[THEME_VARIABLES_ENABLED_SETTING]
+            changes[THEME_VARIABLES_ENABLED_SETTING] ||
+            changes[LOOK_PRESET_SETTING]
         ) {
             applyStoredThemeVariables(changes).catch((error) =>
                 console.error(

@@ -55,21 +55,33 @@ jobs:
         if: steps.exists.outputs.skip == 'false'
         run: |
           PREV=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          if [ -n "$PREV" ]; then RANGE="$PREV..HEAD"; else RANGE="-n 30 HEAD"; fi
           {
-            echo "## How to update"
-            echo
-            echo "**Chrome / Edge:** download \`RoFlux-chrome.zip\`, unzip it over your current RoFlux folder (replace all files), then open \`chrome://extensions\` and click the reload button on RoFlux. Your settings are kept."
-            echo
-            echo "**Firefox:** download \`RoFlux-firefox.zip\` and load it again from \`about:debugging\`."
-            echo
             echo "## Changes"
             echo
-            if [ -n "$PREV" ]; then
-              git log "$PREV..HEAD" --pretty='- %s' --no-merges
-            else
-              git log --pretty='- %s' --no-merges -n 30
-            fi
+            # Each commit: its title in bold, then the bullet points from its message.
+            git log $RANGE --no-merges --format='%s%x1f%b%x1e' | python3 -c '
+          import sys
+          for entry in sys.stdin.read().split("\x1e"):
+              if not entry.strip():
+                  continue
+              subject, _, body = entry.strip("\n").partition("\x1f")
+              lines = [l.rstrip() for l in body.splitlines() if l.strip()]
+              if lines:
+                  print(f"\n**{subject.strip()}**\n")
+                  print("\n".join(lines))
+                  print()
+              else:
+                  print(f"- {subject.strip()}")
+          '
+            echo
+            echo "## How to update"
+            echo
+            echo "**Chrome / Edge / Brave:** download \`RoFlux-chrome.zip\`, unzip it over your current RoFlux folder (replace all files), then open \`chrome://extensions\` and click the reload button on RoFlux. Your settings are kept."
+            echo
+            echo "**Firefox:** download \`RoFlux-firefox.zip\` and load it again from \`about:debugging\`."
           } > notes.md
+          cat notes.md
 
       - name: Publish release
         if: steps.exists.outputs.skip == 'false'

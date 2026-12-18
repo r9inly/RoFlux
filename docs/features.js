@@ -123,6 +123,7 @@ window.ROFLUX_FEATURES = [
   "id": "Home",
   "title": "Home",
   "features": [
+   "Show Your Playtime on Home",
    "Greet Me on the Home Page",
    "Sort Continue by When You Last Played",
    "Pin Friends to the Front",
@@ -281,6 +282,9 @@ window.ROFLUX_FEATURES = [
   "id": "WebsiteCustomization",
   "title": "Website Customization",
   "features": [
+   "Look Preset",
+   "Game Card Size",
+   "Corner Style",
    "Custom Background Image",
    "2016 Roblox Look",
    "Custom Theme Colors",

@@ -67,6 +67,7 @@ import { init as initWideTilePlayerCounts } from './features/sitewide/wideTilePl
 import { init as initPaymentMethodBonusItems } from './features/paymentmethods/bonusItems.js';
 import { init as initBackgroundImage } from './features/sitewide/backgroundImage.js';
 import { init as initThemeVariables } from './features/sitewide/themeVariables.js';
+import { init as initRobloxRedesign } from './features/sitewide/robloxRedesign.js';
 import { init as initFreeRobloxPlusThemes } from './features/sitewide/freeRobloxPlusThemes.js';
 import { init as initVoiceBanIndicator } from './features/sitewide/voiceBanIndicator.js';
 import { initNotificationCenter as initReceiveRobuxNotificationCenter } from './features/plus/sendRobux.js';
@@ -363,6 +364,7 @@ const featureRoutes = [
             initFreeRobloxPlusThemes,
             initCustomThemeEditor,
             initThemeVariables,
+            initRobloxRedesign,
             initReceiveRobuxNotificationCenter,
             initGameOutfits,
             initQuickPrivacyTogglesNav,

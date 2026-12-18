@@ -128,8 +128,6 @@ let donatorGameUnblockConsentId = 0;
 let parentAttchedToAccount = false;
 let parentAttchedToAccountChecked = false;
 
-const CHANGELOGS_ENDPOINT = '/static/json/changelogs.json';
-
 const RESTRICTION_LEVELS = [
     'standing.levels.none',
     'standing.levels.limited',
@@ -208,14 +206,115 @@ document.addEventListener('roflux:moderationStatusUpdated', (event) => {
     }
 });
 
-function renderChangelogRelease(release) {
+// Changelogs come straight from the GitHub releases, so every published
+// version shows up here without any extra setup. Cached for 30 minutes.
+const CHANGELOG_RELEASES_URL =
+    'https://api.github.com/repos/r9inly/RoFlux/releases?per_page=30';
+const CHANGELOG_RELEASES_PAGE = 'https://github.com/r9inly/RoFlux/releases';
+const CHANGELOG_CACHE_KEY = 'roflux_changelog_cache';
+const CHANGELOG_CACHE_MS = 30 * 60 * 1000;
+const CHANGELOG_PAGE_SIZE = 5;
+
+function parseChangelogVersion(value) {
+    const match = String(value || '').match(/v?(\d+)\.(\d+)\.(\d+)/);
+    return match ? match.slice(1, 4).map(Number) : null;
+}
+
+function compareChangelogVersions(a, b) {
+    const va = parseChangelogVersion(a) || [0, 0, 0];
+    const vb = parseChangelogVersion(b) || [0, 0, 0];
+    for (let i = 0; i < 3; i += 1) {
+        if (va[i] !== vb[i]) return va[i] - vb[i];
+    }
+    return 0;
+}
+
+// Keep only the "Changes" part of the release notes (the download steps are
+// for GitHub visitors, not for people already using RoFlux).
+function getChangelogNotes(body) {
+    const text = String(body || '').replace(/\r\n/g, '\n');
+    const match = text.match(
+        /^##\s*Changes\s*\n([\s\S]*?)(?=^##\s|$(?![\s\S]))/m,
+    );
+    const notes = (match ? match[1] : text).trim();
+    // "v1.0.8: summary" lines repeat the version shown on the card.
+    return notes.replace(
+        /^(\s*[-*]\s*|\*\*)(?:RoFlux\s+)?v\d+\.\d+\.\d+:\s*/gim,
+        '$1',
+    );
+}
+
+function getChangelogSummary(release, notes) {
+    const firstLine = String(notes || '')
+        .split('\n')
+        .map((line) => line.replace(/^[-*\s]+|\*\*/g, '').trim())
+        .find(Boolean);
+    if (!firstLine) return '';
+    const summary = firstLine.charAt(0).toUpperCase() + firstLine.slice(1);
+    return summary.length > 90 ? `${summary.slice(0, 87)}…` : summary;
+}
+
+function formatChangelogDate(iso) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return { full: '', relative: '' };
+    const full = date.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+    });
+    const diff = Date.now() - date.getTime();
+    const minutes = Math.round(diff / 60000);
+    let relative = '';
+    if (minutes < 60)
+        relative = minutes <= 1 ? 'just now' : `${minutes} min ago`;
+    else if (minutes < 60 * 24) relative = `${Math.round(minutes / 60)} h ago`;
+    else if (minutes < 60 * 24 * 30)
+        relative = `${Math.round(minutes / 1440)} d ago`;
+    return { full, relative };
+}
+
+function createChangelogPill(text, kind) {
+    const pill = document.createElement('span');
+    pill.className = 'roflux-changelog-pill';
+    pill.dataset.kind = kind;
+    pill.textContent = text;
+    return pill;
+}
+
+function createChangelogLink(text, href, primary = false) {
+    const link = document.createElement('a');
+    link.className = primary
+        ? 'roflux-changelog-link roflux-changelog-link-primary roflux-shine'
+        : 'roflux-changelog-link';
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = text;
+    return link;
+}
+
+function renderChangelogRelease(release, context) {
     release = release && typeof release === 'object' ? release : {};
+    const version = release.tag_name || release.name || '';
+    const notes = getChangelogNotes(release.body);
+    const isCurrent =
+        compareChangelogVersions(version, context.currentVersion) === 0;
+    const isNewer =
+        compareChangelogVersions(version, context.currentVersion) > 0;
 
     const card = document.createElement('article');
     card.className = 'roflux-changelog-card';
+    if (isCurrent) card.dataset.current = 'true';
+    if (isNewer) card.dataset.newer = 'true';
 
     const header = document.createElement('div');
     header.className = 'roflux-changelog-header';
+
+    const badge = document.createElement('span');
+    badge.className = 'roflux-changelog-version';
+    badge.textContent = parseChangelogVersion(version)
+        ? `v${parseChangelogVersion(version).join('.')}`
+        : version || ui('changelogs.untitledRelease');
 
     const titleGroup = document.createElement('div');
     titleGroup.className = 'roflux-changelog-title-group';
@@ -223,111 +322,225 @@ function renderChangelogRelease(release) {
     const title = document.createElement('h3');
     title.className = 'roflux-changelog-title';
     title.textContent =
-        release.name || release.tag_name || ui('changelogs.untitledRelease');
+        getChangelogSummary(release, notes) ||
+        release.name ||
+        ui('changelogs.untitledRelease');
 
-    if (isCurrentChangelogRelease(release)) {
-        const currentPill = document.createElement('span');
-        currentPill.className = 'roflux-changelog-current-pill';
-        currentPill.textContent = ui('changelogs.current');
-        currentPill.setAttribute('aria-label', ui('changelogs.current'));
-        title.appendChild(currentPill);
+    const meta = document.createElement('div');
+    meta.className = 'roflux-changelog-dates';
+    const date = formatChangelogDate(release.published_at);
+    if (date.full) {
+        const when = document.createElement('span');
+        when.textContent = date.relative
+            ? `${date.relative} · ${date.full}`
+            : date.full;
+        meta.appendChild(when);
     }
+    if (release.id === context.latestId)
+        meta.appendChild(
+            createChangelogPill(ui('changelogs.latest'), 'latest'),
+        );
+    if (isCurrent)
+        meta.appendChild(
+            createChangelogPill(ui('changelogs.current'), 'current'),
+        );
+    if (isNewer)
+        meta.appendChild(createChangelogPill(ui('changelogs.newer'), 'newer'));
 
-    const dates = document.createElement('div');
-    dates.className = 'roflux-changelog-dates';
+    titleGroup.append(title, meta);
+    header.append(badge, titleGroup);
 
-    if (release.published_date) {
-        const githubDate = document.createElement('span');
-        githubDate.textContent = `${ui('changelogs.github')}: ${release.published_date}`;
-        dates.appendChild(githubDate);
-    }
-
-    if (release.chrome_release_date) {
-        const chromeDate = document.createElement('span');
-        chromeDate.textContent = `${ui('changelogs.chrome')}: ${release.chrome_release_date}`;
-        dates.appendChild(chromeDate);
-    }
-
-    titleGroup.append(title, dates);
-
-    header.appendChild(titleGroup);
-
+    // The first line is shown as the card title, so drop it from the body.
+    const bodyNotes = notes
+        .split('\n')
+        .filter((line, index, lines) => {
+            const firstIndex = lines.findIndex((l) => l.trim());
+            return index !== firstIndex;
+        })
+        .join('\n')
+        .trim();
     const body = document.createElement('div');
     body.className = 'roflux-changelog-body';
-    body.innerHTML =
-        parseUntrustedMarkdown(release.body, {
+    if (bodyNotes) {
+        body.innerHTML = parseUntrustedMarkdown(bodyNotes, {
             fullMarkdown: true,
             githubMentions: true,
-        }) || ui('changelogs.noNotes');
+        });
+    }
 
-    card.append(header, body);
+    const footer = document.createElement('div');
+    footer.className = 'roflux-changelog-footer';
+    if (isNewer) {
+        const isFirefox = navigator.userAgent.includes('Firefox');
+        const asset = (release.assets || []).find((item) =>
+            String(item?.name || '')
+                .toLowerCase()
+                .includes(isFirefox ? 'firefox' : 'chrome'),
+        );
+        if (asset?.browser_download_url) {
+            footer.appendChild(
+                createChangelogLink(
+                    ui('changelogs.download'),
+                    asset.browser_download_url,
+                    true,
+                ),
+            );
+        }
+    }
+    if (release.html_url) {
+        footer.appendChild(
+            createChangelogLink(
+                ui('changelogs.viewOnGithub'),
+                release.html_url,
+            ),
+        );
+    }
+
+    card.appendChild(header);
+    if (body.childElementCount || body.textContent.trim())
+        card.appendChild(body);
+    if (footer.childElementCount) card.appendChild(footer);
     return card;
 }
 
-function isCurrentChangelogRelease(release) {
-    const currentVersion = chrome.runtime.getManifest()?.version;
-    if (!currentVersion) return false;
+function renderChangelogSummary(releases, currentVersion) {
+    const latest = releases[0];
+    const latestVersion = latest?.tag_name || '';
+    const behind = releases.filter(
+        (release) =>
+            compareChangelogVersions(release.tag_name, currentVersion) > 0,
+    ).length;
 
-    const normalizeVersion = (value) => {
-        const match = String(value || '').match(
-            /\bv?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)\b/,
-        );
-        return match ? match[1] : null;
-    };
+    const card = document.createElement('div');
+    card.className = 'roflux-changelog-summary';
+    card.dataset.state = behind ? 'behind' : 'current';
 
-    const normalizedCurrentVersion = normalizeVersion(currentVersion);
-    return [release.version, release.tag_name, release.name]
-        .map(normalizeVersion)
-        .some((version) => version && version === normalizedCurrentVersion);
+    const icon = document.createElement('span');
+    icon.className = 'roflux-changelog-summary-dot';
+
+    const text = document.createElement('div');
+    text.className = 'roflux-changelog-summary-text';
+    const heading = document.createElement('strong');
+    heading.textContent = behind
+        ? ui('changelogs.updateAvailable', {
+              version: latestVersion.replace(/^v/i, ''),
+          })
+        : ui('changelogs.upToDate');
+    const sub = document.createElement('span');
+    sub.textContent = behind
+        ? ui('changelogs.behindBy', { count: behind, version: currentVersion })
+        : ui('changelogs.onVersion', {
+              version: currentVersion,
+              count: releases.length,
+          });
+    text.append(heading, sub);
+
+    card.append(
+        icon,
+        text,
+        createChangelogLink(
+            ui('changelogs.allReleases'),
+            CHANGELOG_RELEASES_PAGE,
+        ),
+    );
+    return card;
 }
 
 async function getChangelogs() {
-    const response = await callRobloxApi({
-        subdomain: 'www',
-        endpoint: CHANGELOGS_ENDPOINT,
-        method: 'GET',
-        isRofluxApi: true,
-    });
-
-    if (!response.ok) {
-        throw new Error(`Changelog request failed with ${response.status}`);
+    const stored = await chrome.storage.local
+        .get(CHANGELOG_CACHE_KEY)
+        .then((data) => data?.[CHANGELOG_CACHE_KEY])
+        .catch(() => null);
+    if (stored?.releases && Date.now() - stored.at < CHANGELOG_CACHE_MS) {
+        return stored.releases;
     }
+    try {
+        const response = await fetch(CHANGELOG_RELEASES_URL, {
+            headers: { Accept: 'application/vnd.github+json' },
+        }); // Verified
+        if (!response.ok) {
+            throw new Error(`Changelog request failed with ${response.status}`);
+        }
+        const data = await response.json();
+        const releases = (Array.isArray(data) ? data : [])
+            .filter((release) => !release.draft && !release.prerelease)
+            .map((release) => ({
+                id: release.id,
+                tag_name: release.tag_name,
+                name: release.name,
+                body: release.body,
+                html_url: release.html_url,
+                published_at: release.published_at,
+                assets: (release.assets || []).map((asset) => ({
+                    name: asset.name,
+                    browser_download_url: asset.browser_download_url,
+                })),
+            }))
+            .sort((a, b) => compareChangelogVersions(b.tag_name, a.tag_name));
+        chrome.storage.local
+            .set({ [CHANGELOG_CACHE_KEY]: { at: Date.now(), releases } })
+            .catch(() => {});
+        return releases;
+    } catch (error) {
+        if (stored?.releases) return stored.releases;
+        throw error;
+    }
+}
 
-    const data = await response.json();
-    return Array.isArray(data?.releases) ? data.releases : [];
+function createChangelogStatus(text) {
+    const status = document.createElement('div');
+    status.className = 'roflux-changelog-status';
+    status.textContent = text;
+    return status;
 }
 
 async function renderChangelogs(container) {
-    container.innerHTML = '';
-
-    const loading = document.createElement('div');
-    loading.className = 'roflux-changelog-status';
-    loading.textContent = ui('changelogs.loading');
-    container.appendChild(loading);
+    container.replaceChildren(createChangelogStatus(ui('changelogs.loading')));
 
     try {
         const releases = await getChangelogs();
-        container.innerHTML = '';
-
         if (!releases.length) {
-            const empty = document.createElement('div');
-            empty.className = 'roflux-changelog-status';
-            empty.textContent = ui('changelogs.empty');
-            container.appendChild(empty);
+            container.replaceChildren(
+                createChangelogStatus(ui('changelogs.empty')),
+            );
             return;
         }
 
-        releases.forEach((release) => {
-            container.appendChild(renderChangelogRelease(release));
-        });
+        const context = {
+            currentVersion: chrome.runtime.getManifest()?.version || '',
+            latestId: releases[0]?.id,
+        };
+        const list = document.createElement('div');
+        list.className = 'roflux-changelog-list';
+        container.replaceChildren(
+            renderChangelogSummary(releases, context.currentVersion),
+            list,
+        );
+
+        let shown = 0;
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'roflux-changelog-more';
+        const showMore = () => {
+            const next = releases.slice(shown, shown + CHANGELOG_PAGE_SIZE);
+            next.forEach((release) =>
+                list.appendChild(renderChangelogRelease(release, context)),
+            );
+            shown += next.length;
+            if (shown >= releases.length) more.remove();
+            else
+                more.textContent = ui('changelogs.showOlder', {
+                    count: releases.length - shown,
+                });
+        };
+        more.addEventListener('click', showMore);
+        container.appendChild(more);
+        showMore();
     } catch (error) {
         console.warn('RoFlux: Failed to load changelogs', error);
-        container.innerHTML = '';
-
-        const errorMessage = document.createElement('div');
-        errorMessage.className = 'roflux-changelog-status';
-        errorMessage.textContent = ui('changelogs.loadFailed');
-        container.appendChild(errorMessage);
+        container.replaceChildren(
+            createChangelogStatus(ui('changelogs.loadFailed')),
+        );
     }
 }
 
