@@ -12,7 +12,7 @@ PERKS_FOR_EVERYONE = "true"
 # Roblox OAuth app client ID (the secret goes in a Worker secret, not here).
 ROBLOX_CLIENT_ID = ""
 # Comma-separated universe IDs of public games you own, used for backup sign-in.
-FALLBACK_UNIVERSE_IDS = ""
+FALLBACK_UNIVERSE_IDS = "6636123928,10472427149,10473806219"
 GITHUB_REPO = "r9inly/RoFlux"
 
 [[d1_databases]]

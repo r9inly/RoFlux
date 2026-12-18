@@ -49,6 +49,7 @@ import { createOverlay } from '../../core/ui/overlay.js';
 import { createInteractiveTimestamp } from '../../core/ui/time/time.js';
 import { createStyledInput } from '../../core/ui/catalog/input.js';
 import { getAuthenticatedUserId } from '../../core/user.js';
+import { renderOwnerStoreTools } from './ownerStoreTools.js';
 import {
     parseMarkdown,
     parseUntrustedMarkdown,
@@ -100,6 +101,29 @@ import { CUSTOM_ADDED_TAGS } from '../../core/utils/purifyCfg.js';
 import { OTHER_CONTRIBUTIONS } from '../../core/configs/otherContributions.js';
 import { getCatalogItemDetails } from '../../core/apis/catalog.js';
 import { ROFLUX_API_HOST } from '../../core/apiConfig.js';
+
+// Saves the equipped border to your RoFlux account, which is what makes it show
+// on your profile and for other RoFlux users. Says so when the save fails
+// instead of showing "Equipped" for a border that was never saved.
+async function saveEquippedBorder(link) {
+    try {
+        const saved = await updateUserSettingViaApi('border', link);
+        if (saved === false) {
+            showSystemAlert(
+                "Couldn't save your border. You need to be signed in to RoFlux for it to show on your profile. Try again in a moment.",
+                'warning',
+            );
+            return false;
+        }
+        return true;
+    } catch (error) {
+        showSystemAlert(
+            error?.userMessage || "Couldn't save your border. Try again in a moment.",
+            'warning',
+        );
+        return false;
+    }
+}
 
 const assets = getAssets();
 const ui = (key, options) => ts(`settings.ui.${key}`, options);
@@ -1668,7 +1692,10 @@ async function openBorderOverlay(
             { position: 'top' },
         );
         actionBtn.onclick = async () => {
-            updateUserSettingViaApi('border', variant.link).catch(() => {});
+            actionBtn.disabled = true;
+            const saved = await saveEquippedBorder(variant.link);
+            actionBtn.disabled = false;
+            if (!saved) return;
             updatePreviewAndUI(
                 variant.value,
                 variant.link,
@@ -4930,11 +4957,14 @@ function createEquipButton(
         const val = pill.getAttribute('data-equip-btn');
 
         if (currentText === ui('store.equipped')) {
-            updateUserSettingViaApi('border', '').catch(() => {});
+            if (!(await saveEquippedBorder(''))) return;
             updatePreviewAndUI('none', null, container, previewHolder);
         } else if (currentText === ui('store.equip')) {
             const link = pill.getAttribute('data-variant-link');
-            updateUserSettingViaApi('border', link).catch(() => {});
+            pill.classList.add('is-loading');
+            const saved = await saveEquippedBorder(link);
+            pill.classList.remove('is-loading');
+            if (!saved) return;
             updatePreviewAndUI(val, link, container, previewHolder);
         } else if (currentText === ui('store.buy')) {
             openBorderOverlay(
@@ -5202,6 +5232,7 @@ export async function updateContent(buttonInfo, contentContainer) {
     }
 
     if (buttonId === 'store') {
+        renderOwnerStoreTools(contentContainer);
         const borderContainer = contentContainer.querySelector(
             '#roflux-store-border-container',
         );
