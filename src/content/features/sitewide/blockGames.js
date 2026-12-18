@@ -12,10 +12,18 @@ const CARD_ROOTS = [
     'li.game-card',
     '.grid-tile',
     '.grid-item-container',
+    '.featured-grid-item-container',
+    '.game-card-container',
+    '[data-testid="game-tile"]',
     '.sdui-game-tile',
     '.roflux-game-card',
+    '.roflux-quick-search-result',
+    '.navbar-search-option',
     'nav li',
 ].join(', ');
+// Rows where a hover button would get in the way (search suggestions, sidebar).
+const NO_BUTTON =
+    'nav, .navbar-search, .roflux-quick-search-result, .navbar-search-option';
 
 let blocked = new Map();
 let showCardButtons = true;
@@ -90,7 +98,7 @@ async function blockFromCard(placeId, name) {
 
 // --- cards -------------------------------------------------------------
 function addCardButton(root, placeId) {
-    if (!showCardButtons || root.closest('nav')) return;
+    if (!showCardButtons || root.closest(NO_BUTTON)) return;
     if (root.querySelector(':scope > .roflux-block-card-button')) return;
     root.classList.add('roflux-blockable');
     const button = document.createElement('button');
