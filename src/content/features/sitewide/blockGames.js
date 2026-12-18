@@ -107,13 +107,44 @@ function addCardButton(root, placeId) {
     root.appendChild(button);
 }
 
+function isShown(element) {
+    return (
+        !element.classList.contains(HIDDEN_CLASS) &&
+        getComputedStyle(element).display !== 'none'
+    );
+}
+
+// The box that takes up space in a row or grid. Some rows (like RoFlux's
+// Continue row) wrap each card in an extra slot, and hiding only the card
+// would leave an empty gap where it was.
+function slotFor(root) {
+    let slot = root;
+    for (let i = 0; i < 4; i += 1) {
+        const parent = slot.parentElement;
+        if (!parent || parent === document.body) break;
+        if (/^(UL|OL|NAV|MAIN|SECTION)$/.test(parent.tagName)) break;
+        const others = [...parent.children].filter(
+            (child) => child !== slot && isShown(child),
+        );
+        if (others.length) break;
+        slot = parent;
+    }
+    return slot;
+}
+
+function hideCard(root, placeId) {
+    const slot = slotFor(root);
+    slot.dataset.rofluxPlaceId = placeId;
+    slot.classList.add(HIDDEN_CLASS);
+}
+
 function processLink(link) {
     const placeId = placeIdFromHref(link.getAttribute('href'));
     if (!placeId) return;
     const root = link.closest(CARD_ROOTS);
     if (!root) return;
     root.dataset.rofluxPlaceId = placeId;
-    if (blocked.has(placeId)) root.classList.add(HIDDEN_CLASS);
+    if (blocked.has(placeId)) hideCard(root, placeId);
     else addCardButton(root, placeId);
 }
 
