@@ -230,7 +230,40 @@ async function requestServerOffer({ sdp, placeId, device }) {
             `${response.status} ${text}`.trim().slice(0, MAX_ERROR_LENGTH),
         );
     }
-    return response.json();
+    return readServerAnswer(await response.json());
+}
+
+// Roblox's reply is { answer, refusal, region }. Older replies were the
+// session description itself, so both shapes are accepted.
+function readServerAnswer(data) {
+    const refusal = data?.refusal;
+    const answer = data?.answer ?? (data?.sdp ? data : null);
+    if (refusal || !answer) {
+        throw new CloudRefusalError(String(refusal || 'NoAnswer'));
+    }
+    if (typeof answer === 'string') return { type: 'answer', sdp: answer };
+    if (typeof answer?.sdp === 'string') {
+        return { type: answer.type || 'answer', sdp: answer.sdp };
+    }
+    throw new CloudRefusalError('NoAnswer');
+}
+
+class CloudRefusalError extends Error {
+    constructor(reason) {
+        super(reason);
+        this.reason = reason;
+    }
+}
+
+function describeRefusal(reason) {
+    const known = {
+        NoCapacity: 'cloudPlay.refusals.noCapacity',
+        NoAnswer: 'cloudPlay.refusals.noAnswer',
+    };
+    return ts(known[reason] || 'cloudPlay.refusals.other', {
+        reason,
+        interpolation: { escapeValue: false },
+    });
 }
 
 class CloudSession {
@@ -440,6 +473,7 @@ class CloudSession {
                 this.end(
                     ts('cloudPlay.timedOut', {
                         state: `${pc.connectionState} / ICE ${pc.iceConnectionState}`,
+                        interpolation: { escapeValue: false },
                     }),
                 );
             }, CONNECT_TIMEOUT_MS);
@@ -452,12 +486,17 @@ class CloudSession {
             this.bindInput();
         } catch (error) {
             console.warn('RoFlux: Cloud Play failed to start', error);
+            if (error instanceof CloudRefusalError) {
+                this.end(describeRefusal(error.reason));
+                return;
+            }
             this.end(
                 ts('cloudPlay.failed', {
                     error: String(error?.message || error).slice(
                         0,
                         MAX_ERROR_LENGTH,
                     ),
+                    interpolation: { escapeValue: false },
                 }),
             );
         }
