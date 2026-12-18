@@ -45,13 +45,43 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!failed) return;
             dot.className = 'dot';
             title.textContent = "Couldn't check for updates";
-            sub.textContent = 'GitHub may be unreachable. Try again later.';
+            sub.textContent = 'Try again in a few minutes.';
             actions.hidden = true;
             return;
         }
 
         if (info.releaseUrl) releaseUrl = info.releaseUrl;
         const checked = timeAgo(info.checkedAt);
+
+        if (info.store) {
+            const download = $('download-link');
+            download.hidden = true;
+            if (info.updateAvailable) {
+                dot.className = 'dot warn';
+                title.textContent = info.latest
+                    ? `Update ready: v${info.latest}`
+                    : 'Update ready';
+                sub.textContent = info.ready
+                    ? 'Downloaded. Restart RoFlux to finish.'
+                    : 'Downloading in the background…';
+                $('update-link-text').textContent = 'Restart to update';
+                $('update-link').onclick = (event) => {
+                    event.preventDefault();
+                    $('update-link-text').textContent = 'Restarting…';
+                    chrome.runtime.sendMessage({ action: 'roflux:applyUpdate' }, () => {
+                        void chrome.runtime.lastError;
+                        window.close();
+                    });
+                };
+                actions.hidden = false;
+            } else {
+                dot.className = 'dot good';
+                title.textContent = "You're up to date";
+                sub.textContent = `Updates install automatically${checked ? ` · checked ${checked}` : ''}`;
+                actions.hidden = true;
+            }
+            return;
+        }
 
         if (info.updateAvailable) {
             dot.className = 'dot warn';
