@@ -367,6 +367,16 @@ export const SETTINGS_CONFIG = {
                 type: 'checkbox',
                 default: true,
             },
+            priceWatchButtonEnabled: {
+                label: 'Watch Price Button',
+                description: [
+                    'Adds a Watch Price button under the price on item and bundle pages.',
+                    '**Good to know:** Watched items are checked every 5 minutes. To get an alert when the price drops, turn on Browser Notifications and Price Drops in the Notifications section.',
+                ],
+                type: 'checkbox',
+                default: true,
+                storageKey: ['roflux_price_watch'],
+            },
             itemTradingEnabled: {
                 label: 'Show Trading Values on Item Pages',
                 description: [
@@ -380,6 +390,15 @@ export const SETTINGS_CONFIG = {
     Games: {
         title: 'Experiences',
         settings: {
+            gameLiveStatsEnabled: {
+                label: 'Show Live Stats on Experience Pages',
+                description: [
+                    'Adds a Live Stats card under an experience\'s details: players right now (updated every minute), like ratio, favorites, visits per day and when it was last updated.',
+                    '**Good to know:** The player graph is built from readings RoFlux saves each time you open the experience, so it fills in the more you visit. Nothing is sent to RoFlux\'s servers.',
+                ],
+                type: 'checkbox',
+                default: true,
+            },
             gameBookmarksEnabled: {
                 label: 'Bookmark Experiences',
                 description: [
@@ -1006,6 +1025,15 @@ export const SETTINGS_CONFIG = {
     Profile: {
         title: 'Profile',
         settings: {
+            profileHistoryEnabled: {
+                label: 'Show Account Age and Past Usernames',
+                description: [
+                    'Adds chips under someone\'s @username showing the date their account was made, how many days ago that was, and any usernames they used before.',
+                    '**Good to know:** Click \'Past names\' to see the full list. Roblox only keeps usernames that were changed, not display names.',
+                ],
+                type: 'checkbox',
+                default: true,
+            },
             userGamesEnabled: {
                 label: 'Show a User\'s Hidden Experiences',
                 description: [
@@ -2519,6 +2547,31 @@ export const SETTINGS_CONFIG = {
     Navigation: {
         title: 'Navigation',
         settings: {
+            commandPaletteEnabled: {
+                label: 'Quick Actions (Ctrl+K)',
+                description: [
+                    'Press Ctrl+K on any Roblox page to open a search box that goes anywhere: jump to a page, open a player\'s profile by username, search experiences or the Marketplace, or find a RoFlux setting.',
+                    'On/off settings can be switched right from the box, so you don\'t have to open the settings page.',
+                    '**Good to know:** On Mac it\'s Cmd+K. Hold Ctrl (or Cmd) when you press Enter to open the result in a new tab.',
+                ],
+                type: 'checkbox',
+                default: true,
+                childSettings: {
+                    commandPaletteShortcut: {
+                        label: 'Shortcut',
+                        description: [
+                            'The keys that open Quick Actions.',
+                        ],
+                        type: 'select',
+                        options: [
+                            { label: 'Ctrl+K', value: 'ctrlK' },
+                            { label: 'Ctrl+Shift+K', value: 'ctrlShiftK' },
+                            { label: '/ (when not typing)', value: 'slash' },
+                        ],
+                        default: 'ctrlK',
+                    },
+                },
+            },
             privacyTogglesEnabled: {
                 label: 'Privacy Shortcuts in the Top Bar',
                 description: [
@@ -2987,6 +3040,15 @@ export const SETTINGS_CONFIG = {
                         description:
                             [
                             'Notifies you when a pinned friend joins an experience.',
+                        ],
+                        type: 'checkbox',
+                        default: true,
+                    },
+                    priceDropNotificationsEnabled: {
+                        label: 'Price Drops',
+                        description: [
+                            'Notifies you when an item you watch gets cheaper. Click the notification to open the item.',
+                            '**Good to know:** Add items with the Watch Price button on their page.',
                         ],
                         type: 'checkbox',
                         default: true,

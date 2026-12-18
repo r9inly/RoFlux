@@ -16,6 +16,10 @@ import { showConfirmationPrompt } from '../ui/confirmationPrompt.js';
 import { ensureTouAgreement } from '../ui/tou/touAgreement.js';
 import { ts } from '../locale/i18n.js';
 import {
+    decorateSettingCard,
+    createRecommendedSetupCard,
+} from './settingDetails.js';
+import {
     getTranslationProgress,
     loadTranslationProgress,
 } from '../locale/translationProgress.js';
@@ -1268,6 +1272,8 @@ export function generateSingleSettingHTML(settingName, setting, REGIONS = {}) {
         });
     }
 
+    decorateSettingCard(settingContainer, controlsContainer, settingName);
+
     attachContributors(settingContainer, setting);
 
     if (setting.requiredPermissions && setting.requiredPermissions.length > 0) {
@@ -1490,6 +1496,8 @@ export function generateSettingsUI(section, REGIONS = {}) {
     const sectionConfig = SETTINGS_CONFIG[section];
 
     if (!sectionConfig) return fragment;
+
+    if (section === 'RoFlux') fragment.appendChild(createRecommendedSetupCard());
 
     for (const [settingName, setting] of Object.entries(
         sectionConfig.settings,

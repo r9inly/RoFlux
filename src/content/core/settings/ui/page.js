@@ -185,6 +185,7 @@ export async function checkRoFluxPage() {
                 contentContainer.innerHTML = DOMPurify.sanitize(
                     `<div id="settings-content" style="padding: 15px; text-align: center; color: var(--roflux-main-text-color);">${ts('settings.search.minLength')}</div>`,
                 );
+                contentContainer.appendChild(createSearchExamples());
             }
         } else if (settingsConfigKey && SETTINGS_CONFIG[settingsConfigKey]) {
             const settingsContent = document.createElement('div');
@@ -274,4 +275,38 @@ export async function checkRoFluxPage() {
             }
         });
     }
+}
+
+// Example searches under the empty search box, so people know they can type
+// what they want instead of a setting's exact name.
+const SEARCH_EXAMPLES = [
+    'make roblox faster',
+    'stop scams',
+    'save robux',
+    'notify me',
+    'hide ads',
+    'dark theme',
+    'old roblox look',
+    'streaming',
+];
+
+function createSearchExamples() {
+    const wrap = document.createElement('div');
+    wrap.className = 'roflux-search-examples';
+    const label = document.createElement('span');
+    label.textContent = 'Try searching for what you want:';
+    wrap.appendChild(label);
+    for (const example of SEARCH_EXAMPLES) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'roflux-search-example';
+        chip.textContent = example;
+        chip.addEventListener('click', () => {
+            const input = document.getElementById('settings-search-input');
+            if (input) input.value = example;
+            handleSearch({ target: { value: example } });
+        });
+        wrap.appendChild(chip);
+    }
+    return wrap;
 }

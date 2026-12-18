@@ -33,10 +33,13 @@ const PINNED_KEY = 'roflux_pinned_friends';
 const ICON_URL = 'public/Assets/icon-128.png';
 const ROLIMONS_ENDPOINT = '/v1/rolimons/limiteds';
 const ROLIMONS_TTL = 10 * 60 * 1000;
+const WATCH_KEY = 'roflux_price_watch';
+const PRICE_CHECK_EVERY = 5 * 60 * 1000;
 const SETTING_DEFAULTS = {
     browserNotificationsEnabled: false,
     tradeNotificationsEnabled: true,
     friendNotificationsEnabled: true,
+    priceDropNotificationsEnabled: true,
 };
 
 let api;
@@ -53,6 +56,7 @@ async function getEnabled() {
     return {
         trades: on && settings.tradeNotificationsEnabled,
         friends: on && settings.friendNotificationsEnabled,
+        prices: on && settings.priceDropNotificationsEnabled,
     };
 }
 
@@ -200,6 +204,65 @@ async function checkFriends(previous) {
     return playing;
 }
 
+// Watched items (added with the Watch Price button on item pages): alert
+// when the lowest price goes down.
+async function checkPrices(lastCheck) {
+    if (lastCheck && Date.now() - lastCheck < PRICE_CHECK_EVERY) return lastCheck;
+    const { [WATCH_KEY]: watch = [] } = await chrome.storage.local.get(WATCH_KEY);
+    if (!Array.isArray(watch) || !watch.length) return Date.now();
+
+    const updated = [...watch];
+    for (let start = 0; start < watch.length; start += 100) {
+        const chunk = watch.slice(start, start + 100);
+        const data = await getJson({
+            subdomain: 'catalog',
+            endpoint: '/v1/catalog/items/details',
+            method: 'POST',
+            body: {
+                items: chunk.map((item) => ({
+                    itemType: item.type,
+                    id: Number(item.id),
+                })),
+            },
+        }).catch(() => null);
+        for (const details of data?.data || []) {
+            const index = updated.findIndex(
+                (item) =>
+                    String(item.id) === String(details.id) &&
+                    item.type === details.itemType,
+            );
+            if (index < 0) continue;
+            const item = updated[index];
+            const price =
+                Number(details.lowestPrice) || Number(details.price) || 0;
+            if (!price) continue;
+            const before = Number(item.price) || 0;
+            if (before && price < before) {
+                const percent = Math.round(((before - price) / before) * 100);
+                notify(
+                    `roflux-price-${item.type}-${item.id}-${Date.now()}`,
+                    await t('notifications.priceDrop', {
+                        name: details.name || item.name,
+                    }),
+                    await t('notifications.priceDropDetail', {
+                        before: before.toLocaleString('en-US'),
+                        after: price.toLocaleString('en-US'),
+                        percent,
+                    }),
+                );
+            }
+            updated[index] = {
+                ...item,
+                name: details.name || item.name,
+                price,
+                checkedAt: Date.now(),
+            };
+        }
+    }
+    await chrome.storage.local.set({ [WATCH_KEY]: updated });
+    return Date.now();
+}
+
 async function check() {
     const enabled = await getEnabled();
     const { [STATE_KEY]: state = {} } =
@@ -211,15 +274,20 @@ async function check() {
     if (enabled.friends) state.friends = await checkFriends(state.friends);
     else delete state.friends;
 
+    if (enabled.prices) state.prices = await checkPrices(state.prices);
+    else delete state.prices;
+
     await chrome.storage.local.set({ [STATE_KEY]: state });
 }
 
 function onClicked(id) {
-    const [, type, placeId] = id.split('-');
+    const [, type, placeId, itemId] = id.split('-');
     const url =
         type === 'trade'
             ? 'https://www.roblox.com/trades'
-            : `https://www.roblox.com/games/${placeId}`;
+            : type === 'price'
+              ? `https://www.roblox.com/${placeId === 'Bundle' ? 'bundles' : 'catalog'}/${itemId}`
+              : `https://www.roblox.com/games/${placeId}`;
     chrome.tabs.create({ url });
     chrome.notifications.clear(id);
 }
@@ -229,8 +297,8 @@ export async function syncNotifications() {
     if (granted && !chrome.notifications.onClicked.hasListener(onClicked))
         chrome.notifications.onClicked.addListener(onClicked);
 
-    const { trades, friends } = await getEnabled();
-    const enabled = trades || friends;
+    const { trades, friends, prices } = await getEnabled();
+    const enabled = trades || friends || prices;
     if (enabled && !interval) {
         interval = setInterval(() => check().catch(() => {}), CHECK_INTERVAL);
         check().catch(() => {});
@@ -246,7 +314,9 @@ export function setupNotifications(callApi) {
     chrome.storage.onChanged.addListener((changes, namespace) => {
         if (
             namespace === 'local' &&
-            Object.keys(SETTING_DEFAULTS).some((key) => key in changes)
+            [...Object.keys(SETTING_DEFAULTS), WATCH_KEY].some(
+                (key) => key in changes,
+            )
         )
             syncNotifications();
     });

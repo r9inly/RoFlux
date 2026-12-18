@@ -37,7 +37,9 @@
 @use 'features/profile/header/badge_preview.scss';
 @use 'features/profile/header/early_access_programs.scss';
 @use 'features/games/tab/subplaces.scss';
+@use 'features/games/gameLiveStats.scss';
 @use 'features/settings/settings.scss';
+@use 'features/settings/settingDetails.scss';
 @use 'features/settings/bulkUnblock.scss';
 @use 'features/sitewide/navbar_profile.scss';
 @use 'features/settings/rofluxStore.scss';
@@ -79,6 +81,8 @@
 @use 'features/catalog/friendOwnership.scss';
 @use 'features/games/friendsPlayed.scss';
 @use 'features/catalog/ownedSince.scss';
+@use 'features/catalog/watchPrice.scss';
+@use 'features/sitewide/commandPalette.scss';
 @use 'features/trading/recentTradeItems.scss';
 @use 'features/trading/tradeQuickActions.scss';
 @use 'features/trading/tradeCompletedDate.scss';

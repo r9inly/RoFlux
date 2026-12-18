@@ -41,6 +41,7 @@ import { init as initUrlTracker } from './core/utils/trackers/urlTracker.js';
 import { init as initCustomFont } from './features/sitewide/customFont.js';
 import { init as initCyrillicFont } from './features/sitewide/cyrillicFont.js';
 import { init as initCustomFavicon } from './features/sitewide/customFavicon.js';
+import { init as initCommandPalette } from './features/sitewide/commandPalette.js';
 import { init as initCursorBuddy } from './features/sitewide/cursorBuddy.js';
 import { init as initTransactionsLink } from './features/navigation/transactionslink.js';
 import { init as initWebClientLink } from './features/navigation/webclientlink.js';
@@ -108,6 +109,7 @@ import { init as initLastEquipped } from './features/catalog/lastEquipped.js';
 import { init as initOwnedSince } from './features/catalog/ownedSince.js';
 import { init as initImprovedAttributes } from './features/catalog/improvedAttributes.js';
 import { init as initOwnedItemPrice } from './features/catalog/ownedItemPrice.js';
+import { init as initWatchPrice } from './features/catalog/watchPrice.js';
 import { init as initItemRender } from './features/catalog/ItemRender.js';
 import { init as initFriendOwnership } from './features/catalog/friendOwnership.js';
 import { init as initHiddenCatalog } from './features/catalog/hiddenCatalog.js';
@@ -141,6 +143,7 @@ import { init as initDeveloperProductsSection } from './features/games/Developer
 import { init as initDeveloperProductAutoBuy } from './features/games/developerProductAutoBuy.js';
 import { init as initBtrDonationWarning } from './features/games/btrDonationWarning.js';
 import { init as initHeatmap } from './features/games/tab/updateHistory.js';
+import { init as initGameLiveStats } from './features/games/gameLiveStats.js';
 import { init as initTotalSpentGames } from './features/games/tab/totalSpentGames.js';
 import { init as initEvents } from './features/games/about/events.js';
 import { init as initUnderReviewPill } from './features/games/underReviewPill.js';
@@ -210,6 +213,7 @@ import { init as initProfileViews } from './features/profile/header/profileViews
 import { init as initCreatorStats } from './features/profile/header/creatorStats.js';
 import { init as initProfilePronouns } from './features/profile/header/pronouns.js';
 import { init as initFollowsYou } from './features/profile/header/followsYou.js';
+import { init as initProfileHistory } from './features/profile/header/profileHistory.js';
 import { init as initProfileNotes } from './features/profile/header/profileNotes.js';
 import { init as initCurrentlyPlayingSubplace } from './features/profile/header/currentlyPlayingSubplace.js';
 import { init as initIdVerificationBadge } from './features/profile/header/idVerificationBadge.js';
@@ -332,6 +336,7 @@ const featureRoutes = [
             initCustomFont,
             initCyrillicFont,
             initCustomFavicon,
+            initCommandPalette,
             initCursorBuddy,
             initRobuxIcons,
             initMoreRobuxDigits,
@@ -414,6 +419,7 @@ const featureRoutes = [
             initOwnedSince,
             initImprovedAttributes,
             initOwnedItemPrice,
+            initWatchPrice,
             initItemRender,
             initFriendOwnership,
             initCatalogExplorer,
@@ -483,6 +489,7 @@ const featureRoutes = [
             initServerControls,
             initFriendsPlayed,
             initGameStatTimestamps,
+            initGameLiveStats,
         ],
     },
     // private games and game pages
@@ -569,6 +576,7 @@ const featureRoutes = [
             initLastPlayed,
             initProfilePronouns,
             initFollowsYou,
+            initProfileHistory,
             initProfileNotes,
             initCreatorStats,
             initProfileViews,

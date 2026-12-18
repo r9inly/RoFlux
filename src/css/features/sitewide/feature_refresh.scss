@@ -500,3 +500,65 @@ $glow: 0 0 18px
     max-height: none !important;
     object-fit: contain;
 }
+
+// Profile history chips (account age, past usernames)
+.roflux-history-row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.roflux-history-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--roflux-main-text-color, #fff) 14%, transparent);
+    background: color-mix(in srgb, var(--roflux-main-text-color, #fff) 5%, transparent);
+    color: var(--roflux-secondary-text-color);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+button.roflux-history-chip {
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded='true'] {
+        color: var(--roflux-main-text-color);
+        border-color: color-mix(in srgb, var(--roflux-accent, #f7f7f8) 45%, transparent);
+    }
+}
+
+.roflux-history-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 30;
+    display: grid;
+    gap: 4px;
+    min-width: 200px;
+    max-height: 260px;
+    overflow: auto;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--roflux-border-color, rgba(127, 127, 127, 0.25));
+    background: var(--roflux-container-background-color, #1b1c20);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+    color: var(--roflux-main-text-color);
+    font-size: 13px;
+
+    strong {
+        margin-bottom: 4px;
+        font-size: 12px;
+        color: var(--roflux-secondary-text-color);
+    }
+
+    &[hidden] {
+        display: none;
+    }
+}

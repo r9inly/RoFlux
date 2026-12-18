@@ -3354,7 +3354,9 @@
         "tradeFrom": "From {{name}}",
         "tradeStats": "{{value}} Value | {{rap}} RAP",
         "friendPlaying": "{{name}} is playing",
-        "unknownGame": "An experience"
+        "unknownGame": "An experience",
+        "priceDrop": "{{name}} got cheaper",
+        "priceDropDetail": "{{before}} → {{after}} Robux ({{percent}}% off)"
     },
     "roblox2016Theme": {
         "games": "Games",

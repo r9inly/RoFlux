@@ -1,5 +1,6 @@
 // Settings search: matches whole words (or the start of words), understands
 // common synonyms, and ranks results so the setting you meant comes first.
+import { intentScore } from './settingPlaces.js';
 
 // Each group: any word in it also finds the others.
 const SYNONYM_GROUPS = [
@@ -63,6 +64,16 @@ const STOP_WORDS = new Set([
     'how',
     'i',
     'is',
+    'me',
+    'make',
+    'want',
+    'can',
+    'do',
+    'please',
+    'roblox',
+    'stop',
+    'let',
+    'it',
 ]);
 
 function stem(word) {
@@ -204,8 +215,13 @@ export function scoreSetting(
     // Every word has to match, except one word in longer searches
     // ("hide ads popup" still finds the ads setting).
     const allowedMisses = query.words.length >= 3 ? 1 : 0;
-    if (missed > allowedMisses) return 0;
-    if (missed) total *= 0.6;
+    // Plain-language searches ("make it faster", "stop scams") point at
+    // settings that don't use those words.
+    const intent = intentScore(settingName, query.words);
+    if (missed > allowedMisses && !intent) return 0;
+    if (missed > allowedMisses) total = 0;
+    else if (missed) total *= 0.6;
+    total += intent * 20;
 
     // Bonus when the whole phrase appears as typed, most of all in a name.
     if (query.phrase.length >= 3) {
