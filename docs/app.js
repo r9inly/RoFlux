@@ -68,6 +68,12 @@
         list.innerHTML = current.features.map((f) => `<li>${esc(f)}</li>`).join('');
     }
 
+    const totalEl = $('[data-feature-total]');
+    if (totalEl && cats.length) {
+        const total = cats.reduce((sum, cat) => sum + cat.features.length, 0);
+        totalEl.textContent = `${Math.floor(total / 10) * 10}+`;
+    }
+
     if (cats.length && list) {
         search.addEventListener('input', render);
         render();
@@ -137,7 +143,9 @@
         swatches($('[data-frames]'), FRAMES, 'frame');
         const bName = BORDERS.find(([s]) => s === pick.border)[1];
         const fName = FRAMES.find(([s]) => s === pick.frame)[1];
-        $('[data-picked]').textContent = `${bName} border with the ${fName} frame${pick.animated ? ', animated' : ''}.`;
+        const picked = $('[data-picked]');
+        if (picked)
+            picked.textContent = `${bName} border with the ${fName} frame${pick.animated ? ', animated' : ''}.`;
     }
     animatedBox?.addEventListener('change', () => {
         pick.animated = animatedBox.checked;

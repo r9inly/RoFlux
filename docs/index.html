@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoFlux: the free Roblox extension</title>
-<meta name="description" content="RoFlux adds 200+ features to roblox.com for free: server tools, spending breakdowns, trading values, profile cosmetics, themes and more.">
-<meta name="theme-color" content="#0d1322">
-<meta property="og:title" content="RoFlux: the free Roblox extension">
-<meta property="og:description" content="200+ features for roblox.com. No paywalls, no ads, open source.">
+<title>RoFlux: Roblox, improved for free</title>
+<meta name="description" content="RoFlux is a free browser extension that adds 220+ features to roblox.com: server tools, spending stats, trade values, cosmetics, themes and more.">
+<meta name="theme-color" content="#070b16">
+<meta property="og:title" content="RoFlux: Roblox, improved for free">
+<meta property="og:description" content="220+ features for roblox.com. No paywalls, no ads, open source.">
 <meta property="og:image" content="https://r9inly.github.io/RoFlux/assets/og.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,21 +18,19 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <a class="brand" href="#top" aria-label="RoFlux home">
-    <img src="assets/logo.png" alt="" width="34" height="34">
-    <span>RoFlux</span>
-  </a>
-  <nav aria-label="Main">
-    <a href="#features">Features</a>
-    <a href="#cosmetics">Cosmetics</a>
-    <a href="#updates">Updates</a>
-    <a href="#install">Install</a>
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="28" height="28"><span>RoFlux</span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="#updates">Changelogs</a>
+    </div>
+    <a class="icon-link" href="https://github.com/r9inly/RoFlux" target="_blank" rel="noopener" aria-label="RoFlux on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#gh"/></svg>
+    </a>
+    <a class="nav-install" data-download href="https://github.com/r9inly/RoFlux/releases/latest">Install</a>
   </nav>
-  <div class="nav-actions">
-    <a class="ghost" href="https://github.com/r9inly/RoFlux" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn btn-small" data-download href="https://github.com/r9inly/RoFlux/releases/latest">Download free</a>
-  </div>
 </header>
 
 <main id="main">
@@ -40,18 +38,20 @@
 <section class="hero" id="top">
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero-copy">
-    <h1>Roblox, the way it should have been.</h1>
-    <p class="lede">RoFlux is a free browser extension that adds 200+ features to roblox.com. Better servers, honest spending stats, trade values, profile cosmetics, themes and a lot more. Nothing is locked behind a paywall.</p>
-    <div class="cta-row">
-      <a class="btn" data-download href="https://github.com/r9inly/RoFlux/releases/latest">Download RoFlux</a>
-      <a class="btn btn-quiet" href="#features">Browse every feature</a>
+    <h1 class="wordmark">RoFlux</h1>
+    <p class="for-roblox">for Roblox</p>
+    <p class="tagline">Make Roblox better, completely free.</p>
+    <p class="sub">A browser extension that adds 220+ features to the Roblox website.</p>
+    <div class="install-row">
+      <a class="install" data-download href="https://github.com/r9inly/RoFlux/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        Install
+      </a>
+      <a class="round-link" href="https://github.com/r9inly/RoFlux" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#gh"/></svg>
+      </a>
     </div>
-    <ul class="facts">
-      <li><strong>Free</strong> forever, no ads</li>
-      <li><strong>400+</strong> settings</li>
-      <li><strong data-release-count>Open</strong> source on GitHub</li>
-      <li><strong>4</strong> browsers</li>
-    </ul>
+    <a class="firefox-link" data-download-firefox href="https://github.com/r9inly/RoFlux/releases/latest">Get it for Firefox</a>
   </div>
 
   <div class="demo" data-roflux="on">
@@ -65,14 +65,11 @@
     </div>
     <div class="profile">
       <div class="banner">
-        <img class="frame" src="https://cdn.jsdelivr.net/gh/r9inly/RoFlux@main/cosmetics/frame-aurora-glow-animated.webp" alt="" loading="eager">
+        <img class="frame" src="https://cdn.jsdelivr.net/gh/r9inly/RoFlux@main/cosmetics/frame-aurora-glow-animated.webp" alt="">
         <svg class="avatar-body" viewBox="0 0 120 150" aria-hidden="true"><rect x="38" y="4" width="44" height="40" rx="8" fill="#f3c9a1"/><rect x="47" y="18" width="6" height="7" rx="2" fill="#1d2233"/><rect x="67" y="18" width="6" height="7" rx="2" fill="#1d2233"/><path d="M50 32q10 7 20 0" stroke="#1d2233" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="48" width="60" height="52" rx="6" fill="#4f7cff"/><rect x="10" y="50" width="18" height="48" rx="6" fill="#f3c9a1"/><rect x="92" y="50" width="18" height="48" rx="6" fill="#f3c9a1"/><rect x="31" y="102" width="27" height="46" rx="5" fill="#243058"/><rect x="62" y="102" width="27" height="46" rx="5" fill="#243058"/></svg>
       </div>
       <div class="profile-row">
-        <div class="avatar">
-          <span class="head"></span>
-          <img class="border" src="https://cdn.jsdelivr.net/gh/r9inly/RoFlux@main/cosmetics/border-frostbite-animated.webp" alt="">
-        </div>
+        <div class="avatar"><span class="head"></span><img class="border" src="https://cdn.jsdelivr.net/gh/r9inly/RoFlux@main/cosmetics/border-frostbite-animated.webp" alt=""></div>
         <div class="who">
           <div class="name">Frostbyte <img class="rf-badge" src="assets/logo.png" alt="RoFlux badge" width="20" height="20"></div>
           <div class="handle">@frostbyte <span class="rf-only">Friends for 3 years</span></div>
@@ -80,27 +77,115 @@
         </div>
       </div>
       <div class="extras">
-        <div class="chip"><span class="dot dot-green"></span><span>Playing <b>Snowline Racing</b>, joined 4 min ago</span></div>
+        <div class="chip"><span class="dot"></span><span>Playing <b>Snowline Racing</b></span></div>
         <div class="chip"><span>Played <b>312 h</b> this year</span></div>
-        <div class="chip"><span>Inventory value <b>R$ 48,210</b></span></div>
-        <div class="chip"><span>Server in <b>Ashburn, US</b> at 24 ms</span></div>
+        <div class="chip"><span>Inventory <b>R$ 48,210</b></span></div>
+        <div class="chip"><span>Server <b>Ashburn, US</b> 24 ms</span></div>
       </div>
-      <div class="plain-note">This is a regular Roblox profile. Switch RoFlux on to see what it adds.</div>
+      <div class="plain-note">This is a normal Roblox profile. Switch RoFlux on to see what it adds.</div>
     </div>
   </div>
 </section>
 
-<section class="section" id="features" aria-labelledby="features-title">
-  <div class="section-head">
-    <h2 id="features-title">Every feature, by where you'll find it</h2>
-    <p>RoFlux adds tools right where you already use Roblox. Search the full list, or pick a part of the site.</p>
+<section class="stats" aria-label="RoFlux at a glance">
+  <div><strong>Free</strong><span>No paywalls, no ads</span></div>
+  <div><strong data-feature-total>220+</strong><span>Features</span></div>
+  <div><strong>400+</strong><span>Settings</span></div>
+  <div><strong>12</strong><span>Free cosmetics</span></div>
+  <div><strong>100%</strong><span>Open source</span></div>
+</section>
+
+<section class="block" id="features" aria-labelledby="hl-title">
+  <div class="block-head">
+    <h2 id="hl-title">Feature highlights</h2>
+    <p>A closer look at some of what RoFlux adds to Roblox.</p>
+  </div>
+
+  <div class="cards">
+    <article class="card card-wide">
+      <div class="card-visual studio">
+        <div class="stage">
+          <img class="stage-frame" data-stage-frame alt="">
+          <div class="stage-avatar"><span class="head"></span><img class="stage-border" data-stage-border alt=""></div>
+        </div>
+        <div class="picker">
+          <p class="picker-label">Border</p>
+          <div class="swatches" data-borders></div>
+          <p class="picker-label">Frame</p>
+          <div class="swatches" data-frames></div>
+          <label class="switch">
+            <input type="checkbox" checked data-animated>
+            <span class="switch-track" aria-hidden="true"><span></span></span>
+            <span class="switch-label">Animated</span>
+          </label>
+        </div>
+      </div>
+      <div class="card-text">
+        <span class="card-kicker">Cosmetics</span>
+        <h3>Borders and frames everyone can see</h3>
+        <p>Pick an animated avatar border and profile frame. Anyone with RoFlux sees them on your profile. Try them above.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-visual"><img src="assets/shot-spending.webp" alt="Spending breakdown with a monthly chart and top creators" loading="lazy"></div>
+      <div class="card-text">
+        <span class="card-kicker">Transactions</span>
+        <h3>See where your Robux go</h3>
+        <p>Monthly charts, your biggest purchases, and how much you've spent on each creator and experience.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-visual looks" aria-hidden="true">
+        <div class="look" style="--bg:#0d1322;--s:#1b2540;--a:#6cf0c2"><i></i><i></i><i></i><b>Frost</b></div>
+        <div class="look" style="--bg:#0d0816;--s:#1f1533;--a:#ff3fd8"><i></i><i></i><i></i><b>Neon Night</b></div>
+        <div class="look" style="--bg:#15100e;--s:#2a1f1a;--a:#ff8a3d"><i></i><i></i><i></i><b>Ember</b></div>
+        <div class="look look-light" style="--bg:#fff5f8;--s:#ffe0ea;--a:#e64980"><i></i><i></i><i></i><b>Sakura</b></div>
+      </div>
+      <div class="card-text">
+        <span class="card-kicker">Redesign</span>
+        <h3>Restyle Roblox in one click</h3>
+        <p>Eight look presets, bigger or smaller game cards, rounder corners, and your own colors and backgrounds.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-visual"><img src="assets/shot-store.webp" alt="The RoFlux store with borders and frames" loading="lazy"></div>
+      <div class="card-text">
+        <span class="card-kicker">Store</span>
+        <h3>A free cosmetics store</h3>
+        <p>Winter and neon collections, each in a still and an animated version, with more drops on the way.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-visual servers" aria-hidden="true">
+        <div class="srv"><span class="flag">US</span><b>Ashburn</b><em>24 ms</em><span class="bar" style="--f:.9"></span></div>
+        <div class="srv"><span class="flag">US</span><b>Dallas</b><em>41 ms</em><span class="bar" style="--f:.6"></span></div>
+        <div class="srv"><span class="flag">DE</span><b>Frankfurt</b><em>96 ms</em><span class="bar" style="--f:.35"></span></div>
+        <div class="srv friends"><span class="flag">US</span><b>3 friends here</b><em>Join</em><span class="bar" style="--f:.7"></span></div>
+      </div>
+      <div class="card-text">
+        <span class="card-kicker">Servers</span>
+        <h3>Pick the right server</h3>
+        <p>Choose a region, see how far away and how old servers are, and jump into the one your friends are in.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="all-title">
+  <div class="block-head">
+    <h2 id="all-title">No paywalls on features</h2>
+    <p>Everything RoFlux does is free for everyone. Search the full list.</p>
   </div>
   <div class="explorer">
     <div class="explorer-side">
       <label class="search">
         <span class="sr">Search features</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" placeholder="Try “servers” or “trade”" data-feature-search>
+        <input type="search" placeholder="Search features" data-feature-search>
       </label>
       <ul class="cats" role="tablist" aria-label="Feature areas" data-cats></ul>
     </div>
@@ -111,51 +196,17 @@
   </div>
 </section>
 
-<section class="section cosmetics" id="cosmetics" aria-labelledby="cosmetics-title">
-  <div class="section-head">
-    <h2 id="cosmetics-title">Cosmetics everyone with RoFlux can see</h2>
-    <p>Pick an avatar border and a profile frame. Each one comes still or animated, and they're all free.</p>
-  </div>
-  <div class="studio">
-    <div class="stage" data-stage>
-      <img class="stage-frame" data-stage-frame alt="">
-      <div class="stage-avatar">
-        <span class="head"></span>
-        <img class="stage-border" data-stage-border alt="">
-      </div>
-    </div>
-    <div class="picker">
-      <fieldset>
-        <legend>Avatar border</legend>
-        <div class="swatches" data-borders></div>
-      </fieldset>
-      <fieldset>
-        <legend>Profile frame</legend>
-        <div class="swatches" data-frames></div>
-      </fieldset>
-      <label class="switch switch-inline">
-        <input type="checkbox" checked data-animated>
-        <span class="switch-track" aria-hidden="true"><span></span></span>
-        <span class="switch-label">Animated</span>
-      </label>
-      <p class="picked" data-picked></p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="updates" aria-labelledby="updates-title">
-  <div class="section-head">
-    <h2 id="updates-title">Updated all the time</h2>
+<section class="block" id="updates" aria-labelledby="updates-title">
+  <div class="block-head">
+    <h2 id="updates-title">Changelogs</h2>
     <p>The latest releases, straight from GitHub.</p>
   </div>
-  <ol class="timeline" data-timeline>
-    <li class="timeline-empty">Loading releases…</li>
-  </ol>
+  <ol class="timeline" data-timeline><li class="timeline-empty">Loading releases…</li></ol>
   <a class="more-link" href="https://github.com/r9inly/RoFlux/releases" target="_blank" rel="noopener">See all releases on GitHub</a>
 </section>
 
-<section class="section" id="install" aria-labelledby="install-title">
-  <div class="section-head">
+<section class="block" id="install" aria-labelledby="install-title">
+  <div class="block-head">
     <h2 id="install-title">Install in about a minute</h2>
     <p>RoFlux isn't on the browser stores yet, so you load it yourself. Your settings stay when you update.</p>
   </div>
@@ -167,51 +218,44 @@
     <li><b>Download</b> <a data-download href="https://github.com/r9inly/RoFlux/releases/latest">RoFlux-chrome.zip</a> and unzip it into a folder you'll keep.</li>
     <li><b>Open</b> <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>).</li>
     <li><b>Turn on</b> Developer mode in the corner of that page.</li>
-    <li><b>Click</b> Load unpacked and choose the unzipped RoFlux folder. Then open roblox.com.</li>
+    <li><b>Click</b> Load unpacked, choose the RoFlux folder, then open roblox.com.</li>
   </ol>
   <ol class="steps" data-steps="firefox" hidden>
     <li><b>Download</b> <a data-download-firefox href="https://github.com/r9inly/RoFlux/releases/latest">RoFlux-firefox.zip</a>.</li>
     <li><b>Open</b> <code>about:debugging#/runtime/this-firefox</code>.</li>
     <li><b>Click</b> Load Temporary Add-on and pick the zip file.</li>
-    <li><b>Open</b> roblox.com. Firefox removes temporary add-ons when it closes, so repeat this after a restart until RoFlux is on Firefox Add-ons.</li>
+    <li><b>Open</b> roblox.com. Repeat after restarting Firefox until RoFlux is on Firefox Add-ons.</li>
   </ol>
 </section>
 
-<section class="section faq" aria-labelledby="faq-title">
-  <div class="section-head">
+<section class="block faq" id="faq" aria-labelledby="faq-title">
+  <div class="block-head">
     <h2 id="faq-title">Questions</h2>
+    <p>Something else? <a href="https://github.com/r9inly/RoFlux/issues">Ask on GitHub</a>.</p>
   </div>
-  <details>
-    <summary>Is RoFlux really free?</summary>
-    <p>Yes. Every feature and every cosmetic is free. There are optional donations if you want to support it, and they don't unlock anything others can't get.</p>
-  </details>
-  <details>
-    <summary>Is it safe for my account?</summary>
-    <p>RoFlux only runs on roblox.com and never sees your password. Your Roblox cookies are only ever sent to Roblox. The code is public on GitHub, so anyone can check what it does. Read the <a href="https://github.com/r9inly/RoFlux/blob/main/PRIVACY.md">privacy policy</a>.</p>
-  </details>
-  <details>
-    <summary>Can other people see my border and frame?</summary>
-    <p>Anyone who has RoFlux sees your cosmetics and badges on your profile. People without RoFlux see the normal Roblox profile.</p>
-  </details>
-  <details>
-    <summary>Does it work on my phone?</summary>
-    <p>Not yet. RoFlux runs in desktop Chrome, Edge, Brave, Opera and Firefox.</p>
-  </details>
-  <details>
-    <summary>How do I update?</summary>
-    <p>Open the RoFlux popup and it tells you when a new version is out. Download it and unzip it over your old folder, then click reload on the extensions page.</p>
-  </details>
+  <details><summary>Is RoFlux really free?</summary><p>Yes. Every feature and every cosmetic is free. Donations are optional and don't unlock anything others can't get.</p></details>
+  <details><summary>Is it safe for my account?</summary><p>RoFlux only runs on roblox.com and never sees your password. Your Roblox cookies are only sent to Roblox. The code is public, so anyone can check it. Read the <a href="https://github.com/r9inly/RoFlux/blob/main/PRIVACY.md">privacy policy</a>.</p></details>
+  <details><summary>Can other people see my border and frame?</summary><p>Anyone with RoFlux sees your cosmetics and badges on your profile. People without it see the normal Roblox profile.</p></details>
+  <details><summary>Does it work on my phone?</summary><p>Not yet. RoFlux runs in desktop Chrome, Edge, Brave, Opera and Firefox.</p></details>
+  <details><summary>How do I update?</summary><p>The RoFlux popup tells you when a new version is out. Download it, unzip it over your old folder, and click reload on the extensions page.</p></details>
 </section>
 
 <section class="closing">
-  <h2>Make Roblox yours.</h2>
-  <a class="btn" data-download href="https://github.com/r9inly/RoFlux/releases/latest">Download RoFlux</a>
+  <h2>Get started with RoFlux</h2>
+  <p>Free on Chrome, Edge, Brave, Opera and Firefox.</p>
+  <div class="install-row">
+    <a class="install" data-download href="https://github.com/r9inly/RoFlux/releases/latest">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+      Install
+    </a>
+  </div>
+  <a class="firefox-link" data-download-firefox href="https://github.com/r9inly/RoFlux/releases/latest">Get it for Firefox</a>
 </section>
 
 </main>
 
 <footer class="footer">
-  <div class="brand"><img src="assets/logo.png" alt="" width="28" height="28"><span>RoFlux</span></div>
+  <div class="brand"><img src="assets/logo.png" alt="" width="24" height="24"><span>RoFlux</span></div>
   <nav aria-label="Footer">
     <a href="https://github.com/r9inly/RoFlux">GitHub</a>
     <a href="https://github.com/r9inly/RoFlux/releases">Releases</a>
@@ -220,6 +264,10 @@
   </nav>
   <p>RoFlux is not affiliated with or endorsed by Roblox Corporation. Roblox is a trademark of Roblox Corporation.</p>
 </footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+</svg>
 
 <script src="features.js"></script>
 <script src="app.js"></script>
