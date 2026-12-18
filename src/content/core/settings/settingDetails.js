@@ -9,6 +9,11 @@ import {
 } from './settingPlaces.js';
 import { handleSaveSettings, loadSettings } from './handlesettings.js';
 import { addTooltip } from '../ui/tooltip.js';
+import {
+    BLOCKED_KEY,
+    getBlockedGames,
+    setBlocked,
+} from '../../features/sitewide/blockGames.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 let categoryOf = null;
@@ -133,6 +138,58 @@ export function decorateSettingCard(container, controls, settingName) {
     }
     const row = createPlaceRow(settingName);
     if (row) container.appendChild(row);
+    if (settingName === 'blockGamesEnabled')
+        container.appendChild(createBlockedList());
+}
+
+// List of blocked experiences with Unblock buttons.
+function createBlockedList() {
+    const wrap = document.createElement('div');
+    wrap.className = 'roflux-blocked-manager';
+
+    async function render() {
+        const list = await getBlockedGames();
+        wrap.replaceChildren();
+        const heading = document.createElement('div');
+        heading.className = 'roflux-blocked-heading';
+        heading.textContent = list.length
+            ? `Blocked experiences (${list.length})`
+            : "You haven't blocked any experiences. Use the Block button on an experience page.";
+        wrap.appendChild(heading);
+        if (!list.length) return;
+
+        const items = document.createElement('ul');
+        items.className = 'roflux-blocked-items';
+        for (const game of list) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = `/games/${game.placeId}`;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = game.name || `Experience ${game.placeId}`;
+            const when = document.createElement('span');
+            when.className = 'roflux-blocked-date';
+            when.textContent = game.blockedAt
+                ? new Date(game.blockedAt).toLocaleDateString()
+                : '';
+            const unblock = document.createElement('button');
+            unblock.type = 'button';
+            unblock.textContent = 'Unblock';
+            unblock.addEventListener('click', () =>
+                setBlocked(game.placeId, game.name, false),
+            );
+            item.append(link, when, unblock);
+            items.appendChild(item);
+        }
+        wrap.appendChild(items);
+    }
+
+    render();
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if (area === 'local' && BLOCKED_KEY in changes && wrap.isConnected)
+            render();
+    });
+    return wrap;
 }
 
 function findDef(name) {

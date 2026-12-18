@@ -34,6 +34,14 @@ const CATEGORY_PLACES = {
 // First match wins. `test` runs on the setting's key.
 const PLACE_OVERRIDES = [
     {
+        test: /^blockGames/,
+        place: {
+            page: 'Every list of experiences',
+            url: '/home',
+            area: 'main',
+        },
+    },
+    {
         test: /^commandPalette/,
         place: { page: 'Any page, with Ctrl+K', url: null, area: 'popup' },
     },
@@ -287,6 +295,10 @@ export const SEARCH_INTENTS = [
             'TotalSpentGamesEnabled',
             'revenueEnabled',
         ],
+    },
+    {
+        words: ['block', 'blocked', 'blacklist', 'mute', 'unwanted', 'hide'],
+        settings: ['blockGamesEnabled'],
     },
     {
         words: [

@@ -390,6 +390,27 @@ export const SETTINGS_CONFIG = {
     Games: {
         title: 'Experiences',
         settings: {
+            blockGamesEnabled: {
+                label: 'Block Experiences',
+                description: [
+                    'Adds a Block button to experience pages. Blocked experiences disappear from Home, Charts, search, recommendations and the sidebar, and never show up for you again.',
+                    'Your blocked list is below. Unblock any of them to bring them back.',
+                    '**Good to know:** Blocking only hides the experience for you, on this browser. It doesn\'t report it or tell anyone.',
+                ],
+                type: 'checkbox',
+                default: true,
+                storageKey: ['roflux_blocked_games'],
+                childSettings: {
+                    blockGamesCardButton: {
+                        label: 'Block Button on Game Cards',
+                        description: [
+                            'Shows a small block button on game cards when you hover over them, so you can block without opening the experience. You get an Undo button right after.',
+                        ],
+                        type: 'checkbox',
+                        default: true,
+                    },
+                },
+            },
             gameLiveStatsEnabled: {
                 label: 'Show Live Stats on Experience Pages',
                 description: [
