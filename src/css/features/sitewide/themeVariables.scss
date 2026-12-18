@@ -61,3 +61,19 @@ $roflux-theme-variable-keys: (
     visibility: hidden;
     pointer-events: none;
 }
+
+// A few Roblox buttons use fixed colors instead of the theme variables, so
+// they turned unreadable on some themes. Point them at the theme colors.
+@each $mode in dark, light {
+    :root[data-roflux-theme-vars~='#{$mode}-content-emphasis'] .#{$mode}-theme {
+        :is(.btn-secondary-xs, .btn-secondary-sm, .btn-control-xs) {
+            color: var(--#{$mode}-mode-content-emphasis) !important;
+            border-color: var(--#{$mode}-mode-stroke-default) !important;
+            background-color: transparent;
+        }
+
+        :is(.btn-secondary-xs, .btn-secondary-sm, .btn-control-xs):hover {
+            background-color: var(--#{$mode}-mode-shift-100, rgba(127, 127, 127, 0.1)) !important;
+        }
+    }
+}

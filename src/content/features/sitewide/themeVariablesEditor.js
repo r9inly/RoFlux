@@ -24,6 +24,7 @@ import {
     createThemeId,
     getPresetClasses,
     getThemeLook,
+    hexaToRgba,
     isThemeEmpty,
     parseThemeExport,
     sanitizeSavedThemes,
@@ -287,8 +288,39 @@ export function createThemeVariablesEditor() {
     let presetDropdown = null;
     let presetItemsKey = null;
 
+    // Roblox only loads the colors for its account themes (Emerald, Ruby…)
+    // on accounts that have them, so test each one on this page and only
+    // list the themes that actually change something.
+    const presetWorks = new Map();
+    const doesPresetWork = (value) => {
+        if (!presetWorks.has(value)) {
+            const plain = readRobloxThemeValues('');
+            const themed = readRobloxThemeValues(value);
+            presetWorks.set(
+                value,
+                THEME_VARIABLES_MODES.some((mode) =>
+                    THEME_VARIABLE_KEYS.some(
+                        (key) => plain[mode][key] !== themed[mode][key],
+                    ),
+                ),
+            );
+        }
+        return presetWorks.get(value);
+    };
+
+    const presetNote = document.createElement('p');
+    presetNote.className =
+        'roflux-custom-theme-selector-copy roflux-theme-vars-preset-note';
+    presetNote.hidden = true;
+
     const getPresetItems = () => {
-        const presets = [...getRobloxThemePresets()];
+        const all = getRobloxThemePresets();
+        const presets = all.filter((preset) => doesPresetWork(preset.value));
+        presetNote.hidden = !all.length || presets.length > 0;
+        presetNote.textContent = text(
+            'presetUnavailable',
+            "Roblox's own themes (Emerald, Ruby and the rest) only load on accounts that have them, so they can't be used here. RoFlux's themes below work on every account.",
+        );
         if (
             config.preset &&
             !presets.some((preset) => preset.value === config.preset)
@@ -325,6 +357,7 @@ export function createThemeVariablesEditor() {
             },
         });
         presetControl.replaceChildren(presetDropdown.element);
+        presetControl.hidden = items.length <= 1 && !config.preset;
     }
 
     function loadConfig(next) {
@@ -386,20 +419,19 @@ export function createThemeVariablesEditor() {
     intro.className = 'roflux-custom-theme-selector-copy';
     intro.textContent = text(
         'intro',
-        'Pick a Roblox theme above to use it as-is, or change any color below to customize it. Changes apply live.',
+        'Pick a theme below, or change any color to make it your own. Changes apply live.',
     );
 
     const savedSection = createSavedThemesSection();
 
     const panel = document.createElement('div');
     panel.className = 'roflux-theme-vars-panel';
-    panel.append(intro, savedSection.element, toolbar, list);
+    panel.append(intro, presetNote, savedSection.element, toolbar, list);
     panel.addEventListener('pointerenter', syncPageMode);
     panel.addEventListener('focusin', syncPageMode);
 
     function createSavedThemesSection() {
         let savedThemes = [];
-        let savedDropdown = null;
         let renderedKey = null;
 
         const element = document.createElement('div');
@@ -511,6 +543,64 @@ export function createThemeVariablesEditor() {
             loadConfig({ ...theme.theme, themeId: theme.id });
         }
 
+        // Picks a color from a theme for the preview, falling back to the
+        // other mode and then to Roblox's own color for the current mode.
+        function previewColor(theme, key) {
+            const mode = editorMode;
+            const other = mode === 'dark' ? 'light' : 'dark';
+            const value =
+                theme?.[mode]?.[key] ||
+                theme?.[other]?.[key] ||
+                baseline?.[mode]?.[key] ||
+                '';
+            return value ? hexaToRgba(value) : '';
+        }
+
+        function createThemeCard(card, isActive) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'roflux-theme-card';
+            button.setAttribute('role', 'listitem');
+            button.setAttribute('aria-pressed', String(isActive));
+            if (card.value === NO_THEME) button.dataset.kind = 'none';
+            if (card.value === UNSAVED_THEME) button.dataset.kind = 'unsaved';
+
+            const preview = document.createElement('span');
+            preview.className = 'roflux-theme-card-preview';
+            preview.setAttribute('aria-hidden', 'true');
+            const colors = {
+                '--tc-bg': previewColor(card.theme, 'surface-0'),
+                '--tc-surface': previewColor(card.theme, 'surface-200'),
+                '--tc-nav': previewColor(card.theme, 'common-navigation-bar'),
+                '--tc-text': previewColor(card.theme, 'content-emphasis'),
+                '--tc-muted': previewColor(card.theme, 'content-muted'),
+                '--tc-accent': previewColor(
+                    card.theme,
+                    'action-emphasis-background',
+                ),
+            };
+            for (const [name, value] of Object.entries(colors)) {
+                if (value) preview.style.setProperty(name, value);
+            }
+            preview.innerHTML =
+                '<i class="tc-nav"></i><i class="tc-side"></i><i class="tc-line tc-line-1"></i><i class="tc-line tc-line-2"></i><i class="tc-btn"></i>';
+
+            const name = document.createElement('span');
+            name.className = 'roflux-theme-card-name';
+            name.textContent = card.label;
+
+            button.append(preview, name);
+            if (card.value !== UNSAVED_THEME) {
+                button.addEventListener('click', () => {
+                    selectTheme(card.value);
+                    refresh();
+                });
+            } else {
+                button.disabled = !isActive;
+            }
+            return button;
+        }
+
         function refresh() {
             const equipped = getEquipped();
             const editingLabel = (name) =>
@@ -564,21 +654,48 @@ export function createThemeVariablesEditor() {
                 );
             }
 
-            savedDropdown?.destroy();
-            savedDropdown = createDropdown({
-                items,
-                initialValue: equipped.value,
-                onValueChange: (id) => {
-                    if (id !== UNSAVED_THEME) selectTheme(id);
+            // Theme cards: a preview of each theme in its own colors.
+            const gallery = document.createElement('div');
+            gallery.className = 'roflux-theme-gallery';
+            gallery.setAttribute('role', 'list');
+            const cards = [
+                {
+                    value: NO_THEME,
+                    label: text('saved.noTheme', 'No theme'),
+                    theme: null,
                 },
-            });
-            savedDropdown.element.classList.add(
-                'roflux-theme-vars-saved-dropdown',
-            );
+                ...(equipped.value === UNSAVED_THEME
+                    ? [
+                          {
+                              value: UNSAVED_THEME,
+                              label: text('saved.unsaved', 'Unsaved theme'),
+                              theme: getThemeLook(config),
+                          },
+                      ]
+                    : []),
+                ...BUILT_IN_THEMES.map((entry) => ({
+                    value: entry.id,
+                    label: toItem(entry).label,
+                    theme: entry.theme,
+                    builtIn: true,
+                })),
+                ...savedThemes.map((entry) => ({
+                    value: entry.id,
+                    label: toItem(entry).label,
+                    theme: entry.theme,
+                })),
+            ];
+            for (const card of cards) {
+                gallery.appendChild(
+                    createThemeCard(card, card.value === equipped.value),
+                );
+            }
             deleteButton.disabled = !savedThemes.some(
                 (entry) => entry.id === equipped.value,
             );
-            pickerRow.replaceChildren(savedDropdown.element, deleteButton);
+            pickerRow.replaceChildren(gallery);
+            deleteButton.hidden = deleteButton.disabled;
+            nameRow.replaceChildren(nameContainer, saveButton, deleteButton);
         }
 
         const saveButton = createButton(text('saved.save', 'Save'), 'primary', {

@@ -1,8 +1,8 @@
-// creates a roblox styled toggle switch.
+// creates a toggle switch (Roblox's markup, RoFlux's accent color).
 export function createToggle({ id, checked = false, onChange }) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'btn-toggle';
+    button.className = 'btn-toggle roflux-toggle';
     if (id) {
         button.id = id;
     }

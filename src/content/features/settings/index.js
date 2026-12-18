@@ -33,6 +33,10 @@ import {
     parseSearchQuery,
 } from '../../core/settings/searchQuery.js';
 import { safeHtml } from '../../core/packages/dompurify';
+import {
+    prepareQuery,
+    scoreSetting,
+} from '../../core/settings/searchSettings.js';
 import DOMPurify from 'dompurify';
 import { BADGE_CONFIG } from '../../core/configs/badges.js';
 import { t, ts } from '../../core/locale/i18n.js';
@@ -988,29 +992,6 @@ function debounce(func, wait) {
         clearTimeout(timeout);
         timeout = setTimeout(() => func.apply(this, args), wait);
     };
-}
-
-function getLevenshteinDistance(a, b) {
-    if (!a.length) return b.length;
-    if (!b.length) return a.length;
-
-    const matrix = Array.from({ length: b.length + 1 }, (_, j) =>
-        Array.from({ length: a.length + 1 }, (_, i) =>
-            j === 0 ? i : i === 0 ? j : 0,
-        ),
-    );
-
-    for (let j = 1; j <= b.length; j++) {
-        for (let i = 1; i <= a.length; i++) {
-            const indicator = a[i - 1] === b[j - 1] ? 0 : 1;
-            matrix[j][i] = Math.min(
-                matrix[j][i - 1] + 1,
-                matrix[j - 1][i] + 1,
-                matrix[j - 1][i - 1] + indicator,
-            );
-        }
-    }
-    return matrix[b.length][a.length];
 }
 
 async function getOwnedBorders() {
@@ -5336,96 +5317,62 @@ export async function handleSearch(event) {
         ? await resolveContributorId(parsedQuery.contributor)
         : null;
 
-    for (const categoryName in SETTINGS_CONFIG) {
-        if (!document.getElementById(`${categoryName.toLowerCase()}-tab`)) {
-            continue;
-        }
-
-        const category = SETTINGS_CONFIG[categoryName];
-        for (const [settingName, settingDef] of Object.entries(
-            category.settings,
-        )) {
-            if (settingDef.hidden) continue;
-            if (
-                parsedQuery.statuses.size > 0 &&
-                !getSettingStatus(settingDef).some((status) =>
-                    parsedQuery.statuses.has(status),
-                )
-            ) {
-                continue;
-            }
-            if (
-                parsedQuery.contributor &&
-                (!contributorId ||
-                    !settingHasContributor(settingDef, contributorId))
-            ) {
+    const preparedQuery = prepareQuery(text);
+    // First look for real matches; only allow typos if nothing matched.
+    for (const allowTypos of [false, true]) {
+        if (allowTypos && (searchResults.length || !text)) break;
+        for (const categoryName in SETTINGS_CONFIG) {
+            if (!document.getElementById(`${categoryName.toLowerCase()}-tab`)) {
                 continue;
             }
 
-            const label = (
-                Array.isArray(settingDef.label)
-                    ? settingDef.label.join(' ')
-                    : settingDef.label || ''
-            ).toLowerCase();
-            const description = (
-                Array.isArray(settingDef.description)
-                    ? settingDef.description.join(' ')
-                    : settingDef.description || ''
-            ).toLowerCase();
-            const fullText = `${label} ${description}`;
-
-            let isMatch =
-                !text ||
-                fullText.includes(text) ||
-                fullText.replace(/\s+/g, '').includes(queryNoSpaces) ||
-                settingName.toLowerCase() === text;
-
-            if (!isMatch && text.length >= 2) {
-                const words = fullText.split(/\s+/);
-                const threshold = text.length > 5 ? 2 : 1;
-                isMatch = words.some(
-                    (word) => getLevenshteinDistance(text, word) <= threshold,
-                );
-            }
-
-            if (!isMatch && settingDef.childSettings) {
-                for (const [childName, childDef] of Object.entries(
-                    settingDef.childSettings,
-                )) {
-                    if (childDef.hidden) continue;
-
-                    const childLabel = (
-                        Array.isArray(childDef.label)
-                            ? childDef.label.join(' ')
-                            : childDef.label || ''
-                    ).toLowerCase();
-                    const childDesc = (
-                        Array.isArray(childDef.description)
-                            ? childDef.description.join(' ')
-                            : childDef.description || ''
-                    ).toLowerCase();
-                    if (
-                        `${childLabel} ${childDesc}`.includes(text) ||
-                        childName.toLowerCase() === text
-                    ) {
-                        isMatch = true;
-                        break;
-                    }
+            const category = SETTINGS_CONFIG[categoryName];
+            for (const [settingName, settingDef] of Object.entries(
+                category.settings,
+            )) {
+                if (settingDef.hidden) continue;
+                if (
+                    parsedQuery.statuses.size > 0 &&
+                    !getSettingStatus(settingDef).some((status) =>
+                        parsedQuery.statuses.has(status),
+                    )
+                ) {
+                    continue;
                 }
-            }
+                if (
+                    parsedQuery.contributor &&
+                    (!contributorId ||
+                        !settingHasContributor(settingDef, contributorId))
+                ) {
+                    continue;
+                }
 
-            if (
-                isMatch &&
-                !searchResults.some((res) => res.name === settingName)
-            ) {
-                searchResults.push({
-                    category: category.title,
-                    name: settingName,
-                    config: settingDef,
-                });
+                const score = text
+                    ? scoreSetting(
+                          settingName,
+                          settingDef,
+                          preparedQuery,
+                          allowTypos,
+                      )
+                    : 1;
+                const isMatch = score > 0;
+                if (
+                    isMatch &&
+                    !searchResults.some((res) => res.name === settingName)
+                ) {
+                    searchResults.push({
+                        category: category.title,
+                        name: settingName,
+                        config: settingDef,
+                        score,
+                    });
+                }
             }
         }
     }
+
+    // Best matches first: categories ordered by their best result.
+    searchResults.sort((a, b) => b.score - a.score);
 
     if (searchResults.length === 0) {
         contentContainer.innerHTML = safeHtml`<div id="settings-content" style="padding: 15px; text-align: center; color: var(--roflux-main-text-color);">${ts('settings.search.noResults', { query })}</div>`;

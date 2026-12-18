@@ -912,7 +912,8 @@
             }
         },
         "variables": {
-            "intro": "Pick a Roblox theme above to use it as-is, or change any color below to customize it. Changes apply live.",
+            "intro": "Pick a theme below, or change any color to make it your own. Changes apply live.",
+            "presetUnavailable": "Roblox's own themes (Emerald, Ruby and the rest) only load on accounts that have them, so they can't be used here. RoFlux's themes below work on every account.",
             "presetNone": "None",
             "opacity": "Opacity",
             "reset": "Reset",
@@ -1006,7 +1007,7 @@
                 "super-charge": "Super Charge"
             },
             "builtIn": {
-                "veryDark": "Very dark theme"
+                "veryDark": "Very Dark"
             },
             "groups": {
                 "surfaces": "Surfaces",

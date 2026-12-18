@@ -118,3 +118,25 @@ body.light-theme {
 .roflux-ui-btn {
     border-radius: 10px;
 }
+
+// RoFlux switches use the RoFlux accent (white in dark mode) instead of
+// Roblox's blue.
+.btn-toggle.roflux-toggle {
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+    &.on,
+    .light-theme &.on,
+    .dark-theme &.on {
+        background-color: var(--roflux-accent, #f7f7f8) !important;
+        box-shadow: 0 0 10px color-mix(in srgb, var(--roflux-accent, #f7f7f8) 35%, transparent);
+    }
+
+    &.on .toggle-flip {
+        background-color: var(--roflux-accent-contrast, #111214) !important;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--roflux-accent, #f7f7f8);
+        outline-offset: 2px;
+    }
+}

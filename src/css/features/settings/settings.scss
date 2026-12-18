@@ -1928,3 +1928,141 @@ body.roflux-settings-page {
         }
     }
 }
+
+// ---------------------------------------------------------------- theme cards
+.roflux-theme-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+.roflux-theme-card {
+    --tc-bg: #1b1c20;
+    --tc-surface: #2a2c32;
+    --tc-nav: #232429;
+    --tc-text: #f2f2f3;
+    --tc-muted: #9a9ca3;
+    --tc-accent: #f2f2f3;
+    display: grid;
+    gap: 7px;
+    padding: 7px 7px 9px;
+    border-radius: 14px;
+    border: 1.5px solid color-mix(in srgb, var(--roflux-main-text-color) 12%, transparent);
+    background: color-mix(in srgb, var(--roflux-main-text-color) 3%, transparent);
+    color: var(--roflux-main-text-color);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--roflux-main-text-color) 30%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--roflux-accent);
+        outline-offset: 2px;
+    }
+
+    &[aria-pressed='true'] {
+        border-color: var(--roflux-accent);
+        box-shadow:
+            0 0 0 1px var(--roflux-accent),
+            0 6px 22px -10px var(--roflux-accent);
+    }
+
+    &:disabled {
+        cursor: default;
+    }
+}
+
+// A tiny page: nav bar, side panel, two text lines and a button.
+.roflux-theme-card-preview {
+    position: relative;
+    display: block;
+    height: 66px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--tc-bg);
+    box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.22);
+
+    i {
+        position: absolute;
+        display: block;
+    }
+
+    .tc-nav {
+        inset: 0 0 auto;
+        height: 11px;
+        background: var(--tc-nav);
+    }
+
+    .tc-side {
+        left: 6px;
+        top: 17px;
+        bottom: 6px;
+        width: 20%;
+        border-radius: 4px;
+        background: var(--tc-surface);
+    }
+
+    .tc-line {
+        left: calc(20% + 13px);
+        height: 5px;
+        border-radius: 3px;
+    }
+
+    .tc-line-1 {
+        top: 19px;
+        width: 46%;
+        background: var(--tc-text);
+    }
+
+    .tc-line-2 {
+        top: 29px;
+        width: 32%;
+        background: var(--tc-muted);
+    }
+
+    .tc-btn {
+        left: calc(20% + 13px);
+        bottom: 8px;
+        width: 30%;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--tc-accent);
+    }
+}
+
+.roflux-theme-card[data-kind='none'] .roflux-theme-card-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top right,
+        transparent calc(50% - 1px),
+        color-mix(in srgb, var(--roflux-main-text-color) 35%, transparent) 50%,
+        transparent calc(50% + 1px)
+    );
+}
+
+.roflux-theme-card-name {
+    padding: 0 3px;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.roflux-theme-vars-preset-note {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--roflux-main-text-color) 5%, transparent);
+}

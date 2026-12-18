@@ -167,7 +167,7 @@ export const BUILT_IN_THEMES = [
     {
         id: 'builtin-very-dark',
         nameKey: 'veryDark',
-        name: 'Very dark theme',
+        name: 'Very Dark',
         theme: getThemeLook({
             dark: {
                 'surface-0': '#000000ff',
@@ -202,6 +202,19 @@ function lookPalette(p) {
         'action-emphasis-foreground': c(p.onAccent),
         'action-standard-background': c(p.s3),
         'action-standard-foreground': c(p.text),
+        'action-soft-emphasis-background': `${p.accent}2e`,
+        'action-soft-emphasis-foreground': c(
+            p.tone === 'light' ? p.text : p.accent,
+        ),
+        'action-subtle-border': c(p.stroke),
+        'system-emphasis': c(p.accent),
+        'system-contrast': c(p.text),
+        'common-backdrop': `${p.bg}b8`,
+        // Hover / pressed shades: the text color at low strength.
+        'shift-100': `${p.text}0f`,
+        'shift-200': `${p.text}1a`,
+        'shift-300': `${p.text}26`,
+        'shift-400': `${p.text}33`,
     };
     return getThemeLook({ dark: values, light: values });
 }
@@ -232,17 +245,17 @@ export const LOOK_PRESETS = [
         tone: 'dark',
         palette: {
             bg: '#000000',
-            s1: '#0a0a0b',
-            s2: '#141416',
-            s3: '#1e1e21',
+            s1: '#08080a',
+            s2: '#111114',
+            s3: '#1b1b20',
             nav: '#000000',
             text: '#ffffff',
-            body: '#d6d6da',
-            muted: '#8d8d95',
-            link: '#9ecbff',
-            stroke: '#232327',
-            accent: '#ffffff',
-            onAccent: '#000000',
+            body: '#d9dbe3',
+            muted: '#8a8d99',
+            link: '#7aa2ff',
+            stroke: '#24252c',
+            accent: '#7aa2ff',
+            onAccent: '#00081a',
         },
     },
     {
@@ -326,17 +339,17 @@ export const LOOK_PRESETS = [
         name: 'Cloud',
         tone: 'light',
         palette: {
-            bg: '#f4f7fc',
-            s1: '#ffffff',
-            s2: '#eef2f9',
-            s3: '#e3e9f4',
-            nav: '#ffffff',
-            text: '#0f1726',
-            body: '#2b3445',
-            muted: '#5d6a82',
-            link: '#2563eb',
-            stroke: '#d5dceb',
-            accent: '#2563eb',
+            bg: '#e6edf8',
+            s1: '#f7faff',
+            s2: '#edf2fb',
+            s3: '#dbe4f3',
+            nav: '#f7faff',
+            text: '#0d1a33',
+            body: '#26344f',
+            muted: '#56658a',
+            link: '#1d5fe0',
+            stroke: '#c9d5ea',
+            accent: '#1d5fe0',
             onAccent: '#ffffff',
         },
     },
@@ -359,7 +372,10 @@ export const LOOK_PRESETS = [
             onAccent: '#ffffff',
         },
     },
-].map((preset) => ({ ...preset, theme: lookPalette(preset.palette) }));
+].map((preset) => ({
+    ...preset,
+    theme: lookPalette({ ...preset.palette, tone: preset.tone }),
+}));
 
 export function getLookPreset(id) {
     return LOOK_PRESETS.find((preset) => preset.id === id) || null;
