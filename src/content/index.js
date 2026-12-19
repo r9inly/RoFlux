@@ -43,6 +43,7 @@ import { init as initCyrillicFont } from './features/sitewide/cyrillicFont.js';
 import { init as initCustomFavicon } from './features/sitewide/customFavicon.js';
 import { init as initCommandPalette } from './features/sitewide/commandPalette.js';
 import { init as initBlockGames } from './features/sitewide/blockGames.js';
+import { init as initRofluxLook } from './features/sitewide/rofluxLook.js';
 import { init as initCursorBuddy } from './features/sitewide/cursorBuddy.js';
 import { init as initTransactionsLink } from './features/navigation/transactionslink.js';
 import { init as initWebClientLink } from './features/navigation/webclientlink.js';
@@ -339,6 +340,7 @@ const featureRoutes = [
             initCustomFavicon,
             initCommandPalette,
             initBlockGames,
+            initRofluxLook,
             initCursorBuddy,
             initRobuxIcons,
             initMoreRobuxDigits,

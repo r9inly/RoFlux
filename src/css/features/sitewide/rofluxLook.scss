@@ -1,0 +1,747 @@
+// The RoFlux look: a full layout restyle of Roblox (top bar, sidebar, panels,
+// buttons, cards), applied only while html[data-roflux-look='flux'] is set.
+// It restyles Roblox's own elements instead of replacing them, so every Roblox
+// feature (notifications, Robux menu, search suggestions) keeps working.
+
+$header: 52px;
+$side: 232px;
+
+html[data-roflux-look='flux'] {
+    --fx-bg: #141519;
+    --fx-side: #17181d;
+    --fx-panel: #1c1e23;
+    --fx-raised: #25282e;
+    --fx-hover: rgba(255, 255, 255, 0.06);
+    --fx-line: rgba(255, 255, 255, 0.07);
+    --fx-text: #f2f3f5;
+    --fx-dim: #a2a6af;
+    --fx-confirm: #1f9d55;
+    --fx-action: #3a6df0;
+    --fx-danger: #e5484d;
+    --fx-radius: 14px;
+    --fx-radius-sm: 11px;
+
+    body,
+    .rbx-body {
+        background: var(--fx-bg) !important;
+    }
+
+    // ---------------------------------------------------------------- top bar
+    #header {
+        height: $header !important;
+        background: color-mix(in srgb, var(--fx-bg) 88%, transparent) !important;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--fx-line) !important;
+        box-shadow: none !important;
+
+        > .container-fluid {
+            display: flex;
+            align-items: center;
+            height: $header;
+        }
+
+        // links sit together next to the logo instead of spreading out
+        .rbx-navbar {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            gap: 2px;
+            margin-left: 14px;
+
+            > li {
+                flex: 0 0 auto !important;
+                width: auto !important;
+            }
+
+            a {
+                padding: 7px 12px !important;
+                border-radius: 9px;
+
+                &:hover {
+                    background: var(--fx-hover);
+                }
+            }
+        }
+
+        > .container-fluid > div:last-child {
+            flex: 1 1 auto;
+            justify-content: flex-end;
+        }
+
+        .navbar-search {
+            flex: 0 1 560px !important;
+            max-width: 560px !important;
+            margin: 0 auto !important;
+        }
+
+        .rbx-navbar a {
+            color: var(--fx-dim) !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            transition: color 0.12s ease;
+
+            &:hover {
+                color: var(--fx-text) !important;
+            }
+        }
+
+        .navbar-search {
+            position: relative;
+
+            .input-group,
+            #navbar-search-input,
+            .form-control {
+                height: 36px !important;
+                border-radius: var(--fx-radius-sm) !important;
+                background: var(--fx-panel) !important;
+                border: 1px solid var(--fx-line) !important;
+            }
+
+            #navbar-search-input {
+                padding-right: 64px !important;
+            }
+
+            // keyboard hint: Ctrl K opens RoFlux Quick Actions
+            &::after {
+                content: 'Ctrl K';
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                padding: 2px 7px;
+                border-radius: 6px;
+                border: 1px solid var(--fx-line);
+                background: var(--fx-raised);
+                color: var(--fx-dim);
+                font-size: 11px;
+                font-weight: 600;
+                pointer-events: none;
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- sidebar
+    .left-nav {
+        top: $header !important;
+        height: calc(100vh - #{$header}) !important;
+        background: var(--fx-side) !important;
+        border-right: 1px solid var(--fx-line);
+
+        &,
+        > div,
+        > div > div {
+            width: $side !important;
+        }
+
+        nav > ul {
+            gap: 2px !important;
+        }
+
+        nav > ul > li > a:has(.icon),
+        nav > ul > li > button {
+            position: relative;
+            height: 36px !important;
+            min-height: 36px;
+            padding-right: 8px;
+            border-radius: 10px !important;
+            overflow: hidden;
+            color: var(--fx-dim) !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            transition:
+                background-color 0.12s ease,
+                color 0.12s ease;
+
+            > div:first-child {
+                border-radius: 10px;
+            }
+
+            .icon {
+                opacity: 0.85;
+            }
+
+            &:hover {
+                color: var(--fx-text) !important;
+            }
+
+            &.roflux-look-active {
+                background: var(--fx-raised);
+                color: var(--fx-text) !important;
+
+                .icon {
+                    opacity: 1;
+                }
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 9px;
+                    bottom: 9px;
+                    width: 3px;
+                    border-radius: 0 3px 3px 0;
+                    background: var(--fx-text);
+                }
+            }
+        }
+
+        nav > ul > li > button span:not(.icon) {
+            font-size: 14px !important;
+            font-weight: 600 !important;
+        }
+
+        // promo banner keeps its own shape
+        nav > ul > li > a > img {
+            height: auto !important;
+            border-radius: 12px;
+        }
+
+        // count badges as quiet pills
+        .foundation-web-status-indicator {
+            min-width: 22px;
+            height: 18px !important;
+            border-radius: 999px !important;
+            background: var(--fx-raised) !important;
+            color: var(--fx-text) !important;
+            font-weight: 700;
+        }
+
+        // profile row: a small card at the top
+        nav > ul > li:first-child {
+            margin-bottom: 8px;
+            padding: 8px !important;
+            border-radius: var(--fx-radius);
+            background: var(--fx-panel);
+            border: 1px solid var(--fx-line);
+
+            a {
+                height: auto !important;
+                gap: 10px !important;
+            }
+
+            .radius-circle.clip,
+            .thumbnail-2d-container {
+                width: 40px !important;
+                height: 40px !important;
+            }
+        }
+
+        // the Roblox ad box and promo images
+        img {
+            border-radius: 12px;
+        }
+    }
+
+    #container-main {
+        margin-top: $header !important;
+        margin-left: $side !important;
+    }
+
+    #container-main > .content {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 28px 32px 48px !important;
+    }
+
+    // ---------------------------------------------------------------- panels
+    .section-content,
+    .rbx-tab-content .section-content,
+    .game-main-content,
+    .profile-header,
+    .container-header + .section-content {
+        background: var(--fx-panel) !important;
+        border: 1px solid var(--fx-line) !important;
+        border-radius: var(--fx-radius) !important;
+        box-shadow: none !important;
+    }
+
+    // new profile header: name, buttons and counts in one panel
+    .user-profile-header {
+        padding: 16px 18px !important;
+        background: var(--fx-panel);
+        border: 1px solid var(--fx-line);
+        border-radius: var(--fx-radius);
+    }
+
+    .container-header h2,
+    .container-header h1,
+    .games-list-header h2,
+    .game-sort-header-container h2 {
+        font-weight: 800 !important;
+        letter-spacing: -0.01em;
+    }
+
+    // tabs: one segmented bar (just the strip of tabs, not the content)
+    .rbx-tabs-horizontal > .nav-tabs,
+    .rbx-tabs-horizontal > ul.nav {
+        display: flex !important;
+        gap: 4px;
+        margin-bottom: 14px !important;
+        padding: 4px !important;
+        border-radius: var(--fx-radius) !important;
+        background: var(--fx-panel) !important;
+        border: 1px solid var(--fx-line) !important;
+        box-shadow: none !important;
+
+        > .rbx-tab {
+            flex: 1 1 0;
+            border: 0 !important;
+            background: transparent !important;
+
+            .rbx-tab-heading {
+                height: 38px !important;
+                border-radius: var(--fx-radius-sm) !important;
+                border: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                color: var(--fx-dim) !important;
+                font-weight: 600 !important;
+                transition:
+                    background-color 0.12s ease,
+                    color 0.12s ease;
+
+                &:hover {
+                    background: var(--fx-hover) !important;
+                    color: var(--fx-text) !important;
+                }
+
+                &::after,
+                &::before {
+                    display: none !important;
+                }
+            }
+
+            &.active .rbx-tab-heading {
+                background: var(--fx-raised) !important;
+                color: var(--fx-text) !important;
+            }
+        }
+    }
+
+    .btn-common-play-game-lg,
+    .game-details-play-button-container button {
+        border-radius: 12px !important;
+    }
+
+    // ---------------------------------------------------------------- buttons
+    [class*='btn-'][class*='-md'],
+    [class*='btn-'][class*='-sm'],
+    [class*='btn-'][class*='-lg'] {
+        border-radius: var(--fx-radius-sm) !important;
+    }
+
+    .btn-growth-md,
+    .btn-growth-lg,
+    .btn-growth-sm {
+        background: var(--fx-confirm) !important;
+        border-color: var(--fx-confirm) !important;
+    }
+
+    .btn-primary-md,
+    .btn-primary-lg,
+    .btn-primary-sm {
+        background: var(--fx-action) !important;
+        border-color: var(--fx-action) !important;
+    }
+
+    .btn-alert-md,
+    .btn-alert-sm {
+        background: var(--fx-danger) !important;
+        border-color: var(--fx-danger) !important;
+    }
+
+    .btn-secondary-md,
+    .btn-secondary-sm,
+    .btn-control-md,
+    .btn-control-sm {
+        background: var(--fx-raised) !important;
+        border: 1px solid var(--fx-line) !important;
+        color: var(--fx-text) !important;
+    }
+
+    // ---------------------------------------------------------------- cards
+    .game-card-thumb-container,
+    .game-card-container .thumbnail-2d-container,
+    .featured-game-container .thumbnail-2d-container,
+    .item-card-thumb-container {
+        border-radius: 12px !important;
+        overflow: hidden;
+    }
+
+    .game-card-name {
+        font-weight: 700 !important;
+    }
+
+    .game-card-info,
+    .game-card-native-ad {
+        color: var(--fx-dim) !important;
+    }
+
+    // inputs and dropdowns
+    .form-control,
+    .input-field,
+    .rbx-select,
+    select.input-field {
+        border-radius: var(--fx-radius-sm) !important;
+    }
+
+    // popovers and menus
+    .popover,
+    .dropdown-menu {
+        border-radius: var(--fx-radius) !important;
+        border: 1px solid var(--fx-line) !important;
+        background: var(--fx-panel) !important;
+        box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.7) !important;
+        overflow: hidden;
+    }
+
+    // scrollbars
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border: 3px solid transparent;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14) padding-box;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+}
+
+// ------------------------------------------------------------------ picker
+.roflux-look-picker {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(8, 9, 12, 0.72);
+    backdrop-filter: blur(6px);
+    font-family: 'Builder Sans', 'Inter', system-ui, sans-serif;
+    animation: roflux-look-fade 0.18s ease-out;
+
+    .roflux-look-dialog {
+        width: min(880px, 100%);
+        max-height: calc(100vh - 48px);
+        overflow: auto;
+        padding: 28px;
+        border-radius: 20px;
+        background: #1c1e23;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+        color: #f2f3f5;
+        animation: roflux-look-rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: inherit;
+    }
+
+    .roflux-look-sub {
+        margin: 6px 0 22px;
+        font-size: 14px;
+        color: #a2a6af;
+    }
+
+    .roflux-look-options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+
+        @media (max-width: 720px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .roflux-look-option {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 10px 14px;
+        border-radius: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.06);
+        background: #25282e;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+            border-color 0.12s ease,
+            background-color 0.12s ease;
+
+        &:hover {
+            background: #2b2e35;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #7aa2ff;
+            outline-offset: 2px;
+        }
+
+        &.is-selected {
+            border-color: #3a6df0;
+            background: #262b38;
+        }
+
+        strong {
+            margin: 10px 4px 0;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        span:not([class]) {
+            margin: 0 4px;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #a2a6af;
+        }
+    }
+
+    .roflux-look-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 22px;
+
+        button {
+            height: 40px;
+            padding: 0 18px;
+            border-radius: 12px;
+            border: 0;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .roflux-look-later {
+            background: #2b2e35;
+            color: #f2f3f5;
+
+            &:hover {
+                background: #33363e;
+            }
+        }
+
+        .roflux-look-confirm {
+            background: #1f9d55;
+            color: #fff;
+
+            &:hover {
+                background: #23b061;
+            }
+
+            &:disabled {
+                opacity: 0.6;
+                cursor: default;
+            }
+        }
+    }
+}
+
+// mini drawings of each layout
+.roflux-look-preview {
+    --p-bg: #141519;
+    --p-top: #141519;
+    --p-side: #17181d;
+    --p-panel: #25282e;
+    --p-block: #353943;
+    --p-accent: #3a6df0;
+    --p-side-w: 24%;
+    --p-top-h: 13%;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--p-bg);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    .rlp-top {
+        display: flex;
+        align-items: center;
+        gap: 6%;
+        height: var(--p-top-h);
+        padding: 0 5%;
+        background: var(--p-top);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .rlp-logo {
+        width: 7%;
+        height: 40%;
+        border-radius: 3px;
+        background: var(--p-block);
+    }
+    .rlp-links {
+        width: 22%;
+        height: 22%;
+        border-radius: 3px;
+        background: var(--p-block);
+        opacity: 0.7;
+    }
+    .rlp-search {
+        flex: 1;
+        height: 46%;
+        border-radius: 4px;
+        background: var(--p-panel);
+    }
+    .rlp-body {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+    }
+    .rlp-side {
+        display: flex;
+        flex-direction: column;
+        gap: 7%;
+        width: var(--p-side-w);
+        padding: 5% 3%;
+        background: var(--p-side);
+
+        span {
+            height: 9%;
+            border-radius: 3px;
+            background: var(--p-block);
+            opacity: 0.7;
+
+            &:first-child {
+                opacity: 1;
+                background: var(--p-panel);
+                height: 16%;
+            }
+        }
+    }
+    .rlp-main {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 7%;
+        padding: 5%;
+    }
+    .rlp-hero {
+        flex: 1.2;
+        border-radius: 5px;
+        background: var(--p-panel);
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            right: 6%;
+            bottom: 14%;
+            width: 26%;
+            height: 18%;
+            border-radius: 3px;
+            background: var(--p-accent);
+        }
+    }
+    .rlp-row {
+        display: flex;
+        flex: 1;
+        gap: 5%;
+
+        span {
+            flex: 1;
+            border-radius: 4px;
+            background: var(--p-block);
+        }
+    }
+
+    // RoFlux: slim side, centered search, rounded panels
+    &.roflux-look-preview-flux {
+        --p-side-w: 20%;
+        --p-top-h: 14%;
+        --p-accent: #1f9d55;
+
+        .rlp-search {
+            flex: 0 0 38%;
+            margin: 0 auto;
+        }
+        .rlp-hero,
+        .rlp-row span {
+            border-radius: 7px;
+        }
+        .rlp-side span:not(:first-child) {
+            border-radius: 4px;
+        }
+        .rlp-side span:nth-child(2) {
+            background: var(--p-panel);
+            opacity: 1;
+            box-shadow: inset 2px 0 0 #f2f3f5;
+        }
+    }
+
+    // Classic 2016: light page, blue bar, no sidebar
+    &.roflux-look-preview-classic {
+        --p-bg: #e3e3e3;
+        --p-top: #00a2ff;
+        --p-panel: #ffffff;
+        --p-block: #c9c9c9;
+        --p-accent: #02b757;
+        --p-side-w: 0%;
+
+        .rlp-side {
+            display: none;
+        }
+        .rlp-logo,
+        .rlp-links {
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .rlp-search {
+            flex: 0 0 34%;
+            margin-left: auto;
+            border-radius: 2px;
+        }
+        .rlp-hero,
+        .rlp-row span {
+            border-radius: 2px;
+        }
+    }
+
+    // Roblox: wide side, search to the right, flatter
+    &.roflux-look-preview-roblox {
+        --p-bg: #121215;
+        --p-top: #191a1f;
+        --p-side: #121215;
+        --p-panel: #2a2c33;
+        --p-side-w: 28%;
+        --p-accent: #335fff;
+
+        .rlp-top {
+            height: 11%;
+        }
+        .rlp-search {
+            flex: 0 0 32%;
+            margin-left: auto;
+        }
+        .rlp-hero {
+            border-radius: 3px;
+        }
+    }
+}
+
+@keyframes roflux-look-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes roflux-look-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .roflux-look-picker,
+    .roflux-look-picker .roflux-look-dialog {
+        animation: none;
+    }
+}
