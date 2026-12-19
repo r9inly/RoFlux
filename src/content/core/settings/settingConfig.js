@@ -3650,30 +3650,6 @@ export const SETTINGS_CONFIG = {
     WebsiteCustomization: {
         title: 'Website Customization',
         settings: {
-            rofluxLook: {
-                label: 'Site Layout',
-                description: [
-                    'Changes the layout of the whole site, not just its colors.',
-                    '**RoFlux look:** a slimmer sidebar, a centered search bar with Ctrl K, and pages laid out in rounded panels with one tab bar.',
-                    '**Roblox look:** the site as Roblox made it.',
-                    'Classic Roblox is in **2016 Roblox Look** below, or pick it from Choose your look.',
-                ],
-                type: 'select',
-                options: [
-                    { label: 'Roblox look', value: 'roblox' },
-                    { label: 'RoFlux look', value: 'flux' },
-                ],
-                default: 'roblox',
-            },
-            rofluxLookPicker: {
-                label: 'Choose your look',
-                description: [
-                    'Opens the picker that shows all three looks side by side.',
-                ],
-                type: 'button',
-                buttonText: 'Open',
-                event: 'roflux:openLookPicker',
-            },
             robloxLookPreset: {
                 label: 'Look Preset',
                 description: [
