@@ -29,7 +29,6 @@ const TEMPORARILY_LIMITED_MESSAGE =
     'Your account has been temporarily limited for violating terms of service.';
 
 const OAUTH_STORAGE_KEY = 'roflux_oauth_verification';
-let cachedRofluxUserAgent = null;
 
 const hbaClient = new HBAClient({
     onSite: true,
@@ -95,42 +94,6 @@ function recordRateLimitCooldown(key, response) {
     );
 }
 
-function getRofluxUserAgent() {
-    if (cachedRofluxUserAgent) return cachedRofluxUserAgent;
-
-    const originalUA = navigator.userAgent;
-    let browser = 'Unknown';
-    let engine = 'Unknown';
-
-    if (originalUA.includes('Firefox/')) {
-        browser = 'Firefox';
-        engine = 'Gecko';
-    } else if (originalUA.includes('Edg/')) {
-        browser = 'Edge';
-        engine = 'Chromium';
-    } else if (originalUA.includes('OPR/') || originalUA.includes('Opera/')) {
-        browser = 'Opera';
-        engine = 'Chromium';
-    } else if (originalUA.includes('Chrome/')) {
-        browser = 'Chrome';
-        engine = 'Chromium';
-    } else if (originalUA.includes('Safari/')) {
-        browser = 'Safari';
-        engine = 'WebKit';
-    }
-
-    const manifest = chrome.runtime.getManifest();
-    const version = manifest.version || 'Unknown';
-    const isDevelopment = !('update_url' in manifest);
-    const environment = isDevelopment ? 'Development' : 'Production';
-
-    cachedRofluxUserAgent = `RoFluxExtension(RoFlux/${browser}/${engine}/${version}/${environment})`;
-    if (engine === 'Gecko' || engine === 'WebKit') {
-        cachedRofluxUserAgent += ' UnofficialRoFluxVersion';
-    }
-
-    return cachedRofluxUserAgent;
-}
 
 function getRequestKey({
     endpoint,
@@ -479,12 +442,9 @@ export async function callRobloxApi(options) {
 
         const normalizedHeaders = new Headers(headers);
 
-        if (isRofluxApi && subdomain === 'apis') {
-            normalizedHeaders.set(
-                'x-roflux-user-agent',
-                getRofluxUserAgent(),
-            );
-        }
+        // No custom headers on RoFlux API requests: the API's CORS rules only
+        // allow Authorization, Content-Type and Accept, and any other header
+        // makes the browser block the request ("Failed to fetch").
 
         if (useApiKey) {
             const apiKey = await getValidApiKey();
