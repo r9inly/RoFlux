@@ -1,6 +1,6 @@
 # RoFlux Privacy Policy
 
-_Last updated: December 17, 2026_
+_Last updated: January 2, 2027_
 
 RoFlux is a browser extension that adds features to roblox.com. This policy
 explains what it stores, what it sends, and why.
@@ -10,6 +10,11 @@ explains what it stores, what it sends, and why.
 Your RoFlux settings, theme choices, cached data and transaction summaries are
 kept in your browser's extension storage. They never leave your device unless a
 feature below needs them.
+
+If you turn on the optional account switcher and add accounts to it, RoFlux also
+saves the Roblox login cookie for each of those accounts in the same storage, so
+it can switch between them. These cookies stay on your device and are only used
+with Roblox. Removing an account from the switcher deletes its saved cookie.
 
 ## What RoFlux sends to roblox.com
 

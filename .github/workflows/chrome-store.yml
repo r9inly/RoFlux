@@ -1,0 +1,113 @@
+name: Chrome Web Store
+
+# Uploads the Chrome build to the Chrome Web Store and submits it for review
+# whenever the version in manifest.json changes on main (or when run by hand).
+#
+# Does nothing until these are set in Settings > Secrets and variables > Actions:
+#   Variables: CWS_EXTENSION_ID, CWS_PUBLISHER_ID
+#   Secret:    CWS_SERVICE_ACCOUNT_KEY (the whole JSON key file)
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chrome-store
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.CWS_EXTENSION_ID != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build:chrome
+          (cd dist && zip -qr ../RoFlux-chrome.zip .)
+
+      - name: Upload and submit for review
+        env:
+          KEY_JSON: ${{ secrets.CWS_SERVICE_ACCOUNT_KEY }}
+          PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/publish.mjs" <<'EOF'
+          import { createSign } from 'node:crypto';
+          import { readFileSync } from 'node:fs';
+
+          const { KEY_JSON, PUBLISHER_ID, EXTENSION_ID } = process.env;
+          if (!KEY_JSON || !PUBLISHER_ID) {
+              throw new Error('Set CWS_SERVICE_ACCOUNT_KEY and CWS_PUBLISHER_ID first.');
+          }
+          const HOST = 'https://chromewebstore.googleapis.com';
+          const ITEM = `v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}`;
+          const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+
+          async function request(step, url, options) {
+              const res = await fetch(url, options);
+              const text = await res.text();
+              if (!res.ok) throw new Error(`${step} failed (${res.status}): ${text}`);
+              return JSON.parse(text || '{}');
+          }
+
+          // Trade the service account key for a short-lived access token.
+          const key = JSON.parse(KEY_JSON);
+          const now = Math.floor(Date.now() / 1000);
+          const encode = (data) => Buffer.from(JSON.stringify(data)).toString('base64url');
+          const unsigned = `${encode({ alg: 'RS256', typ: 'JWT' })}.${encode({
+              iss: key.client_email,
+              scope: 'https://www.googleapis.com/auth/chromewebstore',
+              aud: TOKEN_URL,
+              iat: now,
+              exp: now + 3600,
+          })}`;
+          const signature = createSign('RSA-SHA256')
+              .update(unsigned)
+              .sign(key.private_key, 'base64url');
+          const { access_token } = await request('Sign-in', TOKEN_URL, {
+              method: 'POST',
+              body: new URLSearchParams({
+                  grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                  assertion: `${unsigned}.${signature}`,
+              }),
+          });
+          const headers = { Authorization: `Bearer ${access_token}` };
+
+          const upload = await request('Upload', `${HOST}/upload/${ITEM}:upload`, {
+              method: 'POST',
+              headers: { ...headers, 'Content-Type': 'application/zip' },
+              body: readFileSync('RoFlux-chrome.zip'),
+          });
+          let state = upload.uploadState;
+          for (let i = 0; i < 30 && /IN_PROGRESS/.test(state); i++) {
+              await new Promise((resolve) => setTimeout(resolve, 10000));
+              const status = await request('Status check', `${HOST}/${ITEM}:fetchStatus`, {
+                  headers,
+              });
+              state = status.lastAsyncUploadState;
+          }
+          if (!/^SUCCEEDED$/.test(state)) {
+              throw new Error(`Upload ended as ${state}: ${JSON.stringify(upload)}`);
+          }
+          console.log('Uploaded.');
+
+          const published = await request('Publish', `${HOST}/${ITEM}:publish`, {
+              method: 'POST',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: '{}',
+          });
+          console.log('Submitted to the Chrome Web Store:', published.state);
+          EOF
+          node "$RUNNER_TEMP/publish.mjs"
